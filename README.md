@@ -1,6 +1,6 @@
 # Enterprised themes
 
-Storefront themes for [Enterprised](https://enterprised.app). Every theme takes payments through **Razorpay or Cashfree**, picked by the store owner. Themes don't know or care which one.
+Storefront themes for [Enterprised](https://enterprised.app). Every theme takes payments through **Razorpay or Cashfree**, picked by the store owner (themes don't know or care which one), and checks delivery and tracks parcels through **Delhivery**.
 
 | Theme | Preview |
 | --- | --- |
@@ -13,7 +13,7 @@ Storefront themes for [Enterprised](https://enterprised.app). Every theme takes 
 Each folder in `themes/` is a complete, dependency-free Cloudflare Worker:
 
 - `worker.js`: renders the store. Calls `handlePayments()` first.
-- `payments.js`: generated copy of `lib/payments.js`. Don't edit it in place.
+- `payments.js`, `shipping.js`: generated copies of `lib/`. Don't edit them in place.
 - `store.json`: name, tagline, currency and products. Prices are in the smallest unit (paise).
 - `theme.css`: the look.
 - `wrangler.jsonc`: preview deployment.
@@ -43,6 +43,21 @@ Prices are always worked out on the server from `store.json`; the browser sends 
 
 Store environment: `PAYMENT_PROVIDER` (`razorpay` or `cashfree`), `PAYMENT_KEY_ID`, and secret `PAYMENT_KEY_SECRET`. Cashfree App IDs that start with `TEST` use the sandbox.
 
+## Shipping contract
+
+```js
+const res = (await handlePayments(request, env, store)) ?? (await handleShipping(request, env));
+if (res) return res; // also serves /shipping.js, /api/delivery?pin=, /api/track?waybill=
+```
+
+```html
+<script src="/shipping.js" defer></script>
+<form data-delivery-check><input name="pin"><button>Check</button><output></output></form>
+<form data-track><input name="waybill"><button>Track</button><output></output></form>
+```
+
+The `<output>` gets a plain-text answer. Store environment: secret `DELHIVERY_TOKEN`, and `DELHIVERY_MODE` (`production` or `staging`). Pincode answers are cached for a day.
+
 ## Develop
 
 ```sh
@@ -50,7 +65,7 @@ cd themes/kraft
 npx wrangler dev --var PAYMENT_PROVIDER:razorpay --var PAYMENT_KEY_ID:rzp_test_xxx --var PAYMENT_KEY_SECRET:xxx
 ```
 
-After editing `lib/payments.js`: `node scripts/sync.mjs && node --test`.
+After editing anything in `lib/`: `node scripts/sync.mjs && node --test`.
 
 ## Add a theme
 

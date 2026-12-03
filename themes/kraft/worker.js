@@ -1,5 +1,6 @@
-// Kraft theme: warm editorial rows, quantity picker, themed phone dialog. Payments: ./payments.js (provider-agnostic).
+// Kraft theme: warm editorial rows, quantity picker, themed phone dialog. Payments: ./payments.js (provider-agnostic). Shipping: ./shipping.js (Delhivery).
 import { handlePayments } from "./payments.js";
+import { handleShipping } from "./shipping.js";
 import store from "./store.json";
 import css from "./theme.css";
 
@@ -8,8 +9,8 @@ const money = (minor) => new Intl.NumberFormat("en-IN", { style: "currency", cur
 
 export default {
 	async fetch(request, env) {
-		const paid = await handlePayments(request, env, store);
-		if (paid) return paid;
+		const handled = (await handlePayments(request, env, store)) ?? (await handleShipping(request, env));
+		if (handled) return handled;
 		const { pathname } = new URL(request.url);
 		if (pathname === "/theme.css") return new Response(css, { headers: { "content-type": "text/css", "cache-control": "public, max-age=300" } });
 		if (pathname === "/") return new Response(page(), { headers: { "content-type": "text/html; charset=utf-8" } });
@@ -40,12 +41,17 @@ function page() {
 	<title>${esc(store.name)}</title><meta name="description" content="${esc(store.tagline)}">
 	<link rel="stylesheet" href="/theme.css">
 	<script src="/checkout.js" defer></script>
+	<script src="/shipping.js" defer></script>
 </head>
 <body>
 	<div class="wrap">
 		<header class="top"><a class="logo" href="/">${esc(store.name)}</a><small>Est. ${new Date().getFullYear()}</small></header>
 		<section class="intro"><h1>${esc(store.tagline)}</h1></section>
 		<main>${rows}</main>
+		<section class="ship" aria-label="Delivery">
+			<form data-delivery-check><label for="ship-pin">Check delivery</label><div><input id="ship-pin" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Pincode" required><button class="btn">Check</button></div><output aria-live="polite"></output></form>
+			<form data-track><label for="ship-awb">Track your order</label><div><input id="ship-awb" name="waybill" placeholder="Tracking number" required><button class="btn">Track</button></div><output aria-live="polite"></output></form>
+		</section>
 		<footer class="foot">© ${new Date().getFullYear()} ${esc(store.name)}. Secure checkout.</footer>
 	</div>
 	<dialog id="phone-dialog" aria-labelledby="phone-title">

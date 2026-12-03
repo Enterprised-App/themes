@@ -3,21 +3,21 @@
 		"id": "enterprised",
 		"name": "Enterprised",
 		"description": "Clean neutral storefront with the Enterprised yellow call to action.",
-		"files": ["worker.js", "payments.js", "store.json", "theme.css"],
+		"files": ["worker.js", "payments.js", "shipping.js", "store.json", "theme.css"],
 		"preview": "https://enterprised-theme-enterprised.graycup-enterprises.workers.dev"
 	},
 	{
 		"id": "kraft",
 		"name": "Kraft",
 		"description": "Warm, editorial and serif. Made for coffee, food and handmade goods. Quantity picker on every product.",
-		"files": ["worker.js", "payments.js", "store.json", "theme.css"],
+		"files": ["worker.js", "payments.js", "shipping.js", "store.json", "theme.css"],
 		"preview": "https://enterprised-theme-kraft.graycup-enterprises.workers.dev"
 	},
 	{
 		"id": "noir",
 		"name": "Noir",
 		"description": "Black, bold and high-contrast for fashion and streetwear. Featured product and a multi-item cart.",
-		"files": ["worker.js", "payments.js", "store.json", "theme.css"],
+		"files": ["worker.js", "payments.js", "shipping.js", "store.json", "theme.css"],
 		"preview": "https://enterprised-theme-noir.graycup-enterprises.workers.dev"
 	}
 ]

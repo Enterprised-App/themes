@@ -36,3 +36,10 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 .flash { position: fixed; top: 4.5rem; right: 1.5rem; background: var(--accent); color: var(--accent-ink); padding: .75rem 1rem; font-weight: 700; z-index: 20; }
 @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero img { aspect-ratio: 4/5; } .hero-copy { padding: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Delivery check + tracking (shipping.js) */
+.ship { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); padding: 2rem 1.5rem; border-bottom: 1px solid var(--line); }
+.ship label { display: block; font-family: var(--mono); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
+.ship div { display: flex; }
+.ship input { flex: 1; min-width: 0; font: inherit; font-family: var(--mono); padding: 0 .9rem; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-right: 0; }
+.ship output { display: block; margin-top: .6rem; font-family: var(--mono); font-size: .8rem; color: var(--muted); }

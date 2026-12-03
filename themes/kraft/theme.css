@@ -45,3 +45,10 @@ dialog input { width: 100%; font: inherit; padding: .7rem .8rem; margin: 1rem 0;
 dialog .actions { display: flex; gap: .5rem; justify-content: flex-end; }
 .notice { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: .75rem 1.25rem; border-radius: var(--radius); font-size: .9rem; }
 @media (max-width: 720px) { .row { grid-template-columns: 1fr; gap: 1.5rem; } .row:nth-child(even) img { order: 0; } }
+
+/* Delivery check + tracking (shipping.js) */
+.ship { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); padding: 2.5rem 0; border-top: 1px solid var(--line); }
+.ship label { display: block; font-family: var(--serif); font-size: 1.2rem; margin-bottom: .5rem; }
+.ship div { display: flex; gap: .5rem; }
+.ship input { flex: 1; min-width: 0; font: inherit; padding: 0 .8rem; height: 2.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); }
+.ship output { display: block; margin-top: .5rem; color: var(--muted); font-size: .9rem; }

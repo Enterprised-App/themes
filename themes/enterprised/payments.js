@@ -60,7 +60,7 @@ export const providers = {
 		sdk: "https://sdk.cashfree.com/js/v3/cashfree.js",
 		// Cashfree sandbox App IDs start with TEST.
 		base: (env) => `https://${env.PAYMENT_KEY_ID.startsWith("TEST") ? "sandbox" : "api"}.cashfree.com/pg`,
-		headers: (env) => ({ "x-client-id": env.PAYMENT_KEY_ID, "x-client-secret": env.PAYMENT_KEY_SECRET, "x-api-version": "2023-08-01", "content-type": "application/json" }),
+		headers: (env) => ({ "x-client-id": env.PAYMENT_KEY_ID, "x-client-secret": env.PAYMENT_KEY_SECRET, "x-api-version": "2026-01-01", "content-type": "application/json" }),
 		async createOrder(env, { orderId, amount, currency, phone, returnUrl }) {
 			if (!/^\d{10}$/.test(phone ?? "")) throw new PaymentError("Enter a 10-digit phone number", 400, { needs: "phone" });
 			const order = await api(`${this.base(env)}/orders`, {
