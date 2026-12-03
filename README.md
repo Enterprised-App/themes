@@ -12,7 +12,7 @@ Storefront themes for [Enterprised](https://enterprised.app). Every theme takes 
 
 Each folder in `themes/` is a complete, dependency-free Cloudflare Worker:
 
-- `worker.js`: renders the store. Calls `handlePayments()` first.
+- `worker.js`: renders the store. Calls `handlePayments()` first. The Enterprised theme has product pages (`/products/<id>`), a tracking page (`/track`) and a cart drawer.
 - `payments.js`, `shipping.js`: generated copies of `lib/`. Don't edit them in place.
 - `store.json`: name, tagline, currency and products. Prices are in the smallest unit (paise).
 - `theme.css`: the look.

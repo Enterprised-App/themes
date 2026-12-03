@@ -38,7 +38,7 @@ export async function handleShipping(request, env) {
 	const url = new URL(request.url);
 	if (url.pathname === "/shipping.js") return new Response(CLIENT, { headers: { "content-type": "text/javascript", "cache-control": "public, max-age=300" } });
 	if (request.method !== "GET" || (url.pathname !== "/api/delivery" && url.pathname !== "/api/track")) return null;
-	if (!env.DELHIVERY_TOKEN) return json({ error: "Delivery checks aren't set up for this store yet." }, 503);
+	if (!env.DELHIVERY_TOKEN) return json({ error: "Shipping isn't set up for this store yet." }, 503);
 
 	try {
 		if (url.pathname === "/api/delivery") {
