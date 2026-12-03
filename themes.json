@@ -1,0 +1,9 @@
+[
+	{
+		"id": "enterprised",
+		"name": "Enterprised",
+		"description": "Clean neutral storefront with the Enterprised yellow call to action.",
+		"files": ["worker.js", "store.json", "theme.css"],
+		"preview": "https://enterprised-theme-enterprised.graycup-enterprises.workers.dev"
+	}
+]
