@@ -1,6 +1,6 @@
 // Enterprised theme: clean neutral storefront, yellow call to action. Payments: ./payments.js (provider-agnostic). Shipping: ./shipping.js (Delhivery).
-// Pages: / (catalogue), /products/<id>, /track. The cart lives in localStorage and opens from the header.
-import { handlePayments } from "./payments.js";
+// Pages: / (catalogue), /products/<id>, /checkout, /track. The cart (window.Cart from checkout.js) opens from the header.
+import { checkoutPage, handlePayments } from "./payments.js";
 import { handleShipping } from "./shipping.js";
 import store from "./store.json";
 import css from "./theme.css";
@@ -17,6 +17,7 @@ export default {
 		if (pathname === "/theme.css") return new Response(css, { headers: { "content-type": "text/css", "cache-control": "public, max-age=300" } });
 		if (pathname === "/") return html(home());
 		if (pathname === "/track") return html(track());
+		if (pathname === "/checkout") return html(layout(`Checkout · ${store.name}`, checkoutPage(store)));
 		const id = pathname.match(/^\/products\/([^/]+)\/?$/)?.[1];
 		const product = id && store.products.find((p) => p.id === decodeURIComponent(id));
 		if (product) return html(productPage(product));
@@ -49,11 +50,11 @@ function productPage(p) {
 				<p class="pdp-desc">${esc(p.description)}</p>
 				<div class="pdp-buy">
 					<label class="qty"><span class="sr-only">Quantity</span>
-						<button type="button" data-step="-1" aria-label="Fewer">−</button><input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" data-step="1" aria-label="More">+</button>
+						<button type="button" data-step="-1" data-for="qty" aria-label="Fewer">−</button><input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" data-step="1" data-for="qty" aria-label="More">+</button>
 					</label>
 					<button class="btn" data-add="${esc(p.id)}" data-qty-from="qty">Add to cart</button>
 				</div>
-				<button class="btn btn-ghost pdp-now" data-buy-now="${esc(p.id)}">Buy now</button>
+				<button class="btn btn-ghost pdp-now" data-buy-now="${esc(p.id)}" data-qty-from="qty">Buy now</button>
 				<form class="ship-form" data-delivery-check>
 					<label for="ship-pin">Check delivery</label>
 					<div><input id="ship-pin" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Pincode" required><button class="btn btn-sm">Check</button></div>
@@ -112,73 +113,54 @@ function layout(title, body, description = "") {
 		<p id="empty" class="muted">Your cart is empty.</p>
 		<div class="drawer-foot" id="foot">
 			<p class="total"><span>Total</span><span id="total" class="price"></span></p>
-			<button class="btn btn-block" id="checkout">Checkout</button>
+			<a class="btn btn-block" id="checkout" href="/checkout">Checkout</a>
 		</div>
 	</aside>
 
 	<script>
+		// Cart state and the add / buy-now / quantity buttons come from checkout.js; this draws the drawer.
 		const CATALOG = ${catalog};
 		const fmt = new Intl.NumberFormat("en-IN", { style: "currency", currency: ${JSON.stringify(store.currency)} });
 		const $ = (id) => document.getElementById(id);
-		const KEY = "cart";
-		let cart = JSON.parse(localStorage.getItem(KEY) || "{}");
-		for (const id in cart) if (!CATALOG[id]) delete cart[id];
-		const toast = (msg) => { const t = Object.assign(document.createElement("div"), { className: "toast", role: "status", textContent: msg }); document.body.append(t); setTimeout(() => t.remove(), 4000); };
-
-		function render() {
-			localStorage.setItem(KEY, JSON.stringify(cart));
-			const ids = Object.keys(cart);
-			$("count").textContent = ids.reduce((n, id) => n + cart[id], 0);
-			$("lines").replaceChildren(...ids.map((id) => {
-				const li = document.createElement("li");
-				const p = CATALOG[id];
-				li.innerHTML = '<img alt=""><div><a></a><span class="muted"></span><span class="qty qty-sm"><button aria-label="Fewer">−</button><span></span><button aria-label="More">+</button></span></div><button class="icon-btn" aria-label="Remove">✕</button>';
-				const [img, info, rm] = li.children;
-				img.src = p.image; img.hidden = !p.image;
-				info.children[0].textContent = p.name; info.children[0].href = "/products/" + encodeURIComponent(id);
-				info.children[1].textContent = fmt.format(p.price * cart[id] / 100);
-				const [less, n, more] = info.children[2].children;
-				n.textContent = cart[id];
-				less.onclick = () => { if (--cart[id] < 1) delete cart[id]; render(); };
-				more.onclick = () => { cart[id] = Math.min(99, cart[id] + 1); render(); };
-				rm.onclick = () => { delete cart[id]; render(); };
-				rm.setAttribute("aria-label", "Remove " + p.name);
-				return li;
-			}));
-			$("empty").hidden = ids.length > 0;
-			$("foot").hidden = ids.length === 0;
-			$("total").textContent = fmt.format(ids.reduce((s, id) => s + CATALOG[id].price * cart[id], 0) / 100);
-		}
-		function toggle(open) {
-			$("cart").setAttribute("aria-hidden", String(!open)); $("cart").inert = !open;
-			$("cart").classList.toggle("open", open); $("scrim").hidden = !open;
-			$("open-cart").setAttribute("aria-expanded", String(open));
-			if (open) $("close-cart").focus(); else $("open-cart").focus();
-		}
-		const qtyInput = () => Math.max(1, Math.min(99, parseInt($("qty")?.value, 10) || 1));
-		document.addEventListener("click", (e) => {
-			const add = e.target.closest("[data-add]");
-			if (add) { cart[add.dataset.add] = Math.min(99, (cart[add.dataset.add] || 0) + (add.dataset.qtyFrom ? qtyInput() : 1)); render(); toggle(true); return; }
-			const step = e.target.closest("[data-step]");
-			if (step) { $("qty").value = Math.max(1, Math.min(99, qtyInput() + Number(step.dataset.step))); return; }
-			const now = e.target.closest("[data-buy-now]");
-			if (now && !now.disabled) { now.disabled = true; Checkout.buy([{ id: now.dataset.buyNow, qty: qtyInput() }]).finally(() => { now.disabled = false; }); }
+		addEventListener("DOMContentLoaded", () => {
+			function render() {
+				const cart = Cart.get();
+				const ids = Object.keys(cart).filter((id) => CATALOG[id]);
+				$("count").textContent = ids.reduce((n, id) => n + cart[id], 0);
+				$("lines").replaceChildren(...ids.map((id) => {
+					const li = document.createElement("li");
+					const p = CATALOG[id];
+					li.innerHTML = '<img alt=""><div><a></a><span class="muted"></span><span class="qty qty-sm"><button aria-label="Fewer">−</button><span></span><button aria-label="More">+</button></span></div><button class="icon-btn" aria-label="Remove">✕</button>';
+					const [img, info, rm] = li.children;
+					img.src = p.image; img.hidden = !p.image;
+					info.children[0].textContent = p.name; info.children[0].href = "/products/" + encodeURIComponent(id);
+					info.children[1].textContent = fmt.format(p.price * cart[id] / 100);
+					const [less, n, more] = info.children[2].children;
+					n.textContent = cart[id];
+					less.onclick = () => Cart.set(id, cart[id] - 1);
+					more.onclick = () => Cart.set(id, cart[id] + 1);
+					rm.onclick = () => Cart.set(id, 0);
+					rm.setAttribute("aria-label", "Remove " + p.name);
+					return li;
+				}));
+				$("empty").hidden = ids.length > 0;
+				$("foot").hidden = ids.length === 0;
+				$("total").textContent = fmt.format(ids.reduce((s, id) => s + CATALOG[id].price * cart[id], 0) / 100);
+			}
+			function toggle(open) {
+				$("cart").setAttribute("aria-hidden", String(!open)); $("cart").inert = !open;
+				$("cart").classList.toggle("open", open); $("scrim").hidden = !open;
+				$("open-cart").setAttribute("aria-expanded", String(open));
+				if (open) $("close-cart").focus(); else $("open-cart").focus();
+			}
+			document.addEventListener("cart:change", render);
+			document.addEventListener("cart:added", () => toggle(true));
+			$("open-cart").onclick = () => toggle(true);
+			$("close-cart").onclick = () => toggle(false);
+			$("scrim").onclick = () => toggle(false);
+			document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("cart").classList.contains("open")) toggle(false); });
+			render();
 		});
-		$("open-cart").onclick = () => toggle(true);
-		$("close-cart").onclick = () => toggle(false);
-		$("scrim").onclick = () => toggle(false);
-		document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("cart").classList.contains("open")) toggle(false); });
-		$("checkout").onclick = async () => {
-			const btn = $("checkout"); btn.disabled = true;
-			try { await Checkout.buy(Object.entries(cart).map(([id, qty]) => ({ id, qty }))); } finally { btn.disabled = false; }
-		};
-		document.addEventListener("checkout:result", (e) => {
-			if (e.detail.cancelled) return;
-			toast(e.detail.paid ? "Payment received. Thank you!" : "Payment not completed.");
-			if (e.detail.paid) { cart = {}; render(); toggle(false); }
-		});
-		document.addEventListener("checkout:error", (e) => toast(e.detail.message));
-		render();
 	</script>
 </body>
 </html>`;
