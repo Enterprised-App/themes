@@ -1,0 +1,11 @@
+{
+	"name": "enterprised-themes",
+	"private": true,
+	"type": "module",
+	"workspaces": ["packages/*", "themes/*"],
+	"scripts": {
+		"test": "node --test packages/commerce/src/*.test.js",
+		"build": "npm run build --workspaces --if-present",
+		"typecheck": "npm run typecheck --workspaces --if-present"
+	}
+}
