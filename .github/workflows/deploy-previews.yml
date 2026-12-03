@@ -2,7 +2,8 @@ name: Deploy theme previews
 on:
   push:
     branches: [main]
-    paths: ["themes/**"]
+    paths: ["themes/**", "lib/**"]
+  pull_request:
   workflow_dispatch:
 jobs:
   deploy:
@@ -11,7 +12,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Test payments
+        run: node --test
+      - name: Theme copies of payments.js are in sync
+        run: node scripts/sync.mjs && git diff --exit-code themes
       - name: Deploy every theme
+        if: github.event_name != 'pull_request'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

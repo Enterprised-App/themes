@@ -1,0 +1,7 @@
+// Preview deployment only. Stores created on Enterprised get worker.js, store.json and theme.css copied into their own codebase.
+{
+	"name": "enterprised-theme-noir",
+	"main": "worker.js",
+	"compatibility_date": "2025-10-08",
+	"rules": [{ "type": "Text", "globs": ["**/*.css"] }]
+}

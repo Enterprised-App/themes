@@ -1,0 +1,11 @@
+{
+	"name": "NOIR",
+	"tagline": "Objects for the night shift.",
+	"currency": "INR",
+	"products": [
+		{ "id": "field-jacket", "name": "Field Jacket", "description": "Waxed cotton, storm collar, six pockets. Built to outlast you.", "price": 849900, "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1200" },
+		{ "id": "heavy-tee", "name": "Heavy Tee", "description": "300gsm cotton. Boxy fit.", "price": 189900, "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900" },
+		{ "id": "cap", "name": "Six-panel Cap", "description": "Brushed twill, brass buckle.", "price": 129900, "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=900" },
+		{ "id": "tote", "name": "Canvas Tote", "description": "18oz canvas. Carries everything.", "price": 99900, "image": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=900" }
+	]
+}
