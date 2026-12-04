@@ -17,7 +17,7 @@ function Shell({ store, children }: { store: StoreData; children: React.ReactNod
 		<>
 			<header className="bar"><Link className="logo" to="/">{store.name}</Link><button className="cart-btn" id="open-cart" aria-controls="cart" aria-expanded={cart.open} onClick={() => cart.setOpen(true)}>CART [{cart.count}]</button></header>
 			{children}
-			<footer className="foot">© {new Date().getFullYear()} {store.name} / ALL PRICES IN {store.currency}</footer>
+			<footer className="foot"><span>© {new Date().getFullYear()} {store.name} / ALL PRICES IN {store.currency}</span> <Link to="/track">Track your order</Link></footer>
 			<Drawer currency={store.currency} />
 		</>
 	);

@@ -24,7 +24,7 @@ function Shell({ store, children }: { store: StoreData; children: React.ReactNod
 			</header>
 			<div className="wrap">
 				{children}
-				<footer className="foot">© {new Date().getFullYear()} {store.name}. Secure checkout with UPI, cards and netbanking.</footer>
+				<footer className="foot"><span>© {new Date().getFullYear()} {store.name}. Secure checkout with UPI, cards and netbanking.</span> <Link to="/track">Track your order</Link></footer>
 			</div>
 			<Drawer currency={store.currency} />
 		</>

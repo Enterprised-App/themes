@@ -23,7 +23,7 @@ function Shell({ store, children }: { store: StoreData; children: React.ReactNod
 			</header>
 			<div className="wrap">
 				{children}
-				<footer className="foot">© {new Date().getFullYear()} {store.name}. Made with care in India.</footer>
+				<footer className="foot"><span>© {new Date().getFullYear()} {store.name}. Made with care in India.</span> <Link to="/track">Track your order</Link></footer>
 			</div>
 			<Drawer currency={store.currency} />
 		</>

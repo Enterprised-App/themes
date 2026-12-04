@@ -43,5 +43,32 @@
 			"store.json"
 		],
 		"preview": "https://bloom.enterprised.app"
+	},
+	{
+		"id": "halo",
+		"name": "Halo",
+		"description": "Monochrome and minimal with soft Motion reveals. Size options, reviews, accordions, journal and a full footer.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://halo.enterprised.app"
+	},
+	{
+		"id": "linen",
+		"name": "Linen",
+		"description": "Warm oat paper, serif headings and terracotta, with a split hero and a journal. For home and handmade goods.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://linen.enterprised.app"
+	},
+	{
+		"id": "orbit",
+		"name": "Orbit",
+		"description": "Cool, rounded and crisp with a buyable product spotlight in the hero. For electronics and gadgets.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://orbit.enterprised.app"
 	}
 ]

@@ -1,0 +1,259 @@
+{
+	"name": "Orbit Audio",
+	"tagline": "Sound that keeps up with you.",
+	"intro": "Headphones, earbuds and wearables designed in India and tuned for long commutes, loud offices and longer playlists.",
+	"currency": "INR",
+	"highlights": [
+		{
+			"title": "1-year warranty",
+			"text": "Replacement, not repair, on every product."
+		},
+		{
+			"title": "UPI, cards or COD",
+			"text": "Pay however you like at checkout."
+		},
+		{
+			"title": "7-day returns",
+			"text": "Not for you? Send it back within 7 days."
+		},
+		{
+			"title": "Ships in 24 hours",
+			"text": "Orders before 4pm leave the same day."
+		}
+	],
+	"products": [
+		{
+			"id": "orbit-studio",
+			"name": "Orbit Studio ANC Headphones",
+			"category": "Audio",
+			"badge": "Bestseller",
+			"price": 799900,
+			"image": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=1000",
+			"description": "Over-ear headphones with active noise cancelling, 40 hours of battery and a 10-minute quick charge for 5 hours of play.",
+			"details": [
+				{
+					"title": "Specifications",
+					"body": "40mm drivers, hybrid ANC, Bluetooth 5.3 with multipoint, USB-C, 260g."
+				},
+				{
+					"title": "Battery",
+					"body": "Up to 40 hours with ANC on, 55 hours with it off. 10 minutes of charging gives 5 hours."
+				},
+				{
+					"title": "In the box",
+					"body": "Headphones, carry case, USB-C cable, 3.5mm audio cable."
+				},
+				{
+					"title": "Warranty",
+					"body": "1-year replacement warranty. Register your product with your order number."
+				}
+			],
+			"reviews": [
+				{
+					"name": "Arjun V.",
+					"rating": 5,
+					"text": "The ANC is genuinely good on the Bengaluru metro. Battery lasts all week.",
+					"date": "2026-11-08"
+				},
+				{
+					"name": "Neha C.",
+					"rating": 4,
+					"text": "Comfortable for long calls; the case is a bit bulky.",
+					"date": "2026-10-19"
+				},
+				{
+					"name": "Siddharth L.",
+					"rating": 5,
+					"text": "Better than headphones I've owned at twice the price.",
+					"date": "2026-09-27"
+				}
+			],
+			"option": "Matte black"
+		},
+		{
+			"id": "orbit-studio-sun",
+			"name": "Orbit Studio ANC Headphones, Sun edition",
+			"variantOf": "orbit-studio",
+			"option": "Sun edition",
+			"price": 829900,
+			"image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1000",
+			"category": "Audio"
+		},
+		{
+			"id": "orbit-buds",
+			"name": "Orbit Buds",
+			"category": "Audio",
+			"badge": "New",
+			"price": 349900,
+			"image": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=1000",
+			"description": "True wireless earbuds with ENC mics for clear calls, 30 hours with the case and IPX5 sweat resistance.",
+			"details": [
+				{
+					"title": "Specifications",
+					"body": "10mm drivers, Bluetooth 5.3, low-latency game mode, IPX5."
+				},
+				{
+					"title": "Battery",
+					"body": "7 hours per charge, 30 hours with the case."
+				},
+				{
+					"title": "Warranty",
+					"body": "1-year replacement warranty."
+				}
+			],
+			"reviews": [
+				{
+					"name": "Pooja R.",
+					"rating": 5,
+					"text": "Tiny case, great call quality. Game mode actually works.",
+					"date": "2026-11-29"
+				},
+				{
+					"name": "Vikram S.",
+					"rating": 4,
+					"text": "Good sound for the price. Fit is snug.",
+					"date": "2026-11-12"
+				}
+			]
+		},
+		{
+			"id": "orbit-on-ear",
+			"name": "Orbit On-ear Wired",
+			"category": "Audio",
+			"price": 149900,
+			"image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=1000",
+			"description": "Light on-ear headphones with a tangle-free cable and an inline mic. No battery to worry about.",
+			"details": [
+				{
+					"title": "Specifications",
+					"body": "32mm drivers, 1.2m braided cable, 3.5mm plug, 160g."
+				}
+			]
+		},
+		{
+			"id": "orbit-watch",
+			"name": "Orbit Watch",
+			"category": "Wearables",
+			"price": 599900,
+			"image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000",
+			"description": "An AMOLED smartwatch with heart-rate and SpO2 tracking, Bluetooth calling and up to 10 days of battery.",
+			"details": [
+				{
+					"title": "Sizes",
+					"body": "40mm for wrists 130–190mm; 44mm for 140–210mm."
+				},
+				{
+					"title": "Specifications",
+					"body": "1.43\" AMOLED, 5 ATM water resistance, Bluetooth calling, 100+ sports modes."
+				},
+				{
+					"title": "Compatibility",
+					"body": "Android 8 and up, iOS 14 and up."
+				}
+			],
+			"reviews": [
+				{
+					"name": "Farah Z.",
+					"rating": 4,
+					"text": "Bright screen, battery easily lasts a week.",
+					"date": "2026-10-28"
+				}
+			],
+			"option": "40mm"
+		},
+		{
+			"id": "orbit-watch-44mm",
+			"name": "Orbit Watch, 44mm",
+			"variantOf": "orbit-watch",
+			"option": "44mm",
+			"price": 649900,
+			"image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1000",
+			"category": "Wearables"
+		},
+		{
+			"id": "orbit-pack",
+			"name": "Orbit Tech Backpack",
+			"category": "Carry",
+			"price": 329900,
+			"image": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=1000",
+			"description": "A leather-trim backpack with a padded 15\" laptop sleeve and a pocket for every cable."
+		}
+	],
+	"faqs": [
+		{
+			"q": "How does the warranty work?",
+			"a": "Every Orbit product has a one-year replacement warranty. If something stops working, write to us with your order number and we'll send a replacement once the courier picks up the faulty unit."
+		},
+		{
+			"q": "Do the headphones work with iPhone and Android?",
+			"a": "Yes. Everything connects over standard Bluetooth, and the Orbit Watch works with Android 8 and up and iOS 14 and up."
+		},
+		{
+			"q": "How can I pay?",
+			"a": "UPI, credit and debit cards, netbanking and wallets. Cash on delivery is available on most pincodes; check yours on any product page."
+		},
+		{
+			"q": "What if I don't like the sound?",
+			"a": "Return it within 7 days in its original box for a full refund."
+		}
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Orbit started in 2023 with one pair of headphones and a simple brief: tune for Indian commutes, not for a quiet studio.",
+				"We design and tune everything in Noida, test on the metro and in open offices, and keep the range small so each product gets proper attention.",
+				"Every product comes with a one-year replacement warranty, because we'd rather fix our mistakes than argue about them."
+			]
+		},
+		{
+			"slug": "shipping",
+			"title": "Shipping",
+			"body": [
+				"Shipping is free on every order. Orders placed before 4pm on a working day leave the same day.",
+				"Orders ship from Noida within 1 to 2 working days. Most metro pincodes get their parcel in 2 to 4 days, and the rest of India in 4 to 7.",
+				"You'll get a tracking number by email and SMS as soon as your parcel leaves us. Track it any time on our Track order page."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Returns and exchanges",
+			"body": [
+				"Return any product in its original box within 7 days for a full refund. Warranty claims are handled separately and don't expire for a year.",
+				"To start a return, write to us with your order number and a photo if something arrived damaged. We'll arrange a pickup where the courier offers one.",
+				"Refunds go back to the original payment method within 5 to 7 working days of the item reaching us."
+			]
+		},
+		{
+			"slug": "contact",
+			"title": "Contact us",
+			"body": [
+				"Write to hello@example.com and we'll reply within one working day, Monday to Saturday.",
+				"Please include your order number if your message is about an order. For tracking, the Track order page is quickest."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Orbit Audio collects only what it needs to deliver your order: your name, phone, email and address. We never sell your details.",
+				"Payments are handled by our payment provider; we never see or store your card or UPI details.",
+				"Write to hello@example.com to see or delete the details we hold about you."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms of sale",
+			"body": [
+				"Prices are in Indian rupees and include GST. The price you pay is the one shown at checkout.",
+				"We ship within India only. If an item is out of stock after you order, we'll refund you in full straight away."
+			]
+		}
+	],
+	"contact": {
+		"email": "support@example.com",
+		"address": "Sector 63, Noida, Uttar Pradesh",
+		"instagram": "orbitaudio.example"
+	}
+}

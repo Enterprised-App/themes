@@ -11,6 +11,8 @@ declare module "react-router" {
 	interface AppLoadContext {
 		store: StoreData;
 		customCss: string;
+		/** True on a theme's own preview (no STORE binding), never on a real store. */
+		preview: boolean;
 	}
 }
 
@@ -34,7 +36,7 @@ export function createStoreWorker(sample: StoreData, build: () => Promise<Server
 			if (to && (request.method === "POST" || to === "/mcp")) return forward(request, env, to);
 			// /api/delivery and /api/track (Delhivery); everything else is a page.
 			const store = env.STORE ?? sample;
-			return (await handleShipping(request, env)) ?? render(request, { store, customCss: env.CUSTOM_CSS ?? "" });
+			return (await handleShipping(request, env)) ?? render(request, { store, customCss: env.CUSTOM_CSS ?? "", preview: !env.STORE });
 		},
 	};
 }

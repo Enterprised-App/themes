@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router";
-import { buyNowHref, DeliveryCheck, money, productHref, storeFromMatches, TrackOrder, useCart, useStore } from "@enterprised/commerce";
+import { buyNowHref, money, productHref, storeFromMatches, useCart, useStore } from "@enterprised/commerce";
 import type { Route } from "./+types/home";
 
 export const meta: Route.MetaFunction = ({ matches }) => {
@@ -30,10 +30,6 @@ export default function Home() {
 					</article>
 				))}
 			</main>
-			<section className="ship" aria-label="Delivery">
-				<DeliveryCheck />
-				<TrackOrder />
-			</section>
 		</>
 	);
 }

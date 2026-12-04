@@ -6,12 +6,20 @@
 	"exports": {
 		".": "./src/index.ts",
 		"./server": "./src/server.ts",
-		"./entry.server": "./src/entry.server.tsx"
+		"./entry.server": "./src/entry.server.tsx",
+		"./routes/*": "./src/routes/*.tsx",
+		"./motion": "./src/motion/index.ts"
 	},
 	"peerDependencies": {
 		"react": "^19",
 		"react-dom": "^19",
 		"react-router": "^7",
-		"isbot": "^5"
+		"isbot": "^5",
+		"motion": "^15"
+	},
+	"peerDependenciesMeta": {
+		"motion": {
+			"optional": true
+		}
 	}
 }

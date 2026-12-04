@@ -21,7 +21,7 @@ function Shell({ store, children }: { store: StoreData; children: React.ReactNod
 					<button className="cart-btn" id="open-cart" aria-controls="cart" aria-expanded={cart.open} onClick={() => cart.setOpen(true)}>Cart ({cart.count})</button>
 				</header>
 				{children}
-				<footer className="foot">© {new Date().getFullYear()} {store.name}. Secure checkout.</footer>
+				<footer className="foot"><span>© {new Date().getFullYear()} {store.name}. Secure checkout.</span> <Link to="/track">Track your order</Link></footer>
 			</div>
 			<Drawer currency={store.currency} />
 		</>

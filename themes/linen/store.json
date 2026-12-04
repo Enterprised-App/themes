@@ -1,0 +1,300 @@
+{
+	"name": "Linen & Clay",
+	"tagline": "Slow things for a calm home.",
+	"intro": "Candles, stoneware and woven pieces made by small studios across India. Chosen to be used every day, not kept for best.",
+	"currency": "INR",
+	"heroImage": "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=1400",
+	"highlights": [
+		{
+			"title": "Made by hand",
+			"text": "Every piece comes from a small studio we know by name."
+		},
+		{
+			"title": "Packed without plastic",
+			"text": "Recycled paper and cotton tape, nothing else."
+		},
+		{
+			"title": "Free shipping over ₹1,499",
+			"text": "Tracked delivery across India."
+		}
+	],
+	"products": [
+		{
+			"id": "mogra-candle",
+			"name": "Mogra Soy Candle",
+			"category": "Candles",
+			"badge": "Bestseller",
+			"price": 79900,
+			"image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=1000",
+			"description": "Hand-poured soy wax scented with mogra and a hint of sandalwood, in a reusable glass jar.",
+			"details": [
+				{
+					"title": "Burn time",
+					"body": "200g burns for about 40 hours, 400g for about 80. Trim the wick to 5mm before each burn."
+				},
+				{
+					"title": "What's inside",
+					"body": "Soy wax, cotton wick, fragrance oil. No paraffin."
+				},
+				{
+					"title": "Shipping",
+					"body": "Packed in recycled paper and shipped within 2 working days."
+				}
+			],
+			"reviews": [
+				{
+					"name": "Priya N.",
+					"rating": 5,
+					"text": "Smells like summer evenings at my grandmother's. Burns clean and even.",
+					"date": "2026-11-10"
+				},
+				{
+					"name": "Ananya G.",
+					"rating": 5,
+					"text": "Gifted three of these, everyone asked where they were from.",
+					"date": "2026-10-22"
+				},
+				{
+					"name": "Dev M.",
+					"rating": 4,
+					"text": "Lovely scent, I'd like it a touch stronger.",
+					"date": "2026-09-14"
+				}
+			],
+			"option": "200g"
+		},
+		{
+			"id": "mogra-candle-400g",
+			"name": "Mogra Soy Candle, 400g",
+			"variantOf": "mogra-candle",
+			"option": "400g",
+			"price": 139900,
+			"image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=1000",
+			"category": "Candles"
+		},
+		{
+			"id": "stoneware-cups",
+			"name": "Stoneware Cups",
+			"category": "Tableware",
+			"price": 89900,
+			"image": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=1000",
+			"description": "Wheel-thrown in Khurja and glazed by hand, so no two are quite alike. Holds 200ml, right for chai or a flat white.",
+			"details": [
+				{
+					"title": "Care",
+					"body": "Dishwasher and microwave safe. Avoid sudden temperature changes."
+				},
+				{
+					"title": "Made by",
+					"body": "A pottery studio of six in Khurja, Uttar Pradesh."
+				}
+			],
+			"reviews": [
+				{
+					"name": "Rhea T.",
+					"rating": 5,
+					"text": "Beautiful weight in the hand. The glaze has lovely little speckles.",
+					"date": "2026-11-25"
+				}
+			],
+			"option": "Set of 2"
+		},
+		{
+			"id": "stoneware-cups-set-of-4",
+			"name": "Stoneware Cups, Set of 4",
+			"variantOf": "stoneware-cups",
+			"option": "Set of 4",
+			"price": 168900,
+			"image": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=1000",
+			"category": "Tableware"
+		},
+		{
+			"id": "bud-vases",
+			"name": "Wooden Bud Vases",
+			"category": "Decor",
+			"price": 119900,
+			"image": "https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=1000",
+			"description": "A pair of turned mango-wood vases with glass inserts for fresh stems.",
+			"details": [
+				{
+					"title": "Size",
+					"body": "Tall: 22cm, short: 16cm."
+				},
+				{
+					"title": "Care",
+					"body": "Wipe with a dry cloth; keep the wood away from standing water."
+				}
+			]
+		},
+		{
+			"id": "handwoven-rug",
+			"name": "Handwoven Cotton Rug",
+			"category": "Decor",
+			"badge": "New",
+			"price": 349900,
+			"image": "https://images.unsplash.com/photo-1600166898405-da9535204843?w=1000",
+			"description": "Flat-woven on a pit loom in Panipat with a soft fringe. Reversible, and easy to wash.",
+			"details": [
+				{
+					"title": "Sizes",
+					"body": "4×6 ft for a bedside or reading corner; 5×8 ft under a coffee table."
+				},
+				{
+					"title": "Care",
+					"body": "Shake out weekly. Hand wash or dry clean."
+				}
+			],
+			"reviews": [
+				{
+					"name": "Kabir J.",
+					"rating": 5,
+					"text": "The texture is gorgeous and it doesn't slide around.",
+					"date": "2026-11-30"
+				}
+			],
+			"option": "4×6 ft"
+		},
+		{
+			"id": "handwoven-rug-5×8-ft",
+			"name": "Handwoven Cotton Rug, 5×8 ft",
+			"variantOf": "handwoven-rug",
+			"option": "5×8 ft",
+			"price": 599900,
+			"image": "https://images.unsplash.com/photo-1600166898405-da9535204843?w=1000",
+			"category": "Decor"
+		},
+		{
+			"id": "haworthia",
+			"name": "Haworthia in a Glazed Pot",
+			"category": "Plants",
+			"price": 54900,
+			"image": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=1000",
+			"description": "A small succulent that's happy on a bright desk. Water every two weeks.",
+			"details": [
+				{
+					"title": "Care",
+					"body": "Bright, indirect light. Let the soil dry fully between waterings."
+				}
+			]
+		},
+		{
+			"id": "mini-cactus",
+			"name": "Mini Cactus in Terracotta",
+			"category": "Plants",
+			"price": 34900,
+			"image": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=1000",
+			"description": "Needs sun and almost no water. The easiest plant you'll ever own."
+		}
+	],
+	"faqs": [
+		{
+			"q": "Will my stoneware look exactly like the photo?",
+			"a": "Close, but not identical. Each cup is thrown and glazed by hand, so the speckles and edges vary a little. That's what makes them yours."
+		},
+		{
+			"q": "Do you gift wrap?",
+			"a": "Every order is packed in recycled paper with a handwritten note. Add your message in the order notes at checkout."
+		},
+		{
+			"q": "Can I return a candle?",
+			"a": "Unused candles can be returned within 7 days. For hygiene reasons we can't take back candles that have been burnt."
+		},
+		{
+			"q": "Do you ship plants everywhere?",
+			"a": "Plants ship to most pincodes in India. Check delivery on the plant's page before you order."
+		}
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Linen & Clay began in a Jaipur flat full of pots we couldn't stop buying from the potters we met on our travels.",
+				"Today we work with eleven small studios: potters in Khurja, weavers in Panipat and a candle maker in Pondicherry. We pay them first, and we tell you who made what.",
+				"Everything we sell is meant to be used, washed and lived with."
+			]
+		},
+		{
+			"slug": "shipping",
+			"title": "Shipping",
+			"body": [
+				"Shipping is free on orders over ₹1,499. Below that, a flat ₹99 is added at checkout.",
+				"Orders ship from Jaipur within 1 to 2 working days. Most metro pincodes get their parcel in 2 to 4 days, and the rest of India in 4 to 7.",
+				"You'll get a tracking number by email and SMS as soon as your parcel leaves us. Track it any time on our Track order page."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Returns and exchanges",
+			"body": [
+				"Unused items in their original packing can be returned within 7 days of delivery. Breakages in transit are replaced free; just send us a photo.",
+				"To start a return, write to us with your order number and a photo if something arrived damaged. We'll arrange a pickup where the courier offers one.",
+				"Refunds go back to the original payment method within 5 to 7 working days of the item reaching us."
+			]
+		},
+		{
+			"slug": "contact",
+			"title": "Contact us",
+			"body": [
+				"Write to hello@example.com and we'll reply within one working day, Monday to Saturday.",
+				"Please include your order number if your message is about an order. For tracking, the Track order page is quickest."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Linen & Clay collects only what it needs to deliver your order: your name, phone, email and address. We never sell your details.",
+				"Payments are handled by our payment provider; we never see or store your card or UPI details.",
+				"Write to hello@example.com to see or delete the details we hold about you."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms of sale",
+			"body": [
+				"Prices are in Indian rupees and include GST. The price you pay is the one shown at checkout.",
+				"We ship within India only. If an item is out of stock after you order, we'll refund you in full straight away."
+			]
+		}
+	],
+	"posts": [
+		{
+			"slug": "caring-for-handmade-stoneware",
+			"title": "Caring for handmade stoneware",
+			"date": "2026-11-22",
+			"image": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=1000",
+			"excerpt": "It's tougher than it looks. A few habits keep the glaze bright for years.",
+			"products": [
+				"stoneware-cups"
+			],
+			"body": [
+				"Stoneware is fired hotter than everyday ceramics, which makes it dense and hard-wearing. It can go in the dishwasher and the microwave.",
+				"The one thing it doesn't like is a sudden change in temperature. Don't pour boiling water into a cup straight out of the fridge, or set a hot mug on a cold stone counter.",
+				"Small speckles and variations in the glaze are part of the handmade process, not flaws. Over time the glaze picks up a soft sheen from use."
+			]
+		},
+		{
+			"slug": "a-calmer-reading-corner",
+			"title": "Make a calmer reading corner in a weekend",
+			"date": "2026-10-15",
+			"image": "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=1000",
+			"excerpt": "A rug, one plant and soft light: small changes that make a corner feel like its own room.",
+			"products": [
+				"handwoven-rug",
+				"haworthia",
+				"mogra-candle"
+			],
+			"body": [
+				"A reading corner doesn't need a lot of space. It needs edges, so it feels set apart from the rest of the room.",
+				"A small flat-woven rug defines the spot. Add one plant at eye level, a haworthia on the windowsill is easy, and a warm light source.",
+				"In the evenings, a candle does more than any lamp to say 'this is where you slow down'."
+			]
+		}
+	],
+	"contact": {
+		"email": "hello@example.com",
+		"address": "C-Scheme, Jaipur, Rajasthan",
+		"instagram": "linenandclay.example"
+	}
+}

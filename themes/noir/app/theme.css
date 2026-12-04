@@ -39,10 +39,10 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--
 
 /* Delivery check + tracking (shipping.js) */
 .ship { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); padding: 2rem 1.5rem; border-bottom: 1px solid var(--line); }
-.ship label { display: block; font-family: var(--mono); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
-.ship div { display: flex; }
-.ship input { flex: 1; min-width: 0; font: inherit; font-family: var(--mono); padding: 0 .9rem; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-right: 0; }
-.ship output { display: block; margin-top: .6rem; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.ship label, .track-form label { display: block; font-family: var(--mono); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
+.ship div, .track-form div { display: flex; }
+.ship input, .track-form input { flex: 1; min-width: 0; font: inherit; font-family: var(--mono); padding: 0 .9rem; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-right: 0; }
+.ship output, .track-form output { display: block; margin-top: .6rem; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
 
 /* Checkout page (checkoutPage() in payments.js) */
 .co { padding: 2.5rem 0 4rem; }
@@ -113,3 +113,16 @@ a.btn { display: inline-block; text-align: center; text-decoration: none; }
 .co-coupon output { display: block; margin-top: .35rem; font-size: .85rem; }
 .co-discount { display: flex; justify-content: space-between; margin: 0 0 .5rem; }
 .co-referral { padding: .8rem 1rem; border: 1px dashed var(--line); margin: 1rem 0; }
+
+/* Every button shows hover and press. Track order page. */
+.btn { transition: opacity .15s, transform .1s, background .15s; }
+.btn:hover { opacity: .88; }
+.btn:active { transform: scale(.97); }
+.btn-plain:hover { opacity: 1; background: color-mix(in srgb, currentColor 8%, transparent); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.foot a { color: inherit; }
+.page { padding: 3rem 0 4rem; max-width: 40rem; }
+.page h1 { margin: 0 0 .5rem; }
+.page .lead, .page .muted { color: var(--muted, #666); }
+.track-form { margin: 1.5rem 0; }
+.co-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

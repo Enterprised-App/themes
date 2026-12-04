@@ -1,0 +1,413 @@
+{
+	"name": "Halo Basics",
+	"tagline": "Everyday clothes, made properly.",
+	"intro": "Heavy cotton tees, honest layers and bags that age well. Designed in Bengaluru, made in Tiruppur, priced without the markup.",
+	"currency": "INR",
+	"heroImage": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=1800",
+	"highlights": [
+		{
+			"title": "Free shipping over ₹999",
+			"text": "Anywhere in India, tracked from our door to yours."
+		},
+		{
+			"title": "Free size exchanges",
+			"text": "Within 15 days of delivery, no questions asked."
+		},
+		{
+			"title": "UPI, cards or COD",
+			"text": "Pay how you like. Cash on delivery on most pincodes."
+		},
+		{
+			"title": "Made in Tiruppur",
+			"text": "Knitted, dyed and sewn by one family-run factory."
+		}
+	],
+	"products": [
+		{
+			"id": "essential-tee",
+			"name": "Essential Tee",
+			"category": "Tops",
+			"badge": "Bestseller",
+			"price": 89900,
+			"image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1000",
+			"description": "A 220 GSM combed-cotton tee with a clean neck that keeps its shape wash after wash. Cut straight, not boxy.",
+			"details": [
+				{
+					"title": "Fabric and fit",
+					"body": "100% combed cotton, 220 GSM, bio-washed for a soft hand. Regular fit; take your usual size. Model is 6'0\" and wears M."
+				},
+				{
+					"title": "Size guide",
+					"body": "Chest (in): S 38, M 40, L 42, XL 44. Length (in): S 27, M 28, L 29, XL 30."
+				},
+				{
+					"title": "Care",
+					"body": "Machine wash cold, inside out. Dry in shade. Warm iron if needed."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Free shipping over ₹999. Free size exchanges within 15 days of delivery."
+				}
+			],
+			"reviews": [
+				{
+					"name": "Aditya R.",
+					"rating": 5,
+					"text": "Finally a plain tee that doesn't twist after a few washes. Ordered two more.",
+					"date": "2026-10-12"
+				},
+				{
+					"name": "Meera S.",
+					"rating": 5,
+					"text": "Thick without being hot. The M fits exactly like the size guide says.",
+					"date": "2026-11-02"
+				},
+				{
+					"name": "Karan P.",
+					"rating": 4,
+					"text": "Great tee. Wish it came in olive.",
+					"date": "2026-09-20"
+				}
+			],
+			"option": "S"
+		},
+		{
+			"id": "essential-tee-m",
+			"name": "Essential Tee, M",
+			"variantOf": "essential-tee",
+			"option": "M",
+			"price": 89900,
+			"image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1000",
+			"category": "Tops"
+		},
+		{
+			"id": "essential-tee-l",
+			"name": "Essential Tee, L",
+			"variantOf": "essential-tee",
+			"option": "L",
+			"price": 89900,
+			"image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1000",
+			"category": "Tops"
+		},
+		{
+			"id": "essential-tee-xl",
+			"name": "Essential Tee, XL",
+			"variantOf": "essential-tee",
+			"option": "XL",
+			"price": 89900,
+			"image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1000",
+			"category": "Tops"
+		},
+		{
+			"id": "heavyweight-hoodie",
+			"name": "Heavyweight Hoodie",
+			"category": "Layers",
+			"price": 249900,
+			"image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1000",
+			"description": "Brushed-back 400 GSM fleece, a double-lined hood and ribbed cuffs. Made for cold mornings and long flights.",
+			"details": [
+				{
+					"title": "Fabric and fit",
+					"body": "80% cotton, 20% polyester fleece, 400 GSM. Relaxed fit with dropped shoulders."
+				},
+				{
+					"title": "Size guide",
+					"body": "Chest (in): S 42, M 44, L 46, XL 48."
+				},
+				{
+					"title": "Care",
+					"body": "Machine wash cold, inside out. Do not tumble dry."
+				}
+			],
+			"reviews": [
+				{
+					"name": "Nikhil A.",
+					"rating": 5,
+					"text": "Properly heavy. Survived a Delhi January with just a tee under it.",
+					"date": "2026-01-18"
+				},
+				{
+					"name": "Tanya B.",
+					"rating": 4,
+					"text": "Lovely and warm, sleeves run a little long.",
+					"date": "2026-11-20"
+				}
+			],
+			"option": "S"
+		},
+		{
+			"id": "heavyweight-hoodie-m",
+			"name": "Heavyweight Hoodie, M",
+			"variantOf": "heavyweight-hoodie",
+			"option": "M",
+			"price": 249900,
+			"image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1000",
+			"category": "Layers"
+		},
+		{
+			"id": "heavyweight-hoodie-l",
+			"name": "Heavyweight Hoodie, L",
+			"variantOf": "heavyweight-hoodie",
+			"option": "L",
+			"price": 249900,
+			"image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1000",
+			"category": "Layers"
+		},
+		{
+			"id": "heavyweight-hoodie-xl",
+			"name": "Heavyweight Hoodie, XL",
+			"variantOf": "heavyweight-hoodie",
+			"option": "XL",
+			"price": 249900,
+			"image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1000",
+			"category": "Layers"
+		},
+		{
+			"id": "crew-sweatshirt",
+			"name": "Crew Sweatshirt",
+			"category": "Layers",
+			"badge": "New",
+			"price": 179900,
+			"image": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=1000",
+			"description": "A loopback cotton sweatshirt in off-white. Light enough for Bengaluru evenings, warm enough for Pune winters.",
+			"details": [
+				{
+					"title": "Fabric and fit",
+					"body": "100% cotton loopback, 330 GSM. Regular fit."
+				},
+				{
+					"title": "Care",
+					"body": "Machine wash cold. Dry flat in shade."
+				}
+			],
+			"reviews": [
+				{
+					"name": "Ishita M.",
+					"rating": 5,
+					"text": "The colour is a soft off-white, not stark. Exactly what I wanted.",
+					"date": "2026-11-28"
+				}
+			],
+			"option": "S"
+		},
+		{
+			"id": "crew-sweatshirt-m",
+			"name": "Crew Sweatshirt, M",
+			"variantOf": "crew-sweatshirt",
+			"option": "M",
+			"price": 179900,
+			"image": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=1000",
+			"category": "Layers"
+		},
+		{
+			"id": "crew-sweatshirt-l",
+			"name": "Crew Sweatshirt, L",
+			"variantOf": "crew-sweatshirt",
+			"option": "L",
+			"price": 179900,
+			"image": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=1000",
+			"category": "Layers"
+		},
+		{
+			"id": "crew-sweatshirt-xl",
+			"name": "Crew Sweatshirt, XL",
+			"variantOf": "crew-sweatshirt",
+			"option": "XL",
+			"price": 179900,
+			"image": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=1000",
+			"category": "Layers"
+		},
+		{
+			"id": "bomber-jacket",
+			"name": "Rust Bomber Jacket",
+			"category": "Layers",
+			"price": 349900,
+			"image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1000",
+			"description": "A water-resistant nylon bomber with a light quilted lining and two deep pockets.",
+			"details": [
+				{
+					"title": "Fabric and fit",
+					"body": "Nylon shell with a polyester lining. Regular fit; size up for layering."
+				},
+				{
+					"title": "Care",
+					"body": "Spot clean or gentle hand wash."
+				}
+			],
+			"option": "M"
+		},
+		{
+			"id": "bomber-jacket-l",
+			"name": "Rust Bomber Jacket, L",
+			"variantOf": "bomber-jacket",
+			"option": "L",
+			"price": 349900,
+			"image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1000",
+			"category": "Layers"
+		},
+		{
+			"id": "bomber-jacket-xl",
+			"name": "Rust Bomber Jacket, XL",
+			"variantOf": "bomber-jacket",
+			"option": "XL",
+			"price": 349900,
+			"image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1000",
+			"category": "Layers"
+		},
+		{
+			"id": "trucker-cap",
+			"name": "Trucker Cap",
+			"category": "Accessories",
+			"price": 69900,
+			"image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=1000",
+			"description": "A structured foam-front cap with a breathable mesh back and a snap strap. One size fits most.",
+			"reviews": [
+				{
+					"name": "Rohan D.",
+					"rating": 4,
+					"text": "Clean, no logo, fits well. Mesh keeps it cool.",
+					"date": "2026-08-30"
+				}
+			]
+		},
+		{
+			"id": "leather-backpack",
+			"name": "Leather Daypack",
+			"category": "Accessories",
+			"price": 599900,
+			"image": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=1000",
+			"description": "Full-grain leather with a padded 15\" laptop sleeve. It softens and darkens as you use it.",
+			"details": [
+				{
+					"title": "Size",
+					"body": "42 × 30 × 14 cm, 18 litres. Fits a 15-inch laptop."
+				},
+				{
+					"title": "Care",
+					"body": "Wipe with a dry cloth. Condition every few months."
+				}
+			],
+			"reviews": [
+				{
+					"name": "Sana K.",
+					"rating": 5,
+					"text": "Beautiful leather and the laptop sleeve is properly padded.",
+					"date": "2026-10-05"
+				}
+			]
+		}
+	],
+	"faqs": [
+		{
+			"q": "How do your sizes fit?",
+			"a": "Our tees are a regular fit and true to size. Each product has a size guide in inches; if you're between sizes, size up for a relaxed fit."
+		},
+		{
+			"q": "Can I exchange for a different size?",
+			"a": "Yes. Size exchanges are free within 15 days of delivery. Write to us with your order number and we'll arrange it."
+		},
+		{
+			"q": "Do you offer cash on delivery?",
+			"a": "Yes, on most pincodes. Use the delivery check on any product page to see if COD is available where you are."
+		},
+		{
+			"q": "How long does delivery take?",
+			"a": "2 to 4 days to most metros and 4 to 7 days elsewhere in India. You'll get a tracking number as soon as your order ships."
+		}
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Halo started with one question: why is a good plain tee so hard to find? We wanted heavy cotton, a neck that stays flat and a fit that works for most bodies, without paying for a logo.",
+				"Every piece is knitted, dyed and sewn by one family-run factory in Tiruppur that we visit every season. Fewer styles, made well, restocked often.",
+				"Thanks for shopping small. If something isn't right, tell us and we'll make it right."
+			]
+		},
+		{
+			"slug": "shipping",
+			"title": "Shipping",
+			"body": [
+				"Shipping is free on orders over ₹999. Below that, a flat ₹79 is added at checkout.",
+				"Orders ship from Bengaluru within 1 to 2 working days. Most metro pincodes get their parcel in 2 to 4 days, and the rest of India in 4 to 7.",
+				"You'll get a tracking number by email and SMS as soon as your parcel leaves us. Track it any time on our Track order page."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Returns and exchanges",
+			"body": [
+				"Size exchanges are free within 15 days of delivery. Unworn items with tags can be returned within 15 days for a refund.",
+				"To start a return, write to us with your order number and a photo if something arrived damaged. We'll arrange a pickup where the courier offers one.",
+				"Refunds go back to the original payment method within 5 to 7 working days of the item reaching us."
+			]
+		},
+		{
+			"slug": "contact",
+			"title": "Contact us",
+			"body": [
+				"Write to hello@example.com and we'll reply within one working day, Monday to Saturday.",
+				"Please include your order number if your message is about an order. For tracking, the Track order page is quickest."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Halo Basics collects only what it needs to deliver your order: your name, phone, email and address. We never sell your details.",
+				"Payments are handled by our payment provider; we never see or store your card or UPI details.",
+				"Write to hello@example.com to see or delete the details we hold about you."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms of sale",
+			"body": [
+				"Prices are in Indian rupees and include GST. The price you pay is the one shown at checkout.",
+				"We ship within India only. If an item is out of stock after you order, we'll refund you in full straight away."
+			]
+		}
+	],
+	"posts": [
+		{
+			"slug": "how-to-pick-a-tee-that-lasts",
+			"title": "How to pick a tee that lasts",
+			"date": "2026-11-18",
+			"image": "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=1000",
+			"excerpt": "GSM, combed cotton, bio-wash: what the words on the label mean, and which ones matter.",
+			"products": [
+				"essential-tee",
+				"crew-sweatshirt"
+			],
+			"body": [
+				"Most tees lose their shape for the same three reasons: thin fabric, short-fibre cotton and a neck rib that wasn't built to stretch back.",
+				"GSM (grams per square metre) tells you how heavy the fabric is. Under 160 feels thin and twists; 200 to 240 is the sweet spot for an everyday tee that drapes well and lasts.",
+				"Combed cotton has the short fibres brushed out, so the yarn is smoother and pills less. Bio-washing softens it before you ever wear it, so it doesn't shrink much later.",
+				"Finally, wash inside out in cold water and dry in the shade. Heat and sunlight do more damage than any number of washes."
+			]
+		},
+		{
+			"slug": "layering-for-indian-winters",
+			"title": "Layering for Indian winters",
+			"date": "2026-10-30",
+			"image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1000",
+			"excerpt": "From a Bengaluru evening to a Delhi January: three layers that cover most of India.",
+			"products": [
+				"heavyweight-hoodie",
+				"bomber-jacket",
+				"essential-tee"
+			],
+			"body": [
+				"Indian winters vary more than anywhere: a light sweatshirt is enough in the south, while the north needs real warmth for a few weeks.",
+				"Start with a cotton tee as the base, it breathes indoors. Add a loopback sweatshirt or a heavyweight hoodie depending on how cold it gets.",
+				"For travel and wind, a light bomber on top keeps the warmth in without bulk, and comes off easily once the sun is out."
+			]
+		}
+	],
+	"contact": {
+		"email": "hello@example.com",
+		"address": "Indiranagar, Bengaluru, Karnataka",
+		"instagram": "halobasics.example"
+	}
+}

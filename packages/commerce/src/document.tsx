@@ -6,8 +6,10 @@ import { CartProvider, useCart } from "./cart";
 import { StoreStyles } from "./styles";
 import type { StoreData } from "./types";
 
-type RootData = { store: StoreData; customCss: string };
-export const rootLoader = ({ context }: LoaderFunctionArgs): RootData => ({ store: context.store, customCss: context.customCss });
+type RootData = { store: StoreData; customCss: string; preview: boolean };
+export const rootLoader = ({ context }: LoaderFunctionArgs): RootData => ({ store: context.store, customCss: context.customCss, preview: context.preview });
+/** True on the theme's own preview site; false on real stores. */
+export const usePreview = () => (useRouteLoaderData("root") as RootData).preview;
 
 /** The store's data, anywhere under the root route. */
 export const useStore = (): StoreData => (useRouteLoaderData("root") as RootData).store;
