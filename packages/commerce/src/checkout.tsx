@@ -1,0 +1,213 @@
+// The /checkout page: contact, delivery address and order notes, an order summary, and payment through the store's
+// Razorpay or Cashfree account (POST /api/checkout, then the provider's own checkout). Themes style the .co-* classes.
+// ?buy=<id>&qty=<n> checks out one product (Buy now) and leaves the cart alone; otherwise it checks out the cart.
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link, useSearchParams } from "react-router";
+import { useCart } from "./cart";
+import { DIAL, STATES } from "./fields";
+// ?cart=<id>:<qty>,… (links from the store's customer MCP) replaces the cart, then checks out as usual.
+import { money, type StoreData } from "./types";
+
+type Order = Record<string, any>;
+const post = (path: string, body: unknown): Promise<Order> =>
+	fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json() as Promise<Order>);
+const scripts: Record<string, Promise<unknown>> = {};
+const load = (src: string) => (scripts[src] ??= new Promise((ok, fail) => { document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: ok, onerror: fail })); }));
+const DETAILS = "checkout:details"; // what the buyer typed last time, minus notes
+const PENDING = "checkout:pending"; // "cart" or "buy": whether to empty the cart once paid
+
+export function Checkout({ store }: { store: StoreData }) {
+	const cart = useCart();
+	const [params, setParams] = useSearchParams();
+	const form = useRef<HTMLFormElement>(null);
+	const [error, setError] = useState<{ message: string; field?: string } | null>(null);
+	const [busy, setBusy] = useState<string | null>(null);
+	const [done, setDone] = useState<number | null>(null);
+	const [pinNote, setPinNote] = useState("");
+	const [referral, setReferral] = useState<string | null>(null);
+	// Coupon or referral code: priced by the store backend, which checks it again at payment.
+	const [code, setCode] = useState("");
+	const [applied, setApplied] = useState<{ code: string; label: string; discount: number; total: number } | null>(null);
+	const [codeError, setCodeError] = useState("");
+	const [linkedCode, setLinkedCode] = useState<string | null>(null); // from ?coupon=, applied once the cart is loaded
+
+	const single = store.products.find((p) => p.id === params.get("buy"));
+	const items = single
+		? [{ product: single, qty: Math.max(1, Math.min(99, Number(params.get("qty")) || 1)) }]
+		: cart.lines.map(({ product, qty }) => ({ product, qty }));
+	const total = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+	const fmt = (minor: number) => money(minor, store.currency);
+
+	const buyer = () => {
+		const v = (name: string) => (form.current?.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() || undefined;
+		return { email: v("email"), state: v("state"), city: v("city"), pincode: v("pincode") };
+	};
+	async function applyCode(value = code) {
+		setCodeError("");
+		if (!value.trim()) return setApplied(null);
+		const r: Order = await post("/api/cart", { items: items.map((i) => ({ id: i.product.id, qty: i.qty })), coupon: value, buyer: buyer() }).catch((): Order => ({ error: "Couldn't check that code. Try again." }));
+		if (r.error) { setApplied(null); return setCodeError(r.error); }
+		setApplied(r.coupon ? { ...r.coupon, discount: r.discount, total: r.total } : null);
+	}
+	// The cart changed: the discount may have too.
+	const cartKey = items.map((i) => `${i.product.id}:${i.qty}`).join(",");
+	useEffect(() => {
+		if (linkedCode && items.length) { applyCode(linkedCode); setLinkedCode(null); }
+		else if (applied) applyCode(applied.code);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [cartKey, linkedCode]);
+
+	function finish(paid: boolean, number?: number, referralCode?: string | null) {
+		setBusy(null);
+		if (!paid) return setError({ message: "Payment wasn't completed. You can try again." });
+		if (sessionStorage.getItem(PENDING) !== "buy") cart.clear();
+		sessionStorage.removeItem(PENDING);
+		setDone(number ?? 0);
+		setReferral(referralCode ?? null);
+		scrollTo(0, 0);
+	}
+
+	// Fill in last time's details, and finish a redirect-based payment (Cashfree comes back to /checkout?order_id=).
+	useEffect(() => {
+		try {
+			const saved = JSON.parse(localStorage.getItem(DETAILS) || "{}");
+			for (const [k, v] of Object.entries(saved)) {
+				const el = form.current?.elements.namedItem(k);
+				if (el && "value" in el && !el.value) el.value = String(v);
+			}
+		} catch { /* nothing saved */ }
+		const shared = params.get("cart");
+		if (shared) {
+			cart.clear();
+			for (const part of shared.split(",")) { const [id, n] = part.split(":"); if (store.products.some((p) => p.id === id)) cart.add(id, Number(n) || 1); }
+			cart.setOpen(false);
+			setParams({}, { replace: true });
+		}
+		const linked = params.get("coupon");
+		if (linked) { setCode(linked.toUpperCase()); setLinkedCode(linked); }
+		const returned = params.get("order_id");
+		if (returned) {
+			setParams({}, { replace: true });
+			setBusy("Confirming payment…");
+			post("/api/verify", { orderId: returned }).then(({ paid, number, referralCode }) => finish(paid, number, referralCode), () => finish(false));
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	async function checkPincode(pin: string) {
+		setPinNote("");
+		if (!/^[1-9]\d{5}$/.test(pin)) return;
+		const r: Order = await fetch(`/api/delivery?pin=${pin}`).then((res) => res.json() as Promise<Order>).catch(() => ({}));
+		if (r.error || r.serviceable === undefined) return; // shipping not set up: say nothing
+		setPinNote(r.serviceable ? `We deliver to ${r.city || "this pincode"}${r.cod ? ". Cash on delivery available." : "."}` : "We may not deliver to this pincode yet.");
+		const city = form.current?.elements.namedItem("city") as HTMLInputElement | null;
+		if (r.city && city && !city.value) city.value = String(r.city).toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+	}
+
+	async function submit(e: FormEvent<HTMLFormElement>) {
+		e.preventDefault();
+		setError(null);
+		const customer = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+		const { notes: _, ...remember } = customer;
+		localStorage.setItem(DETAILS, JSON.stringify(remember));
+		sessionStorage.setItem(PENDING, single ? "buy" : "cart");
+		setBusy("Processing…");
+		try {
+			const o = await post("/api/checkout", { items: items.map((i) => ({ id: i.product.id, qty: i.qty })), customer, coupon: applied?.code });
+			if (o.error) {
+				setBusy(null);
+				if (o.field === "coupon") { setApplied(null); setCodeError(o.error); return; }
+				setError({ message: o.error, field: o.field });
+				const el = o.field && form.current?.elements.namedItem(o.field);
+				if (el instanceof HTMLElement) el.focus();
+				return;
+			}
+			await load(o.sdk);
+			const w = window as any;
+			if (o.provider === "razorpay") {
+				new w.Razorpay({
+					key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency, name: o.name, description: o.description, prefill: o.prefill,
+					handler: (r: Order) => post("/api/verify", { orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature })
+						.then(({ paid, number, referralCode }) => finish(paid, number, referralCode), () => finish(false)),
+					modal: { ondismiss: () => setBusy(null) },
+				}).open();
+			} else if (o.provider === "cashfree") {
+				w.Cashfree({ mode: o.mode }).checkout({ paymentSessionId: o.paymentSessionId, redirectTarget: "_self" });
+			}
+		} catch {
+			setBusy(null);
+			setError({ message: "Something went wrong. Please try again." });
+		}
+	}
+
+	if (done) return (
+		<div className="co"><section className="co-message"><h1>Thank you!</h1><p>Your order is confirmed. Your order number is <strong>#{done}</strong>. Keep it for any questions about your order.</p>
+			{referral && <p className="co-referral">Share your code <strong>{referral}</strong> with friends: they get a discount on their first order, and you get a reward when they buy.</p>}
+			<Link className="btn" to="/">Continue shopping</Link></section></div>
+	);
+	if (cart.ready && !items.length && !busy) return (
+		<div className="co"><section className="co-message"><h1>Your cart is empty</h1><p>Add something you like, then come back here to check out.</p><Link className="btn" to="/">Continue shopping</Link></section></div>
+	);
+
+	const invalid = (name: string) => (error?.field === name ? true : undefined);
+	const clear = (name: string) => () => { if (error?.field === name) setError(null); };
+	const field = (label: React.ReactNode, input: React.ReactNode, className = "") => <label className={`co-field ${className}`}><span>{label}</span>{input}</label>;
+	return (
+		<div className="co">
+			<div className="co-grid">
+				<section className="co-main">
+					<h1>Checkout</h1>
+					<form ref={form} id="co-form" className="co-form" onSubmit={submit}>
+						<fieldset><legend>Contact</legend>
+							{field("Full name", <input name="name" autoComplete="name" required minLength={2} maxLength={80} aria-invalid={invalid("name")} onInput={clear("name")} />)}
+							<div className="co-row co-phone">
+								{field("Country code", <select name="dial" autoComplete="tel-country-code" required aria-invalid={invalid("dial")}>{DIAL.map(([d, c]) => <option key={d} value={d}>{c} ({d})</option>)}</select>)}
+								{field("Mobile number", <input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" required pattern="[0-9 ]{6,16}" maxLength={16} aria-invalid={invalid("phone")} onInput={clear("phone")} />)}
+							</div>
+							{field("Email", <input name="email" type="email" autoComplete="email" required maxLength={120} aria-invalid={invalid("email")} onInput={clear("email")} />)}
+						</fieldset>
+						<fieldset><legend>Delivery address</legend>
+							{field("Address", <textarea name="address" rows={3} autoComplete="street-address" required minLength={5} maxLength={300} placeholder="House or flat number, building, street, area" aria-invalid={invalid("address")} onInput={clear("address")} />)}
+							{field(<>Landmark <small>(optional)</small></>, <input name="landmark" maxLength={100} placeholder="Near…" />)}
+							<div className="co-row co-row-3">
+								{field("Pincode", <input name="pincode" inputMode="numeric" autoComplete="postal-code" required pattern="[1-9][0-9]{5}" maxLength={6} aria-invalid={invalid("pincode")} onInput={(e) => { clear("pincode")(); checkPincode(e.currentTarget.value.trim()); }} />)}
+								{field("City", <input name="city" autoComplete="address-level2" required minLength={2} maxLength={60} aria-invalid={invalid("city")} onInput={clear("city")} />)}
+								{field("State", <select name="state" autoComplete="address-level1" required defaultValue="" aria-invalid={invalid("state")}><option value="">Select</option>{STATES.map((s) => <option key={s}>{s}</option>)}</select>)}
+							</div>
+							<output className="co-hint" aria-live="polite">{pinNote}</output>
+							<p className="co-hint">Country: India. We deliver within India only.</p>
+						</fieldset>
+						<fieldset><legend>Order notes <small>(optional)</small></legend>
+							{field(<span className="co-sr">Order notes</span>, <textarea name="notes" rows={3} maxLength={300} placeholder="Delivery instructions, a gift message…" />)}
+						</fieldset>
+					</form>
+				</section>
+				<aside className="co-summary" aria-label="Order summary">
+					<h2>Order summary</h2>
+					<ul className="co-lines">
+						{items.map(({ product: p, qty }) => (
+							<li key={p.id}>
+								<img alt="" src={p.image} hidden={!p.image} />
+								<span><b>{p.name}</b><small>Qty {qty}</small></span>
+								<span>{fmt(p.price * qty)}</span>
+							</li>
+						))}
+					</ul>
+					<form className="co-coupon" onSubmit={(e) => { e.preventDefault(); applyCode(); }}>
+						<label htmlFor="co-code">Coupon or referral code</label>
+						<div>
+							<input id="co-code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setCodeError(""); }} autoCapitalize="characters" maxLength={30} aria-invalid={codeError ? true : undefined} aria-describedby="co-code-note" />
+							{applied ? <button type="button" className="btn btn-ghost" onClick={() => { setApplied(null); setCode(""); }}>Remove</button> : <button className="btn btn-ghost" disabled={!code.trim()}>Apply</button>}
+						</div>
+						<output id="co-code-note" aria-live="polite" className={codeError ? "co-error" : "co-hint"}>{codeError || (applied ? `${applied.code}: ${applied.label}` : "")}</output>
+					</form>
+					{applied && <p className="co-discount"><span>Discount</span><span>−{fmt(applied.discount)}</span></p>}
+					<p className="co-total"><span>Total</span><span>{fmt(applied?.total ?? total)}</span></p>
+					<button className="btn btn-block co-pay" form="co-form" disabled={!!busy || !items.length}>{busy ?? `Pay ${fmt(applied?.total ?? total)}`}</button>
+					<p className="co-error" role="alert">{error?.message}</p>
+					<p className="co-hint">You'll pay on a secure page from our payment partner.</p>
+				</aside>
+			</div>
+		</div>
+	);
+}

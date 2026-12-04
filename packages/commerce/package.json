@@ -1,0 +1,17 @@
+{
+	"name": "@enterprised/commerce",
+	"private": true,
+	"type": "module",
+	"description": "What every Enterprised theme shares: store data, cart, checkout, payments (Razorpay, Cashfree) and shipping (Delhivery).",
+	"exports": {
+		".": "./src/index.ts",
+		"./server": "./src/server.ts",
+		"./entry.server": "./src/entry.server.tsx"
+	},
+	"peerDependencies": {
+		"react": "^19",
+		"react-dom": "^19",
+		"react-router": "^7",
+		"isbot": "^5"
+	}
+}
