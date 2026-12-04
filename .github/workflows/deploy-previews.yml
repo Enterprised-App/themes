@@ -1,24 +1,35 @@
-name: Deploy theme previews
+name: Build themes
 on:
   push:
     branches: [main]
-    paths: ["themes/**", "lib/**"]
   pull_request:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Test payments
-        run: node --test
-      - name: Theme copies of payments.js are in sync
-        run: node scripts/sync.mjs && git diff --exit-code themes
-      - name: Deploy every theme
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      - run: node scripts/package.mjs
+      # Enterprised deploys stores from this branch (dist/<theme>/manifest.json, server/, client/).
+      - name: Publish the build branch
+        if: github.event_name != 'pull_request'
+        run: |
+          cd dist
+          git init -q -b build
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Build of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" build
+      - name: Deploy previews
         if: github.event_name != 'pull_request'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: for d in themes/*/; do (cd "$d" && npx -y wrangler@4 deploy); done
+        run: for d in themes/*/; do (cd "$d" && npx wrangler deploy); done
