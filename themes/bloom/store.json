@@ -1,0 +1,14 @@
+{
+	"name": "Bloom House",
+	"tagline": "Small things that make a home feel good.",
+	"currency": "INR",
+	"products": [
+		{ "id": "soy-candle", "name": "Mogra Soy Candle", "category": "Home", "badge": "Bestseller", "description": "Hand-poured soy wax with a cotton wick. About 40 hours of burn time.", "price": 89900, "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900" },
+		{ "id": "stoneware-cups", "name": "Stoneware Cups, set of 4", "category": "Home", "description": "Wheel-thrown and glazed by hand, so no two are quite alike.", "price": 149900, "image": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=900" },
+		{ "id": "bud-vases", "name": "Wooden Bud Vases, pair", "category": "Home", "description": "Turned mango wood with a glass insert for fresh stems.", "price": 119900, "image": "https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=900" },
+		{ "id": "haworthia", "name": "Haworthia in a Glazed Pot", "category": "Plants", "badge": "New", "description": "A small succulent that is happy on a bright desk. Water every two weeks.", "price": 54900, "image": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=900" },
+		{ "id": "mini-cactus", "name": "Mini Cactus, terracotta pot", "category": "Plants", "description": "Needs sun and almost no water.", "price": 34900, "image": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=900" },
+		{ "id": "face-oil", "name": "Saffron Face Oil, 30ml", "category": "Self-care", "description": "A light blend of plant oils for the evening routine.", "price": 99900, "image": "https://images.unsplash.com/photo-1617897903246-719242758050?w=900" },
+		{ "id": "body-oil", "name": "Sandalwood Body Oil, 100ml", "category": "Self-care", "description": "Warm and woody. Massage in after a bath.", "price": 79900, "image": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=900" }
+	]
+}

@@ -4,9 +4,11 @@ Storefront themes for [Enterprised](https://enterprised.app). Every theme takes 
 
 | Theme | Preview |
 | --- | --- |
-| Enterprised | https://enterprised-theme-enterprised.graycup-enterprises.workers.dev |
-| Kraft | https://enterprised-theme-kraft.graycup-enterprises.workers.dev |
-| Noir | https://enterprised-theme-noir.graycup-enterprises.workers.dev |
+| Enterprised | https://enterprised.enterprised.app |
+| Kraft | https://kraft.enterprised.app |
+| Noir | https://noir.enterprised.app |
+| Market | https://market.enterprised.app |
+| Bloom | https://bloom.enterprised.app |
 
 ## How a theme works
 
@@ -28,5 +30,7 @@ npm test && npm run typecheck && npm run build
 ```
 
 ## Release
+
+Previews live at `<id>.enterprised.app`. DNS is one proxied wildcard record (`*.enterprised.app`, AAAA `100::`); each theme's `wrangler.jsonc` adds its own route, so a new theme needs no DNS change.
 
 Every push to `main` builds all themes, publishes them to the `build` branch (`<id>/manifest.json`, `server/`, `client/`, made by `scripts/package.mjs`) and deploys the previews. Stores pick up a new build the next time they publish.

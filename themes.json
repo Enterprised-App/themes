@@ -6,7 +6,7 @@
 		"files": [
 			"store.json"
 		],
-		"preview": "https://enterprised-theme-enterprised.graycup-enterprises.workers.dev"
+		"preview": "https://enterprised.enterprised.app"
 	},
 	{
 		"id": "kraft",
@@ -15,7 +15,7 @@
 		"files": [
 			"store.json"
 		],
-		"preview": "https://enterprised-theme-kraft.graycup-enterprises.workers.dev"
+		"preview": "https://kraft.enterprised.app"
 	},
 	{
 		"id": "noir",
@@ -24,6 +24,24 @@
 		"files": [
 			"store.json"
 		],
-		"preview": "https://enterprised-theme-noir.graycup-enterprises.workers.dev"
+		"preview": "https://noir.enterprised.app"
+	},
+	{
+		"id": "market",
+		"name": "Market",
+		"description": "Clean white catalogue with an announcement bar, category filter pills and a product grid with badges. For shops with many products.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://market.enterprised.app"
+	},
+	{
+		"id": "bloom",
+		"name": "Bloom",
+		"description": "Soft blush pastels, a big tagline hero and rounded cards. For home decor, plants and self-care.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://bloom.enterprised.app"
 	}
 ]

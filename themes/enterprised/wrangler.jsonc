@@ -3,5 +3,8 @@
 	"$schema": "../../node_modules/wrangler/config-schema.json",
 	"name": "enterprised-theme-enterprised",
 	"main": "./workers/app.ts",
-	"compatibility_date": "2025-10-08"
+	"compatibility_date": "2025-10-08",
+	// Preview at <id>.enterprised.app. DNS is one proxied wildcard record (*.enterprised.app), so a new theme needs only this route.
+	"routes": [{ "pattern": "enterprised.enterprised.app/*", "zone_name": "enterprised.app" }],
+	"workers_dev": true
 }
