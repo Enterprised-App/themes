@@ -1,0 +1,1 @@
+const e=(o,t)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:t,minimumFractionDigits:o%100?2:0,maximumFractionDigits:2}).format(o/100),n=o=>`/products/${encodeURIComponent(o.id)}`,c=(o,t=1)=>`/checkout?buy=${encodeURIComponent(o)}&qty=${t}`;export{c as b,e as m,n as p};

@@ -1,0 +1,25 @@
+{
+	"main": "index.js",
+	"server": [
+		"assets/server-build-CjZ0AU_z.js",
+		"assets/worker-entry-BplfS6xg.js",
+		"index.js"
+	],
+	"client": [
+		"assets/cart-BgdblL_G.js",
+		"assets/checkout-B_vq-v9q.js",
+		"assets/chunk-6KYCQHYJ-zH49I-Nd.js",
+		"assets/delivery-BJnMcdJB.js",
+		"assets/document-DqZ6H-fR.js",
+		"assets/entry.client-CkUjtzCk.js",
+		"assets/home-CQVkVpyX.js",
+		"assets/jsx-runtime-u17CrQMm.js",
+		"assets/manifest-1e22dc2b.js",
+		"assets/not-found-DDuVTNaf.js",
+		"assets/product-DxANnFg2.js",
+		"assets/root-B1oUJO-2.js",
+		"assets/theme-DPa_WMN5.css",
+		"assets/track-BSer9xjV.js",
+		"assets/types-CAAt_3RQ.js"
+	]
+}
