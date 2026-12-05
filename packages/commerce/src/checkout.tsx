@@ -15,6 +15,7 @@ const scripts: Record<string, Promise<unknown>> = {};
 const load = (src: string) => (scripts[src] ??= new Promise((ok, fail) => { document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: ok, onerror: fail })); }));
 const DETAILS = "checkout:details"; // what the buyer typed last time, minus notes
 const PENDING = "checkout:pending"; // "cart" or "buy": whether to empty the cart once paid
+const ATTEMPT = "checkout:attempt"; // { order, key }: pressing pay again for the same order gets the same one back
 
 export function Checkout({ store }: { store: StoreData }) {
 	const cart = useCart();
@@ -62,12 +63,13 @@ export function Checkout({ store }: { store: StoreData }) {
 		if (!paid) return setError({ message: "Payment wasn't completed. You can try again." });
 		if (sessionStorage.getItem(PENDING) !== "buy") cart.clear();
 		sessionStorage.removeItem(PENDING);
+		sessionStorage.removeItem(ATTEMPT);
 		setDone(number ?? 0);
 		setReferral(referralCode ?? null);
 		scrollTo(0, 0);
 	}
 
-	// Fill in last time's details, and finish a redirect-based payment (Cashfree comes back to /checkout?order_id=).
+	// Fill in last time's details, and finish a redirect-based payment (Cashfree and Stripe come back to /checkout?order_id=).
 	useEffect(() => {
 		try {
 			const saved = JSON.parse(localStorage.getItem(DETAILS) || "{}");
@@ -113,7 +115,13 @@ export function Checkout({ store }: { store: StoreData }) {
 		sessionStorage.setItem(PENDING, single ? "buy" : "cart");
 		setBusy("Processing…");
 		try {
-			const o = await post("/api/checkout", { items: items.map((i) => ({ id: i.product.id, qty: i.qty })), customer, coupon: applied?.code });
+			const body = { items: items.map((i) => ({ id: i.product.id, qty: i.qty })), customer, coupon: applied?.code };
+			const order = JSON.stringify(body);
+			const last = JSON.parse(sessionStorage.getItem(ATTEMPT) ?? "null") as { order: string; key: string } | null;
+			const idempotencyKey = last?.order === order ? last.key : crypto.randomUUID();
+			sessionStorage.setItem(ATTEMPT, JSON.stringify({ order, key: idempotencyKey }));
+			const o = await post("/api/checkout", { ...body, idempotencyKey });
+			if (o.field === "attempt") sessionStorage.removeItem(ATTEMPT);
 			if (o.error) {
 				setBusy(null);
 				if (o.field === "coupon") { setApplied(null); setCodeError(o.error); return; }
@@ -122,6 +130,7 @@ export function Checkout({ store }: { store: StoreData }) {
 				if (el instanceof HTMLElement) el.focus();
 				return;
 			}
+			if (o.provider === "stripe") return location.assign(o.url); // Stripe's own page; it comes back with ?order_id=
 			await load(o.sdk);
 			const w = window as any;
 			if (o.provider === "razorpay") {
