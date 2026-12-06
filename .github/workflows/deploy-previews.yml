@@ -18,6 +18,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: node scripts/package.mjs
+      # Runs every built theme as a store (packages/testkit). A failure stops the publish below.
+      - run: node packages/testkit/src/cli.js --random 20
       # Enterprised deploys stores from this branch (dist/<theme>/manifest.json, server/, client/).
       - name: Publish the build branch
         if: github.event_name != 'pull_request'

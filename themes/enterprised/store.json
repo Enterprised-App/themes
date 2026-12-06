@@ -6,5 +6,42 @@
 		{ "id": "starter-kit", "name": "Starter Kit", "description": "Everything you need to get going.", "price": 49900, "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" },
 		{ "id": "pro-pack", "name": "Pro Pack", "description": "For teams that ship every day.", "price": 149900, "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" },
 		{ "id": "gift-card", "name": "Gift Card", "description": "Let them pick.", "price": 100000, "image": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600" }
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Enterprised Store is an independent online store. Tell shoppers who you are, what you make and why."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Refunds and cancellation",
+			"body": [
+				"You can cancel an order for a full refund any time before it is shipped. Write to us with your order number.",
+				"If something arrives damaged or wrong, tell us within 7 days of delivery with a photo and we will replace it or refund you.",
+				"Refunds go back to the original payment method, usually within 5 to 7 working days."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Enterprised Store collects only what is needed to deliver your order: your name, phone number, email and address. We do not sell your details.",
+				"Payments are handled by our payment provider. We do not see or store your card or UPI details.",
+				"Reviews you post show the name you enter, your rating and your text.",
+				"Contact us to see, correct or delete the details we hold about you."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms and conditions",
+			"body": [
+				"Prices are shown in the store currency. The price you pay is the one shown at checkout.",
+				"Orders are accepted when payment is confirmed. If an item turns out to be unavailable, we refund you in full.",
+				"Product pictures are for illustration; handmade and natural goods can vary slightly."
+			]
+		}
 	]
 }

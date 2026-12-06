@@ -11,7 +11,7 @@ export const loader = rootLoader;
 const Shell = motionShell(theme);
 
 export function Layout({ children }: { children: React.ReactNode }) {
-	return <StoreDocument shell={Shell}>{children}</StoreDocument>;
+	return <StoreDocument theme={theme} shell={Shell}>{children}</StoreDocument>;
 }
 
 export default function App() {

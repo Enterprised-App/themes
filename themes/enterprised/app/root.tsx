@@ -1,6 +1,6 @@
 // Enterprised theme: clean neutral storefront, yellow call to action. Layout: header with cart, footer, cart drawer.
 import { isRouteErrorResponse, Link, Outlet } from "react-router";
-import { money, productHref, rootLoader, StoreDocument, useCart, useCartDrawer, type StoreData } from "@enterprised/commerce";
+import { money, BuiltWithBadge, productHref, PageLinks, rootLoader, StoreDocument, useCart, useCartDrawer, type StoreData } from "@enterprised/commerce";
 import type { Route } from "./+types/root";
 import css from "./theme.css?url";
 
@@ -8,7 +8,7 @@ export const links: Route.LinksFunction = () => [{ rel: "stylesheet", href: css 
 export const loader = rootLoader;
 
 export function Layout({ children }: { children: React.ReactNode }) {
-	return <StoreDocument shell={Shell}>{children}</StoreDocument>;
+	return <StoreDocument theme={{ id: "enterprised", name: "Enterprised" }} shell={Shell}>{children}</StoreDocument>;
 }
 
 function Shell({ store, children }: { store: StoreData; children: React.ReactNode }) {
@@ -17,7 +17,8 @@ function Shell({ store, children }: { store: StoreData; children: React.ReactNod
 			<div className="container">
 				<Header store={store} />
 				{children}
-				<footer className="footer"><span>© {new Date().getFullYear()} {store.name}</span><Link to="/track">Track your order</Link></footer>
+				<footer className="footer"><span>© {new Date().getFullYear()} {store.name}</span><Link to="/track">Track your order</Link> <PageLinks store={store} /></footer>
+				{store.badge && <p style={{ display: "flex", justifyContent: "center", margin: 0, padding: "0 16px 24px" }}><BuiltWithBadge /></p>}
 			</div>
 			<Drawer currency={store.currency} />
 		</>

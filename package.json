@@ -4,8 +4,9 @@
 	"type": "module",
 	"workspaces": ["packages/*", "themes/*"],
 	"scripts": {
-		"test": "node --test packages/commerce/src/*.test.js",
+		"test": "node --test packages/commerce/src/*.test.js packages/testkit/test/*.test.js",
 		"build": "npm run build --workspaces --if-present",
-		"typecheck": "npm run typecheck --workspaces --if-present"
+		"typecheck": "npm run typecheck --workspaces --if-present",
+		"test:themes": "npm run build && node scripts/package.mjs && node packages/testkit/src/cli.js"
 	}
 }

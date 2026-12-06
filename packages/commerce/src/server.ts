@@ -19,13 +19,16 @@ declare module "react-router" {
 export type StoreEnv = { STORE?: StoreData; CUSTOM_CSS?: string; STORE_SLUG?: string; PLATFORM?: Fetcher } & Record<string, unknown>;
 
 // Store path → store API path.
-const FORWARD: Record<string, string> = { "/api/cart": "/cart", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/mcp": "/mcp" };
+const FORWARD: Record<string, string> = { "/api/cart": "/cart", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/api/reviews": "/reviews", "/mcp": "/mcp" };
 
 async function forward(request: Request, env: StoreEnv, to: string) {
-	if (!env.PLATFORM || !env.STORE_SLUG) return Response.json({ error: "Checkout is not available in this preview." }, { status: 503 });
+	if (!env.PLATFORM || !env.STORE_SLUG) return Response.json({ error: "Not available in this preview." }, { status: 503 });
 	const headers = new Headers({ "content-type": request.headers.get("content-type") ?? "application/json", "x-enterprised-source": "web" });
+	// The shopper's address, so the store API can limit how often one person posts a review.
+	const ip = request.headers.get("cf-connecting-ip");
+	if (ip) headers.set("x-enterprised-ip", ip);
 	const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.text();
-	return env.PLATFORM.fetch(`https://localhost/api/v1/stores/${env.STORE_SLUG}${to}`, { method: request.method, headers, body });
+	return env.PLATFORM.fetch(`https://localhost/api/v1/stores/${env.STORE_SLUG}${to}${new URL(request.url).search}`, { method: request.method, headers, body });
 }
 
 export function createStoreWorker(sample: StoreData, build: () => Promise<ServerBuild>, mode?: string) {
@@ -33,7 +36,7 @@ export function createStoreWorker(sample: StoreData, build: () => Promise<Server
 	return {
 		async fetch(request: Request, env: StoreEnv) {
 			const to = FORWARD[new URL(request.url).pathname];
-			if (to && (request.method === "POST" || to === "/mcp")) return forward(request, env, to);
+			if (to && (request.method === "POST" || to === "/mcp" || to === "/reviews")) return forward(request, env, to);
 			// /api/delivery and /api/track (Delhivery); everything else is a page.
 			const store = env.STORE ?? sample;
 			return (await handleShipping(request, env)) ?? render(request, { store, customCss: env.CUSTOM_CSS ?? "", preview: !env.STORE });

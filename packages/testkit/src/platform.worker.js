@@ -1,0 +1,57 @@
+// A stand-in for the Enterprised store API (enterprised-app: workers/lib/store-api.ts), so a theme can be tested with no
+// app running. It prices from the same STORE data the theme gets and answers in the app's shapes, without taking payment.
+// Every reply carries x-mock-received: "<METHOD> <path> source=<x-enterprised-source>" so tests can see what arrived.
+// Coupon TEST10 takes 10% off; any other code is refused the way the app refuses it ({ error, field: "coupon" }).
+
+const json = (body, request, status = 200) => {
+	const u = new URL(request.url);
+	return Response.json(body, { status, headers: { "x-mock-received": `${request.method} ${u.pathname} source=${request.headers.get("x-enterprised-source") ?? ""}` } });
+};
+
+function price(store, items, coupon) {
+	if (!Array.isArray(items) || !items.length) return { error: "Your cart is empty" };
+	const lines = [];
+	for (const i of items) {
+		const [id] = String(i?.id).split("::");
+		const product = store.products.find((p) => p.id === id);
+		if (!product) return { error: `No product ${i?.id}` };
+		const qty = Math.max(1, Math.min(99, Number(i.qty) || 1));
+		lines.push({ id: product.id, name: product.name, price: product.price, qty, total: product.price * qty });
+	}
+	const subtotal = lines.reduce((s, l) => s + l.total, 0);
+	if (coupon && String(coupon).toUpperCase() !== "TEST10") return { error: "That code isn't valid", field: "coupon" };
+	const discount = coupon ? Math.round(subtotal / 10) : 0;
+	return { lines, subtotal, discount, total: subtotal - discount, currency: store.currency, ...(coupon ? { coupon: { code: "TEST10", label: "10% off" } } : {}) };
+}
+
+let orders = 1000;
+
+export default {
+	async fetch(request, env) {
+		const path = new URL(request.url).pathname.replace(/^\/api\/v1\/stores\/[^/]+/, "");
+		const store = env.STORE ?? { name: "Test store", currency: "INR", products: [] };
+		const body = request.method === "POST" ? await request.json().catch(() => null) : null;
+		if (request.method === "POST" && !body) return json({ error: "Invalid JSON" }, request, 400);
+
+		if (path === "/cart" && request.method === "POST") {
+			const r = price(store, body.items, body.coupon);
+			return json(r, request, r.error ? 400 : 200);
+		}
+		if (path === "/checkout" && request.method === "POST") {
+			const r = price(store, body.items, body.coupon);
+			if (r.error) return json(r, request, 400);
+			if (!body.customer?.email) return json({ error: "Enter your email", field: "email" }, request, 400);
+			const id = crypto.randomUUID();
+			return json({
+				order: { id, number: ++orders, subtotal: r.subtotal, discount: r.discount, total: r.total, currency: r.currency },
+				provider: "razorpay", sdk: "https://checkout.razorpay.com/v1/checkout.js",
+				keyId: "rzp_test_mock", orderId: `order_mock_${id.slice(0, 8)}`, amount: r.total, currency: r.currency, name: store.name,
+			}, request);
+		}
+		if (path === "/checkout/verify" && request.method === "POST") return json({ paid: true, number: orders, referralCode: null }, request);
+		if (path === "/reviews" && request.method === "GET") return json({ reviews: [] }, request);
+		if (path === "/reviews") return json({ review: { name: body.name, rating: body.rating, text: body.text, date: new Date().toISOString() } }, request);
+		if (path === "/mcp") return json({ jsonrpc: "2.0", id: body?.id ?? null, result: { mock: true } }, request);
+		return json({ error: "Not found" }, request, 404);
+	},
+};

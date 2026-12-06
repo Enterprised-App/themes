@@ -10,5 +10,42 @@
 		{ "id": "mini-cactus", "name": "Mini Cactus, terracotta pot", "category": "Plants", "description": "Needs sun and almost no water.", "price": 34900, "image": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=900" },
 		{ "id": "face-oil", "name": "Saffron Face Oil, 30ml", "category": "Self-care", "description": "A light blend of plant oils for the evening routine.", "price": 99900, "image": "https://images.unsplash.com/photo-1617897903246-719242758050?w=900" },
 		{ "id": "body-oil", "name": "Sandalwood Body Oil, 100ml", "category": "Self-care", "description": "Warm and woody. Massage in after a bath.", "price": 79900, "image": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=900" }
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Bloom House is an independent online store. Tell shoppers who you are, what you make and why."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Refunds and cancellation",
+			"body": [
+				"You can cancel an order for a full refund any time before it is shipped. Write to us with your order number.",
+				"If something arrives damaged or wrong, tell us within 7 days of delivery with a photo and we will replace it or refund you.",
+				"Refunds go back to the original payment method, usually within 5 to 7 working days."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Bloom House collects only what is needed to deliver your order: your name, phone number, email and address. We do not sell your details.",
+				"Payments are handled by our payment provider. We do not see or store your card or UPI details.",
+				"Reviews you post show the name you enter, your rating and your text.",
+				"Contact us to see, correct or delete the details we hold about you."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms and conditions",
+			"body": [
+				"Prices are shown in the store currency. The price you pay is the one shown at checkout.",
+				"Orders are accepted when payment is confirmed. If an item turns out to be unavailable, we refund you in full.",
+				"Product pictures are for illustration; handmade and natural goods can vary slightly."
+			]
+		}
 	]
 }

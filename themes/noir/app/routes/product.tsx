@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { data, Link, useNavigate } from "react-router";
-import { buyNowHref, DeliveryCheck, money, Quantity, useCart } from "@enterprised/commerce";
+import { buyNowHref, DeliveryCheck, money, ProductReviews, ChoicePicker, lineId, Quantity, useCart } from "@enterprised/commerce";
 import type { Route } from "./+types/product";
 
 export function loader({ params, context }: Route.LoaderArgs) {
@@ -13,9 +13,12 @@ export const meta = ({ data }: Route.MetaArgs) => data ? [{ title: `${data.produ
 
 export default function Product({ loaderData: { product: p, currency } }: Route.ComponentProps) {
 	const [qty, setQty] = useState(1);
+	const [choice, setChoice] = useState(p.choices?.values[0] ?? "");
+	const line = choice && p.choices?.values.includes(choice) ? `${p.id}::${choice}` : lineId([p], p.id);
 	const cart = useCart();
 	const navigate = useNavigate();
 	return (
+		<>
 		<main className="pdp">
 			{p.image ? <img src={p.image} alt={p.name} /> : <div />}
 			<div className="pdp-copy">
@@ -23,10 +26,13 @@ export default function Product({ loaderData: { product: p, currency } }: Route.
 				<h1>{p.name}</h1>
 				<span className="price">{money(p.price, currency)}</span>
 				<p>{p.description}</p>
+				<ChoicePicker product={p} value={choice} onChange={setChoice} />
 				<Quantity value={qty} onChange={setQty} />
-				<div className="actions"><button className="btn" onClick={() => cart.add(p.id, qty)}>Add to cart</button><button className="btn btn-ghost" onClick={() => navigate(buyNowHref(p.id, qty))}>Buy now</button></div>
+				<div className="actions"><button className="btn" onClick={() => cart.add(line, qty)}>Add to cart</button><button className="btn btn-ghost" onClick={() => navigate(buyNowHref(line, qty))}>Buy now</button></div>
 				<DeliveryCheck className="ship-inline" />
 			</div>
 		</main>
+		<ProductReviews key={p.id} productId={p.id} reviews={p.reviews} />
+		</>
 	);
 }

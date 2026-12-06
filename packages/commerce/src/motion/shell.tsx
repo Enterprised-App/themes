@@ -3,8 +3,8 @@ import { AnimatePresence } from "motion/react";
 import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router";
 import { useCart } from "../cart";
-import { PreviewBar, StoreFooter } from "../content";
-import { usePreview, useCartDrawer } from "../document";
+import { StoreFooter } from "../content";
+import { useCartDrawer } from "../document";
 import { money, productHref, type StoreData } from "../types";
 import { m, MotionRoot, tap } from "./ui";
 
@@ -13,10 +13,8 @@ export type ThemeConfig = { id: string; name: string; hero: "center" | "split" |
 export function motionShell(theme: ThemeConfig) {
 	return function Shell({ store, children }: { store: StoreData; children: ReactNode }) {
 		const cart = useCart();
-		const preview = usePreview();
 		return (
 			<MotionRoot>
-				{preview && <PreviewBar theme={theme.id} name={theme.name} />}
 				<header className="top">
 					<div className="wrap top-in">
 						<Link className="logo" to="/">{store.name}</Link>

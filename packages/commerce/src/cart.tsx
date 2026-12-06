@@ -1,7 +1,8 @@
 // The cart: product ids and quantities in localStorage ("cart"), shared by every tab. Prices always come from the store,
 // and the server prices the order again at checkout.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { Product } from "./types";
+import { useNavigate } from "react-router";
+import { lineId, lineProduct, type CartStyle, type Product } from "./types";
 
 const KEY = "cart";
 type Quantities = Record<string, number>;
@@ -14,16 +15,19 @@ type Cart = {
 	lines: { product: Product; qty: number; amount: number }[];
 	count: number;
 	total: number;
-	add(id: string, qty?: number): void;
+	/** Adds, then shows the cart (sidebar or page). quiet: add only. */
+	add(id: string, qty?: number, quiet?: boolean): void;
 	set(id: string, qty: number): void;
 	clear(): void;
-	/** Whether the theme's cart drawer is open. Adding to the cart opens it. */
+	/** Whether the theme's cart drawer is open. */
 	open: boolean;
+	/** Opens or closes the cart. In a store set to a cart page, opening goes to /cart instead. */
 	setOpen(open: boolean): void;
 };
 const CartContext = createContext<Cart | null>(null);
 
-export function CartProvider({ products, children }: { products: Product[]; children: ReactNode }) {
+export function CartProvider({ products, style = "drawer", children }: { products: Product[]; style?: CartStyle; children: ReactNode }) {
+	const navigate = useNavigate();
 	const [qty, setQty] = useState<Quantities>({});
 	const [ready, setReady] = useState(false);
 	const [open, setOpen] = useState(false);
@@ -37,16 +41,17 @@ export function CartProvider({ products, children }: { products: Product[]; chil
 	const save = useCallback((next: Quantities) => { localStorage.setItem(KEY, JSON.stringify(next)); setQty(next); }, []);
 
 	const value = useMemo<Cart>(() => {
-		const lines = products.filter((p) => qty[p.id]).map((product) => ({ product, qty: qty[product.id], amount: product.price * qty[product.id] }));
+		const show = (next: boolean) => { if (next && style === "page") navigate("/cart"); else setOpen(next); };
+		const lines = Object.entries(qty).flatMap(([key, n]) => { const product = lineProduct(products, lineId(products, key)); return product && n ? [{ product: { ...product, id: key }, qty: n, amount: product.price * n }] : []; });
 		return {
-			ready, lines, open, setOpen,
+			ready, lines, open, setOpen: show,
 			count: lines.reduce((n, l) => n + l.qty, 0),
 			total: lines.reduce((s, l) => s + l.amount, 0),
-			add(id, n = 1) { const cur = read(); save({ ...cur, [id]: Math.min(99, (cur[id] ?? 0) + clamp(n)) }); setOpen(true); },
+			add(key, n = 1, quiet) { const id = lineId(products, key); const cur = read(); save({ ...cur, [id]: Math.min(99, (cur[id] ?? 0) + clamp(n)) }); if (!quiet) show(true); },
 			set(id, n) { const { [id]: _, ...rest } = read(); save(n < 1 ? rest : { ...rest, [id]: Math.min(99, n) }); },
 			clear() { save({}); },
 		};
-	}, [products, qty, ready, open, save]);
+	}, [products, qty, ready, open, save, style, navigate]);
 	return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 

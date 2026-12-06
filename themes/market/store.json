@@ -3,13 +3,50 @@
 	"tagline": "Roasted to order every week. Free delivery on orders above ₹999.",
 	"currency": "INR",
 	"products": [
-		{ "id": "house-filter-blend", "name": "House Filter Coffee, 250g", "category": "Coffee", "badge": "Blend", "description": "Arabica and robusta for a strong South Indian filter coffee. Made for milk.", "price": 42500, "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=900" },
-		{ "id": "estate-arabica", "name": "Estate Arabica, 250g", "category": "Coffee", "badge": "Single origin", "description": "Chocolate and orange from one shade-grown estate. Medium roast.", "price": 56000, "image": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900" },
-		{ "id": "espresso-roast", "name": "Espresso Roast, 250g", "category": "Coffee", "badge": "Blend", "description": "Dark, syrupy and low in acidity. Pulls a thick crema.", "price": 49500, "image": "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=900" },
-		{ "id": "pure-robusta", "name": "100% Robusta, 250g", "category": "Coffee", "badge": "Single origin", "description": "Bold and nutty with plenty of body. Great with chicory or milk.", "price": 29500, "image": "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=900" },
+		{ "id": "house-filter-blend", "name": "House Filter Coffee, 250g", "category": "Coffee", "badge": "Blend", "description": "Arabica and robusta for a strong South Indian filter coffee. Made for milk.", "price": 42500, "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=900", "choices": { "label": "Grind", "values": ["Whole beans", "South Indian filter", "Espresso", "Moka pot", "Pour-over", "French press"] } },
+		{ "id": "estate-arabica", "name": "Estate Arabica, 250g", "category": "Coffee", "badge": "Single origin", "description": "Chocolate and orange from one shade-grown estate. Medium roast.", "price": 56000, "image": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900", "choices": { "label": "Grind", "values": ["Whole beans", "South Indian filter", "Espresso", "Moka pot", "Pour-over", "French press"] } },
+		{ "id": "espresso-roast", "name": "Espresso Roast, 250g", "category": "Coffee", "badge": "Blend", "description": "Dark, syrupy and low in acidity. Pulls a thick crema.", "price": 49500, "image": "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=900", "choices": { "label": "Grind", "values": ["Whole beans", "South Indian filter", "Espresso", "Moka pot", "Pour-over", "French press"] } },
+		{ "id": "pure-robusta", "name": "100% Robusta, 250g", "category": "Coffee", "badge": "Single origin", "description": "Bold and nutty with plenty of body. Great with chicory or milk.", "price": 29500, "image": "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=900", "choices": { "label": "Grind", "values": ["Whole beans", "South Indian filter", "Espresso", "Moka pot", "Pour-over", "French press"] } },
 		{ "id": "assam-ctc", "name": "Assam CTC Tea, 250g", "category": "Tea", "badge": "Blend", "description": "Malty, strong leaf for a proper kadak chai.", "price": 39500, "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=900" },
 		{ "id": "darjeeling-first-flush", "name": "Darjeeling First Flush, 100g", "category": "Tea", "badge": "Single origin", "description": "Light, floral orthodox leaf from a single garden.", "price": 54000, "image": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=900" },
 		{ "id": "herbal-infusion", "name": "Tulsi Herbal Infusion, 50g", "category": "Tea", "description": "Tulsi, lemongrass and ginger. Caffeine free.", "price": 32000, "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=900" },
 		{ "id": "pour-over-kit", "name": "Pour-over Starter Kit", "category": "Brewing gear", "description": "Ceramic dripper, 100 paper filters and a 250g bag to start with.", "price": 189900, "image": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900" }
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Bean & Leaf is an independent online store. Tell shoppers who you are, what you make and why."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Refunds and cancellation",
+			"body": [
+				"You can cancel an order for a full refund any time before it is shipped. Write to us with your order number.",
+				"If something arrives damaged or wrong, tell us within 7 days of delivery with a photo and we will replace it or refund you.",
+				"Refunds go back to the original payment method, usually within 5 to 7 working days."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Bean & Leaf collects only what is needed to deliver your order: your name, phone number, email and address. We do not sell your details.",
+				"Payments are handled by our payment provider. We do not see or store your card or UPI details.",
+				"Reviews you post show the name you enter, your rating and your text.",
+				"Contact us to see, correct or delete the details we hold about you."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms and conditions",
+			"body": [
+				"Prices are shown in the store currency. The price you pay is the one shown at checkout.",
+				"Orders are accepted when payment is confirmed. If an item turns out to be unavailable, we refund you in full.",
+				"Product pictures are for illustration; handmade and natural goods can vary slightly."
+			]
+		}
 	]
 }

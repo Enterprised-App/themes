@@ -1,6 +1,6 @@
 // Noir theme: black, bold, high contrast. Layout: bar with cart, footer, cart drawer.
 import { isRouteErrorResponse, Outlet, Link } from "react-router";
-import { money, rootLoader, StoreDocument, useCart, useCartDrawer, type StoreData } from "@enterprised/commerce";
+import { money, BuiltWithBadge, PageLinks, rootLoader, StoreDocument, useCart, useCartDrawer, type StoreData } from "@enterprised/commerce";
 import type { Route } from "./+types/root";
 import css from "./theme.css?url";
 
@@ -8,7 +8,7 @@ export const links: Route.LinksFunction = () => [{ rel: "stylesheet", href: css 
 export const loader = rootLoader;
 
 export function Layout({ children }: { children: React.ReactNode }) {
-	return <StoreDocument shell={Shell}>{children}</StoreDocument>;
+	return <StoreDocument theme={{ id: "noir", name: "Noir" }} shell={Shell}>{children}</StoreDocument>;
 }
 
 function Shell({ store, children }: { store: StoreData; children: React.ReactNode }) {
@@ -17,7 +17,8 @@ function Shell({ store, children }: { store: StoreData; children: React.ReactNod
 		<>
 			<header className="bar"><Link className="logo" to="/">{store.name}</Link><button className="cart-btn" id="open-cart" aria-controls="cart" aria-expanded={cart.open} onClick={() => cart.setOpen(true)}>CART [{cart.count}]</button></header>
 			{children}
-			<footer className="foot"><span>© {new Date().getFullYear()} {store.name} / ALL PRICES IN {store.currency}</span> <Link to="/track">Track your order</Link></footer>
+			<footer className="foot"><span>© {new Date().getFullYear()} {store.name} / ALL PRICES IN {store.currency}</span> <Link to="/track">Track your order</Link> <PageLinks store={store} /></footer>
+				{store.badge && <p style={{ display: "flex", justifyContent: "center", margin: 0, padding: "0 16px 24px" }}><BuiltWithBadge /></p>}
 			<Drawer currency={store.currency} />
 		</>
 	);

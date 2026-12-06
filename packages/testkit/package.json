@@ -1,0 +1,8 @@
+{
+	"name": "@enterprised/testkit",
+	"private": true,
+	"type": "module",
+	"description": "Tests a compiled theme the way Enterprised runs a store, with no app needed.",
+	"exports": { ".": "./src/harness.js", "./checks": "./src/checks.js", "./fixtures": "./src/fixtures.js", "./contract": "./src/contract.js" },
+	"dependencies": { "wrangler": "4.170.0" }
+}

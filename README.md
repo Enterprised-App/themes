@@ -27,6 +27,20 @@ Every theme is a React Router app on Cloudflare Workers, built on `packages/comm
 
 `themes.json` lists the themes and their preview URLs. The enterprised.app themes page reads it.
 
+## What every theme has
+
+Product pages with a reviews section and form, product choices that don't change the price (`choices: { label, values }`, e.g. grind size), a cart sidebar and a `/cart` page (`cart: "drawer" | "page"` in the store; Kraft and Linen default to the page), `/checkout`, `/track`, `/blog`, `/pages/:slug` with About, Refunds and cancellation, Privacy policy and Terms pages, and a preview bar on the preview site. The app serves each store's `sitemap.xml` and `robots.txt`.
+
+## Test
+
+```sh
+npm run test:themes                                   # build every theme, then test it
+npm run test:themes -- halo --random 200              # one theme against 200 random stores
+npm run test:themes -- --load 500 --concurrency 20    # latency with a 1000-product store
+```
+
+`packages/testkit` runs each compiled theme as Enterprised runs a store, with a mock store API, so no app is needed. It does not run a browser: clicks, the cart sidebar and form submission are not tested. Rules live in `packages/testkit/src/checks.js`; add an entry to add a rule. What themes get from the app is in `packages/testkit/src/contract.js`.
+
 ## Develop
 
 ```sh

@@ -6,7 +6,7 @@ import { Link, useSearchParams } from "react-router";
 import { useCart } from "./cart";
 import { DIAL, STATES } from "./fields";
 // ?cart=<id>:<qty>,… (links from the store's customer MCP) replaces the cart, then checks out as usual.
-import { money, type StoreData } from "./types";
+import { lineId, lineProduct, money, type StoreData } from "./types";
 
 type Order = Record<string, any>;
 const post = (path: string, body: unknown): Promise<Order> =>
@@ -32,7 +32,8 @@ export function Checkout({ store }: { store: StoreData }) {
 	const [codeError, setCodeError] = useState("");
 	const [linkedCode, setLinkedCode] = useState<string | null>(null); // from ?coupon=, applied once the cart is loaded
 
-	const single = store.products.find((p) => p.id === params.get("buy"));
+	const buy = params.get("buy");
+	const single = buy ? lineProduct(store.products, lineId(store.products, buy)) : undefined;
 	const items = single
 		? [{ product: single, qty: Math.max(1, Math.min(99, Number(params.get("qty")) || 1)) }]
 		: cart.lines.map(({ product, qty }) => ({ product, qty }));
@@ -81,8 +82,7 @@ export function Checkout({ store }: { store: StoreData }) {
 		const shared = params.get("cart");
 		if (shared) {
 			cart.clear();
-			for (const part of shared.split(",")) { const [id, n] = part.split(":"); if (store.products.some((p) => p.id === id)) cart.add(id, Number(n) || 1); }
-			cart.setOpen(false);
+			for (const part of shared.split(",")) { const at = part.lastIndexOf(":"); const id = at > 0 ? part.slice(0, at) : part; const n = at > 0 ? part.slice(at + 1) : 1; if (lineProduct(store.products, id)) cart.add(id, Number(n) || 1, true); }
 			setParams({}, { replace: true });
 		}
 		const linked = params.get("coupon");

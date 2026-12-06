@@ -10,9 +10,12 @@ export type Product = {
 	/** The option's label in the picker, e.g. "500g". */ option?: string;
 	/** Accordion sections on the product page, e.g. Tasting notes, Shipping and returns. */ details?: { title: string; body: string }[];
 	reviews?: Review[];
+	/** A pick that doesn't change the price, e.g. grind size. The first value is the default. */ choices?: { label: string; values: string[] };
 };
-export type Page = { slug: string; title: string; body: string[] };
+/** html: set for pages written in the admin's editor; shown instead of body. */
+export type Page = { slug: string; title: string; body: string[]; html?: string };
 export type Post = { slug: string; title: string; excerpt: string; date: string; image?: string; body: string[]; /** Product ids to link at the end. */ products?: string[] };
+export type CartStyle = "drawer" | "page";
 export type StoreData = {
 	name: string; tagline?: string; currency: string; products: Product[];
 	/** A sentence or two under the tagline on the home page. */ intro?: string;
@@ -21,11 +24,25 @@ export type StoreData = {
 	/** About, shipping, returns, privacy, terms…, at /pages/<slug> and in the footer. */ pages?: Page[];
 	/** Blog posts at /blog. */ posts?: Post[];
 	faqs?: { q: string; a: string }[];
+	/** What Add to cart does: open the sidebar, or go to the /cart page. Unset: the theme's default. */ cart?: CartStyle;
+	/** Show the "Built with Enterprised" badge in the footer (₹50 off the monthly plan). */ badge?: boolean;
 	contact?: { email?: string; phone?: string; whatsapp?: string; address?: string; instagram?: string };
 };
 
 export const money = (minor: number, currency: string) => new Intl.NumberFormat("en-IN", { style: "currency", currency, minimumFractionDigits: minor % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(minor / 100);
-export const productHref = (p: Pick<Product, "id">) => `/products/${encodeURIComponent(p.id)}`;
+/** A cart line's key: the product id, plus "::<choice>" for products with choices (the first one if none is picked). */
+export const lineId = (products: Product[], key: string) => {
+	const choice = !key.includes("::") && products.find((p) => p.id === key)?.choices?.values[0];
+	return choice ? `${key}::${choice}` : key;
+};
+/** The product behind a cart line key, named with its choice. Undefined if either no longer exists. */
+export const lineProduct = (products: Product[], key: string): Product | undefined => {
+	const [id, choice] = key.split("::");
+	const p = products.find((x) => x.id === id);
+	if (!p || choice === undefined) return p;
+	return p.choices?.values.includes(choice) ? { ...p, id: key, name: `${p.name} (${choice})` } : undefined;
+};
+export const productHref = (p: Pick<Product, "id">) => `/products/${encodeURIComponent(p.id.split("::")[0])}`;
 export const buyNowHref = (id: string, qty = 1) => `/checkout?buy=${encodeURIComponent(id)}&qty=${qty}`;
 /** Products to list: options (variantOf) are reached from their parent. */
 export const listed = (products: Product[]) => products.filter((p) => !p.variantOf);

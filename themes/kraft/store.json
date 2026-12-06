@@ -6,5 +6,42 @@
 		{ "id": "house-blend", "name": "House Blend, 250g", "description": "Chocolate, toasted almond and a long, sweet finish. Medium roast.", "price": 54900, "image": "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=900" },
 		{ "id": "single-estate", "name": "Single Estate, 250g", "description": "Bright citrus and jaggery from a single shade-grown estate. Light roast.", "price": 69900, "image": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900" },
 		{ "id": "pour-over-kit", "name": "Pour-over Kit", "description": "Ceramic dripper, 100 filters and a 250g bag to start with.", "price": 189900, "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900" }
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Kraft & Co. is an independent online store. Tell shoppers who you are, what you make and why."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Refunds and cancellation",
+			"body": [
+				"You can cancel an order for a full refund any time before it is shipped. Write to us with your order number.",
+				"If something arrives damaged or wrong, tell us within 7 days of delivery with a photo and we will replace it or refund you.",
+				"Refunds go back to the original payment method, usually within 5 to 7 working days."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Kraft & Co. collects only what is needed to deliver your order: your name, phone number, email and address. We do not sell your details.",
+				"Payments are handled by our payment provider. We do not see or store your card or UPI details.",
+				"Reviews you post show the name you enter, your rating and your text.",
+				"Contact us to see, correct or delete the details we hold about you."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms and conditions",
+			"body": [
+				"Prices are shown in the store currency. The price you pay is the one shown at checkout.",
+				"Orders are accepted when payment is confirmed. If an item turns out to be unavailable, we refund you in full.",
+				"Product pictures are for illustration; handmade and natural goods can vary slightly."
+			]
+		}
 	]
 }

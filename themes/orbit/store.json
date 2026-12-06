@@ -218,11 +218,12 @@
 		},
 		{
 			"slug": "returns",
-			"title": "Returns and exchanges",
+			"title": "Refunds and cancellation",
 			"body": [
 				"Return any product in its original box within 7 days for a full refund. Warranty claims are handled separately and don't expire for a year.",
 				"To start a return, write to us with your order number and a photo if something arrived damaged. We'll arrange a pickup where the courier offers one.",
-				"Refunds go back to the original payment method within 5 to 7 working days of the item reaching us."
+				"Refunds go back to the original payment method within 5 to 7 working days of the item reaching us.",
+				"You can cancel an order for a full refund any time before it is shipped. Write to us with your order number."
 			]
 		},
 		{
@@ -244,7 +245,7 @@
 		},
 		{
 			"slug": "terms",
-			"title": "Terms of sale",
+			"title": "Terms and conditions",
 			"body": [
 				"Prices are in Indian rupees and include GST. The price you pay is the one shown at checkout.",
 				"We ship within India only. If an item is out of stock after you order, we'll refund you in full straight away."

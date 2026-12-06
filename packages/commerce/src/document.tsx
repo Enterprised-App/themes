@@ -3,8 +3,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Links, Meta, Scripts, ScrollRestoration, useRouteLoaderData, type LoaderFunctionArgs } from "react-router";
 import { CartProvider, useCart } from "./cart";
-import { StoreStyles } from "./styles";
-import type { StoreData } from "./types";
+import { PreviewBar } from "./content";
+import { SHARED_CSS, StoreStyles } from "./styles";
+import type { CartStyle, StoreData } from "./types";
 
 type RootData = { store: StoreData; customCss: string; preview: boolean };
 export const rootLoader = ({ context }: LoaderFunctionArgs): RootData => ({ store: context.store, customCss: context.customCss, preview: context.preview });
@@ -16,7 +17,8 @@ export const useStore = (): StoreData => (useRouteLoaderData("root") as RootData
 /** The store's data inside a route's meta function. */
 export const storeFromMatches = (matches: readonly unknown[]): StoreData => ((matches[0] as { loaderData: RootData }).loaderData).store;
 
-export function StoreDocument({ children, shell: Shell }: { children: ReactNode; shell: (props: { store: StoreData; children: ReactNode }) => ReactNode }) {
+/** theme: the theme's id and name, for the bar on its preview site. cart: the theme's default for Add to cart; the store's own setting wins. */
+export function StoreDocument({ children, shell: Shell, theme, cart = "drawer" }: { children: ReactNode; theme: { id: string; name: string }; shell: (props: { store: StoreData; children: ReactNode }) => ReactNode; cart?: CartStyle }) {
 	const data = useRouteLoaderData("root") as RootData | undefined;
 	return (
 		<html lang="en">
@@ -24,11 +26,12 @@ export function StoreDocument({ children, shell: Shell }: { children: ReactNode;
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<Meta />
+				<style>{SHARED_CSS}</style>
 				<Links />
 				{data && <StoreStyles css={data.customCss} />}
 			</head>
 			<body>
-				{data ? <CartProvider products={data.store.products}><Shell store={data.store}>{children}</Shell></CartProvider> : children}
+				{data ? <CartProvider products={data.store.products} style={data.store.cart ?? cart}>{data.preview && <PreviewBar theme={theme.id} name={theme.name} />}<Shell store={data.store}>{children}</Shell></CartProvider> : children}
 				<ScrollRestoration />
 				<Scripts />
 			</body>

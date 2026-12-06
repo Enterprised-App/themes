@@ -7,5 +7,42 @@
 		{ "id": "heavy-tee", "name": "Heavy Tee", "description": "300gsm cotton. Boxy fit.", "price": 189900, "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900" },
 		{ "id": "cap", "name": "Six-panel Cap", "description": "Brushed twill, brass buckle.", "price": 129900, "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=900" },
 		{ "id": "tote", "name": "Canvas Tote", "description": "18oz canvas. Carries everything.", "price": 99900, "image": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=900" }
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"NOIR is an independent online store. Tell shoppers who you are, what you make and why."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Refunds and cancellation",
+			"body": [
+				"You can cancel an order for a full refund any time before it is shipped. Write to us with your order number.",
+				"If something arrives damaged or wrong, tell us within 7 days of delivery with a photo and we will replace it or refund you.",
+				"Refunds go back to the original payment method, usually within 5 to 7 working days."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"NOIR collects only what is needed to deliver your order: your name, phone number, email and address. We do not sell your details.",
+				"Payments are handled by our payment provider. We do not see or store your card or UPI details.",
+				"Reviews you post show the name you enter, your rating and your text.",
+				"Contact us to see, correct or delete the details we hold about you."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms and conditions",
+			"body": [
+				"Prices are shown in the store currency. The price you pay is the one shown at checkout.",
+				"Orders are accepted when payment is confirmed. If an item turns out to be unavailable, we refund you in full.",
+				"Product pictures are for illustration; handmade and natural goods can vary slightly."
+			]
+		}
 	]
 }

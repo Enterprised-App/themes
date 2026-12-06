@@ -1,0 +1,165 @@
+// What a theme is tested for. To add a theme rule, add an entry to CHECKS or STATIC_CHECKS: nothing else changes.
+//   { id, level: "required" | "advisory", about, run(ctx) }
+// run throws (use assert) when the theme breaks the rule. A broken "required" rule fails the run; "advisory" only warns.
+// CHECKS run against a running theme, once per fixture: ctx = { theme, store, fixture, page(path), post(path, body) }.
+// STATIC_CHECKS run once per theme on its files: ctx = { theme, root, distDir, manifest, themes }.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
+import { FORWARDED, MAX_SERVER_BYTES, SOURCE_HEADER } from "./contract.js";
+import { HOSTILE } from "./fixtures.js";
+
+const CSS_MARK = ".testkit-custom-css{color:#123456}";
+export const CUSTOM_CSS = CSS_MARK;
+
+const escapeText = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
+const money = (minor, currency) => new Intl.NumberFormat("en-IN", { style: "currency", currency, minimumFractionDigits: minor % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(minor / 100);
+// React separates adjacent text with <!-- -->.
+const text = (html) => html.replaceAll("<!-- -->", "");
+
+const ok = async (ctx, path) => {
+	const r = await ctx.page(path);
+	assert.equal(r.status, 200, `GET ${path} answered ${r.status}`);
+	return text(r.html);
+};
+const listed = (store) => store.products.filter((p) => !p.variantOf);
+// A handful of items spread over a list, so a big catalogue is sampled rather than walked.
+const some = (list = [], n = 5) => (list.length <= n ? list : Array.from({ length: n }, (_, i) => list[Math.floor((i * (list.length - 1)) / (n - 1))]));
+
+export const CHECKS = [
+	{ id: "home", level: "required", about: "The home page renders with the store's name", async run(ctx) {
+		const html = await ok(ctx, "/");
+		assert.ok(html.includes(escapeText(ctx.store.name)), "store name is missing from /");
+	} },
+	{ id: "product", level: "required", about: "Product pages render with the product's name and price", async run(ctx) {
+		for (const p of some(listed(ctx.store))) {
+			const html = await ok(ctx, `/products/${encodeURIComponent(p.id)}`);
+			assert.ok(html.includes(escapeText(p.name)), `name of ${p.id} is missing`);
+			assert.ok(html.includes(money(p.price, ctx.store.currency)), `price of ${p.id} (${money(p.price, ctx.store.currency)}) is missing`);
+		}
+	} },
+	{ id: "checkout-and-track", level: "required", about: "/checkout and /track render", async run(ctx) {
+		await ok(ctx, "/checkout");
+		await ok(ctx, `/checkout?buy=${encodeURIComponent(ctx.store.products[0].id)}&qty=2`);
+		await ok(ctx, "/track");
+	} },
+	{ id: "cart-page", level: "required", about: "/cart renders, for stores that use a cart page", async run(ctx) {
+		assert.ok((await ok(ctx, "/cart")).includes('class="cart-page"'), "no cart page at /cart");
+	} },
+	{ id: "reviews", level: "required", about: "Every product page has a reviews section with a form", async run(ctx) {
+		for (const p of some(listed(ctx.store), 3)) assert.ok((await ok(ctx, `/products/${encodeURIComponent(p.id)}`)).includes('class="review-form"'), `no review form on ${p.id}`);
+	} },
+	{ id: "option-prices", level: "required", about: "Options show their price only when the prices differ", async run(ctx) {
+		for (const p of listed(ctx.store).slice(0, 40)) {
+			const options = [p, ...ctx.store.products.filter((x) => x.variantOf === p.id)];
+			if (options.length < 2) continue;
+			const html = await ok(ctx, `/products/${encodeURIComponent(p.id)}`);
+			const picker = html.match(/<fieldset class="options">.*?<\/fieldset>/s)?.[0];
+			if (!picker) continue; // this theme lists options another way
+			assert.equal(picker.includes("<small>"), options.some((o) => o.price !== p.price), `option prices on ${p.id}`);
+		}
+	} },
+	{ id: "choices", level: "required", about: "A product with choices (e.g. grind size) offers them on its page", async run(ctx) {
+		for (const p of some(listed(ctx.store).filter((x) => x.choices), 3)) {
+			const html = await ok(ctx, `/products/${encodeURIComponent(p.id)}`);
+			for (const value of p.choices.values) assert.ok(html.includes(`value="${escapeText(value)}"`), `${p.id}: choice ${value} is not offered`);
+		}
+	} },
+	{ id: "not-found", level: "required", about: "Unknown pages and products answer 404, not 200 or 500", async run(ctx) {
+		for (const path of ["/no-such-page", "/products/no-such-product"]) assert.equal((await ctx.page(path)).status, 404, `GET ${path}`);
+	} },
+	{ id: "custom-css", level: "required", about: "The owner's custom.css is on the page", async run(ctx) {
+		assert.ok((await ok(ctx, "/")).includes(CSS_MARK), "CUSTOM_CSS is not in the page");
+	} },
+	{ id: "no-preview-bar", level: "required", about: "A real store never shows the theme preview bar", async run(ctx) {
+		assert.ok(!(await ok(ctx, "/")).includes('class="preview-bar"'), "preview bar shown on a store");
+	} },
+	{ id: "escaping", level: "required", about: "Store text is never rendered as markup", async run(ctx) {
+		if (ctx.fixture !== "edge") return;
+		for (const path of ["/", "/products/xss", "/checkout?buy=xss"]) {
+			const html = await ok(ctx, path);
+			assert.ok(!html.includes(HOSTILE) && !html.includes("<img src=x"), `unescaped store text on ${path}`);
+		}
+	} },
+	{ id: "forwarding", level: "required", about: "Cart, checkout, verify and MCP reach the store API", async run(ctx) {
+		for (const [from, to] of Object.entries(FORWARDED)) {
+			const r = await ctx.post(from, { items: [{ id: ctx.store.products[0].id, qty: 1 }], customer: { email: "a@example.com" } });
+			assert.equal(r.headers.get("x-mock-received"), `POST /api/v1/stores/test-store${to} source=${SOURCE_HEADER[1]}`, `POST ${from}`);
+		}
+	} },
+	{ id: "assets", level: "required", about: "Every stylesheet and script a page links is served", async run(ctx) {
+		const html = await ok(ctx, "/");
+		const links = [...new Set([...html.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g)].map((m) => m[1]))];
+		assert.ok(links.length, "no built assets are linked from /");
+		for (const path of links) assert.equal((await ctx.page(path)).status, 200, `GET ${path}`);
+	} },
+	{ id: "content-pages", level: "required", about: "The store's pages and blog posts have routes", async run(ctx) {
+		for (const p of some(ctx.store.pages, 3)) await ok(ctx, `/pages/${p.slug}`);
+		if (!ctx.store.posts?.length) return;
+		await ok(ctx, "/blog");
+		for (const p of some(ctx.store.posts, 3)) await ok(ctx, `/blog/${p.slug}`);
+	} },
+	{ id: "page-links", level: "required", about: "The home page links to the store's pages", async run(ctx) {
+		const html = await ok(ctx, "/");
+		for (const p of (ctx.store.pages ?? []).filter((x) => ["about", "privacy"].includes(x.slug))) assert.ok(html.includes(`href="/pages/${p.slug}"`), `no link to ${p.slug}`);
+	} },
+	{ id: "basics", level: "advisory", about: "The page has a title, a viewport, one h1 and alt text on images", async run(ctx) {
+		const html = await ok(ctx, "/");
+		assert.ok(/<title>[^<]+<\/title>/.test(html), "no <title>");
+		assert.ok(/name="viewport"/.test(html), "no viewport meta");
+		assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, "expected one h1 on /");
+		const bare = (html.match(/<img\b[^>]*>/g) ?? []).filter((tag) => !/\balt=/.test(tag));
+		assert.equal(bare.length, 0, `${bare.length} images without alt`);
+	} },
+	{ id: "page-weight", level: "advisory", about: "The home page's HTML stays under 1 MB, however big the catalogue", async run(ctx) {
+		const bytes = Buffer.byteLength((await ctx.page("/")).html);
+		assert.ok(bytes < 1024 * 1024, `/ is ${(bytes / 1024 / 1024).toFixed(1)} MB`);
+	} },
+];
+
+const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+
+export const STATIC_CHECKS = [
+	{ id: "registered", level: "required", about: "The theme is listed in themes.json with a name, description and preview", run({ theme, themes }) {
+		const entry = themes.find((t) => t.id === theme);
+		assert.ok(entry, `${theme} is not in themes.json`);
+		for (const key of ["name", "description", "preview"]) assert.ok(entry[key], `themes.json: ${theme} has no ${key}`);
+		assert.equal(entry.preview, `https://${theme}.enterprised.app`);
+	} },
+	{ id: "sample-store", level: "required", about: "store.json is a valid store that a new store can start from", run({ theme, root }) {
+		const path = join(root, "themes", theme, "store.json");
+		assert.ok(existsSync(path), "no store.json");
+		const s = json(path);
+		assert.ok(s.name && s.currency && s.products?.length, "store.json needs name, currency and products");
+		const ids = new Set(s.products.map((p) => p.id));
+		assert.equal(ids.size, s.products.length, "product ids repeat");
+		for (const p of s.products) {
+			assert.ok(p.id && p.name && Number.isInteger(p.price) && p.price > 0, `product ${p.id}: id, name and a price in paise are required`);
+			assert.ok(!s.cart || ["drawer", "page"].includes(s.cart), `cart must be "drawer" or "page"`);
+			if (p.variantOf) assert.ok(ids.has(p.variantOf), `product ${p.id}: variantOf ${p.variantOf} does not exist`);
+		}
+	} },
+	{ id: "policy-pages", level: "required", about: "A new store starts with about, refunds and cancellation, privacy and terms pages", run({ theme, root }) {
+		const slugs = (json(join(root, "themes", theme, "store.json")).pages ?? []).map((p) => p.slug);
+		for (const slug of ["about", "returns", "privacy", "terms"]) assert.ok(slugs.includes(slug), `no "${slug}" page in store.json`);
+	} },
+	{ id: "preview-route", level: "required", about: "wrangler.jsonc serves the preview at <id>.enterprised.app", run({ theme, root }) {
+		assert.ok(readFileSync(join(root, "themes", theme, "wrangler.jsonc"), "utf8").includes(`"${theme}.enterprised.app/*"`), "preview route is missing");
+	} },
+	{ id: "server-size", level: "required", about: "The server bundle fits in a Worker", run({ distDir, manifest }) {
+		const gz = manifest.server.reduce((s, p) => s + gzipSync(readFileSync(join(distDir, "server", p))).length, 0);
+		assert.ok(gz < MAX_SERVER_BYTES, `${(gz / 1024 / 1024).toFixed(1)} MB compressed`);
+	} },
+	{ id: "client-size", level: "advisory", about: "The browser downloads under 1 MB of compressed JS and CSS in total", run({ distDir, manifest }) {
+		const gz = manifest.client.filter((p) => /\.(js|css)$/.test(p)).reduce((s, p) => s + gzipSync(readFileSync(join(distDir, "client", p))).length, 0);
+		assert.ok(gz < 1024 * 1024, `${Math.round(gz / 1024)} KB`);
+	} },
+	{ id: "store-binding-size", level: "advisory", about: "The sample store fits Cloudflare's documented 5 KB per variable (the app deploys it as the STORE variable)", run({ theme, root }) {
+		const bytes = Buffer.byteLength(JSON.stringify(json(join(root, "themes", theme, "store.json"))));
+		assert.ok(bytes <= 5 * 1024, `${(bytes / 1024).toFixed(1)} KB`);
+	} },
+	{ id: "asset-files", level: "required", about: "Every asset in the build manifest exists", run({ distDir, manifest }) {
+		for (const p of manifest.client) assert.ok(statSync(join(distDir, "client", p)).isFile(), p);
+	} },
+];
