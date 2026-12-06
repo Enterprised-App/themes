@@ -70,5 +70,35 @@
 			"store.json"
 		],
 		"preview": "https://orbit.enterprised.app"
+	},
+	{
+		"id": "fixit",
+		"name": "Fixit",
+		"kind": "leads",
+		"description": "For local service businesses: repair shops, home services, clinics. A quote form on every page and a page for every service and city.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://fixit.enterprised.app"
+	},
+	{
+		"id": "trade",
+		"name": "Trade",
+		"kind": "leads",
+		"description": "For B2B suppliers, manufacturers and wholesalers: a request-a-quote form with a company field, and a page for every product line and city.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://trade.enterprised.app"
+	},
+	{
+		"id": "practice",
+		"name": "Practice",
+		"kind": "leads",
+		"description": "For professionals: accountants, lawyers, clinics, consultants. A calm serif look, a consultation form, and a page for every service and city.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://practice.enterprised.app"
 	}
 ]

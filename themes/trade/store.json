@@ -1,0 +1,110 @@
+{
+	"name": "Shree Industrial Supplies",
+	"tagline": "Fasteners, bearings and tools for factories",
+	"currency": "INR",
+	"kind": "leads",
+	"products": [],
+	"intro": "Send your requirement and quantity. We reply with a quote for your plant or workshop.",
+	"highlights": [
+		{
+			"title": "Bulk orders",
+			"text": "Quotes for large and repeat quantities."
+		},
+		{
+			"title": "Quote in writing",
+			"text": "Prices and terms sent to your email."
+		},
+		{
+			"title": "GST invoice",
+			"text": "Proper tax invoice with every order."
+		}
+	],
+	"leads": {
+		"cta": "Request a quote",
+		"thanks": "Thanks. Our team will send you a quote.",
+		"askCompany": true,
+		"services": [
+			{
+				"slug": "fasteners",
+				"name": "Fasteners",
+				"text": "Bolts, nuts, screws and washers."
+			},
+			{
+				"slug": "bearings",
+				"name": "Bearings",
+				"text": "For motors, pumps and machines."
+			},
+			{
+				"slug": "power-tools",
+				"name": "Power tools",
+				"text": "Drills, grinders and cutters."
+			},
+			{
+				"slug": "safety-equipment",
+				"name": "Safety equipment",
+				"text": "Helmets, gloves and shoes."
+			}
+		],
+		"cities": [
+			{
+				"slug": "pune",
+				"name": "Pune"
+			},
+			{
+				"slug": "ahmedabad",
+				"name": "Ahmedabad"
+			},
+			{
+				"slug": "chennai",
+				"name": "Chennai"
+			},
+			{
+				"slug": "coimbatore",
+				"name": "Coimbatore"
+			},
+			{
+				"slug": "rajkot",
+				"name": "Rajkot"
+			}
+		]
+	},
+	"faqs": [
+		{
+			"q": "What is the minimum order?",
+			"a": "Tell us your requirement in the form and we will confirm."
+		},
+		{
+			"q": "Do you give a GST invoice?",
+			"a": "Yes. Add your GSTIN in the message."
+		}
+	],
+	"contact": {
+		"phone": "+91 98765 43210",
+		"email": "sales@example.com",
+		"address": "Sample address, Pune",
+		"whatsapp": "+919876543210"
+	},
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"We supply industrial parts to factories and workshops. This is sample text: replace it with your own story."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy",
+			"body": [
+				"We use the details you send in the form only to reply to your enquiry."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms",
+			"body": [
+				"Quotes are valid for the period stated in them. Replace this sample text with your own terms."
+			]
+		}
+	]
+}

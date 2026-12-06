@@ -16,6 +16,13 @@ export type Product = {
 export type Page = { slug: string; title: string; body: string[]; html?: string };
 export type Post = { slug: string; title: string; excerpt: string; date: string; image?: string; body: string[]; /** Product ids to link at the end. */ products?: string[] };
 export type CartStyle = "drawer" | "page";
+/** A service a leads website sells, with its own page at /<slug> and one per city at /<slug>/<city>. */
+export type LeadService = { slug: string; name: string; text?: string };
+/** A place a leads website serves, with its own page at /<slug>. */
+export type LeadCity = { slug: string; name: string; text?: string };
+/** Leads websites: forms and pages for services and cities instead of products and checkout. */
+export type LeadsConfig = { /** Button text. */ cta?: string; /** Shown after the form is sent. */ thanks?: string; /** Ask for the company name (B2B). */ askCompany?: boolean; services: LeadService[]; cities: LeadCity[] };
+
 export type StoreData = {
 	name: string; tagline?: string; currency: string; products: Product[];
 	/** A sentence or two under the tagline on the home page. */ intro?: string;
@@ -25,6 +32,8 @@ export type StoreData = {
 	/** Blog posts at /blog. */ posts?: Post[];
 	faqs?: { q: string; a: string }[];
 	/** What Add to cart does: open the sidebar, or go to the /cart page. Unset: the theme's default. */ cart?: CartStyle;
+	/** "leads": a website that collects enquiries (see `leads`). Unset: an online store. */ kind?: "shop" | "leads";
+	/** Only for kind "leads". */ leads?: LeadsConfig;
 	/** Show the "Built with Enterprised" badge in the footer (₹50 off the monthly plan). */ badge?: boolean;
 	contact?: { email?: string; phone?: string; whatsapp?: string; address?: string; instagram?: string };
 };

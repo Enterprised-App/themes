@@ -51,6 +51,7 @@ export default {
 		if (path === "/checkout/verify" && request.method === "POST") return json({ paid: true, number: orders, referralCode: null }, request);
 		if (path === "/reviews" && request.method === "GET") return json({ reviews: [] }, request);
 		if (path === "/reviews") return json({ review: { name: body.name, rating: body.rating, text: body.text, date: new Date().toISOString() } }, request);
+		if (path === "/leads") return json({ ok: true }, request);
 		if (path === "/mcp") return json({ jsonrpc: "2.0", id: body?.id ?? null, result: { mock: true } }, request);
 		return json({ error: "Not found" }, request, 404);
 	},

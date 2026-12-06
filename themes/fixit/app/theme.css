@@ -1,0 +1,4 @@
+/* Fixit: variables from @enterprised/commerce/leads/base.css, set for this look. */
+.leads{--accent:#1d4ed8;--hero:#eff6ff;--card:#fff;--alt:#f3f6fb;--radius:12px}
+.lead-hero h1{color:#0b2a6f}
+.lead-points strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:10px}

@@ -8,7 +8,10 @@
 		"./server": "./src/server.ts",
 		"./entry.server": "./src/entry.server.tsx",
 		"./routes/*": "./src/routes/*.tsx",
-		"./motion": "./src/motion/index.ts"
+		"./motion": "./src/motion/index.ts",
+		"./leads": "./src/leads/index.ts",
+		"./leads/routes/*": "./src/leads/routes/*.tsx",
+		"./leads/base.css": "./src/leads/base.css"
 	},
 	"peerDependencies": {
 		"react": "^19",

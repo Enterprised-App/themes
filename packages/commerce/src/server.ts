@@ -19,7 +19,7 @@ declare module "react-router" {
 export type StoreEnv = { STORE?: StoreData; CUSTOM_CSS?: string; STORE_SLUG?: string; PLATFORM?: Fetcher } & Record<string, unknown>;
 
 // Store path → store API path.
-const FORWARD: Record<string, string> = { "/api/cart": "/cart", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/api/reviews": "/reviews", "/mcp": "/mcp" };
+const FORWARD: Record<string, string> = { "/api/cart": "/cart", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/api/reviews": "/reviews", "/api/leads": "/leads", "/mcp": "/mcp" };
 
 async function forward(request: Request, env: StoreEnv, to: string) {
 	if (!env.PLATFORM || !env.STORE_SLUG) return Response.json({ error: "Not available in this preview." }, { status: 503 });

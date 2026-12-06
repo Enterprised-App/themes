@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { CHECKS, CUSTOM_CSS, STATIC_CHECKS } from "./checks.js";
-import { FIXTURES, large, random } from "./fixtures.js";
+import { FIXTURES, LEADS_FIXTURES, large, random } from "./fixtures.js";
 import { readManifest, startTheme } from "./harness.js";
 
 const root = resolve(fileURLToPath(import.meta.url), "../../../..");
@@ -35,11 +35,13 @@ async function testTheme(theme) {
 		catch (e) { failures.push({ level: rule.level, rule: rule.id, where, message: e.message.split("\n")[0] }); }
 	};
 
-	for (const rule of STATIC_CHECKS) await check(rule, "files", { theme, root, distDir, manifest: readManifest(distDir), themes });
-
 	const sample = JSON.parse(readFileSync(join(root, "themes", theme, "store.json"), "utf8"));
-	const stores = [["sample", sample], ...Object.entries(FIXTURES).map(([name, make]) => [name, make()])];
-	for (let i = 0; i < number("random"); i++) stores.push([`random seed ${number("seed") + i}`, random(number("seed") + i)]);
+	const kind = sample.kind === "leads" ? "leads" : "shop"; // a leads website has no products, cart or checkout
+	const applies = (rule) => (rule.kind ?? "shop") === kind || rule.kind === "both";
+	for (const rule of STATIC_CHECKS.filter(applies)) await check(rule, "files", { theme, root, distDir, manifest: readManifest(distDir), themes });
+
+	const stores = [["sample", sample], ...Object.entries(kind === "leads" ? LEADS_FIXTURES : FIXTURES).map(([name, make]) => [name, make()])];
+	for (let i = 0; i < (kind === "leads" ? 0 : number("random")); i++) stores.push([`random seed ${number("seed") + i}`, random(number("seed") + i)]);
 
 	const running = await startTheme(distDir, { store: sample, customCss: CUSTOM_CSS });
 	let load;
@@ -54,13 +56,13 @@ async function testTheme(theme) {
 			const post = (path, body) => running.fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 			const ctx = { theme, store, fixture, page, post };
 			// Random stores are about rendering: the other fixtures already cover the rest.
-			const rules = fixture.startsWith("random") ? CHECKS.filter((c) => ["home", "product", "checkout-and-track"].includes(c.id)) : CHECKS;
+			const rules = fixture.startsWith("random") ? CHECKS.filter((c) => ["home", "product", "checkout-and-track"].includes(c.id)) : CHECKS.filter(applies);
 			for (const rule of rules) await check(rule, fixture, ctx);
 			const errors = running.logs().filter((l) => l.level === "error");
 			if (errors.length) failures.push({ level: "required", rule: "no-errors", where: fixture, message: String(errors[0].message).split("\n")[0] });
 			running.clearLogs();
 		}
-		if (number("load")) load = await loadTest(running, number("load"), Math.max(1, number("concurrency")));
+		if (number("load") && kind === "shop") load = await loadTest(running, number("load"), Math.max(1, number("concurrency")));
 		if (load?.failed) failures.push({ level: "required", rule: "load", where: "large", message: `${load.failed} of ${load.requests} requests failed` });
 	} finally {
 		await running.close();
@@ -79,7 +81,7 @@ async function testTheme(theme) {
 			if (delivery.status !== 503) throw new Error(`delivery check without a token answered ${delivery.status}, expected 503`);
 		} }, "preview", {});
 		await check({ id: "preview-bar", level: "required", async run() {
-			for (const path of ["/", "/cart", "/checkout", "/track", "/pages/about"]) if (!(await (await preview.fetch(path)).text()).includes('class="preview-bar"')) throw new Error(`no preview bar on ${path}`);
+			for (const path of kind === "leads" ? ["/", "/pages/about"] : ["/", "/cart", "/checkout", "/track", "/pages/about"]) if (!(await (await preview.fetch(path)).text()).includes('class="preview-bar"')) throw new Error(`no preview bar on ${path}`);
 		} }, "preview", {});
 	} finally {
 		await preview.close();

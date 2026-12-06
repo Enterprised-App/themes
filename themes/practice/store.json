@@ -1,0 +1,105 @@
+{
+	"name": "Mehta & Associates",
+	"tagline": "Accounting and tax help for small businesses",
+	"currency": "INR",
+	"kind": "leads",
+	"products": [],
+	"intro": "Book a consultation. Tell us what you need and we will call you to understand your business.",
+	"highlights": [
+		{
+			"title": "One point of contact",
+			"text": "The same person handles your work."
+		},
+		{
+			"title": "Clear fees",
+			"text": "You know the fee before we begin."
+		},
+		{
+			"title": "On time",
+			"text": "We keep you ahead of your deadlines."
+		}
+	],
+	"leads": {
+		"cta": "Book a consultation",
+		"thanks": "Thanks. We will call you to arrange a time.",
+		"services": [
+			{
+				"slug": "gst-registration",
+				"name": "GST registration",
+				"text": "Register and get started."
+			},
+			{
+				"slug": "income-tax-filing",
+				"name": "Income tax filing",
+				"text": "For individuals and businesses."
+			},
+			{
+				"slug": "company-registration",
+				"name": "Company registration",
+				"text": "Set up your private limited company or LLP."
+			},
+			{
+				"slug": "bookkeeping",
+				"name": "Bookkeeping",
+				"text": "Monthly books kept up to date."
+			}
+		],
+		"cities": [
+			{
+				"slug": "mumbai",
+				"name": "Mumbai"
+			},
+			{
+				"slug": "thane",
+				"name": "Thane"
+			},
+			{
+				"slug": "navi-mumbai",
+				"name": "Navi Mumbai"
+			},
+			{
+				"slug": "pune",
+				"name": "Pune"
+			}
+		]
+	},
+	"faqs": [
+		{
+			"q": "How do I book a consultation?",
+			"a": "Send the form and we will call you to arrange a time."
+		},
+		{
+			"q": "Do you work with small businesses?",
+			"a": "Yes. Tell us about your business in the message."
+		}
+	],
+	"contact": {
+		"phone": "+91 98765 43210",
+		"email": "office@example.com",
+		"address": "Sample address, Mumbai",
+		"whatsapp": "+919876543210"
+	},
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"We are a small firm that helps businesses with accounts and tax. This is sample text: replace it with your own story."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy",
+			"body": [
+				"We use the details you send in the form only to reply to your enquiry."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms",
+			"body": [
+				"Fees are agreed in writing before work starts. Replace this sample text with your own terms."
+			]
+		}
+	]
+}

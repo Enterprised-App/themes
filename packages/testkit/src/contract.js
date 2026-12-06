@@ -18,8 +18,8 @@ export const BINDINGS = {
 	DELHIVERY_MODE: "text, optional: staging or production",
 };
 
-/** Store paths the worker forwards to the store API at /api/v1/stores/<slug><to>, query string included. GET is forwarded only for /mcp and /reviews. */
-export const FORWARDED = { "/api/cart": "/cart", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/api/reviews": "/reviews", "/mcp": "/mcp" };
+/** Store paths the worker forwards to the store API at /api/v1/stores/<slug><to>, query string included. GET is forwarded only for /mcp and /reviews. /api/leads is the enquiry form of a leads website. */
+export const FORWARDED = { "/api/cart": "/cart", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/api/reviews": "/reviews", "/api/leads": "/leads", "/mcp": "/mcp" };
 
 /** The header the worker adds to every forwarded request. */
 export const SOURCE_HEADER = ["x-enterprised-source", "web"];

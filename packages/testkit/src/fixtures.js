@@ -103,3 +103,33 @@ export function random(seed) {
 
 /** The fixtures every theme is checked with, by name. The theme's own store.json is added by the runner as "sample". */
 export const FIXTURES = { minimal, full, edge, large: () => large(1000) };
+
+// --- leads websites (kind "leads"): services and cities instead of products ---
+
+const slugOf = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const svc = (name, text) => ({ slug: slugOf(name), name, ...(text ? { text } : {}) });
+const city = (name, text) => ({ slug: slugOf(name), name, ...(text ? { text } : {}) });
+
+/** Only what a leads website must have: a name, the kind, one service and one city. */
+export const leadsMinimal = () => ({ name: "Minimal Leads", currency: "INR", kind: "leads", products: [], leads: { services: [svc("Repair")], cities: [city("Mumbai")] } });
+
+/** Every optional field filled in. */
+export const leadsFull = () => ({
+	name: "Full Leads", tagline: "Repairs at your door", intro: "Tell us what you need.", currency: "INR", kind: "leads", products: [],
+	highlights: [{ title: "Quote first", text: "Before we start." }, { title: "Doorstep", text: "We come to you." }],
+	leads: { cta: "Get a quote", thanks: "We will call you.", askCompany: true, services: [svc("Laptop repair", "Screens and batteries."), svc("Data recovery"), svc("Virus removal", "Clean up.")], cities: [city("Mumbai", "Serving all of Mumbai."), city("New Delhi"), city("Bengaluru")] },
+	faqs: [{ q: "How do I book?", a: "Send the form." }],
+	pages: [{ slug: "about", title: "About us", body: ["A small team."] }, { slug: "privacy", title: "Privacy", body: ["We keep your details private."] }, { slug: "terms", title: "Terms", body: ["Quotes first."] }],
+	posts: [{ slug: "tips", title: "Laptop care tips", excerpt: "Keep it cool.", date: "2026-11-20", body: ["Clean the vents."] }],
+	contact: { email: "hello@example.com", phone: "+91 98765 43210", whatsapp: "+919876543210", address: "Mumbai" },
+});
+
+/** Strings that break careless rendering, in places only a leads website has. */
+export const leadsEdge = () => ({
+	name: `Edge & "Quotes" ${HOSTILE}`, tagline: `शुद्ध · نقي ${HOSTILE}`, currency: "INR", kind: "leads", products: [],
+	leads: { cta: HOSTILE, thanks: HOSTILE, services: [{ slug: "xss", name: `Fix ${HOSTILE}`, text: `<img src=x onerror=alert(1)>` }, svc("Supercalifragilisticexpialidocious".repeat(4))], cities: [{ slug: "city-xss", name: `City ${HOSTILE}` }, city("Odd — city")] },
+	faqs: [{ q: HOSTILE, a: "<img src=x>" }], contact: { phone: HOSTILE, whatsapp: "not a number" },
+});
+
+/** Leads fixtures, by name. The theme's own store.json is added by the runner as "sample". */
+export const LEADS_FIXTURES = { minimal: leadsMinimal, full: leadsFull, edge: leadsEdge };

@@ -1,0 +1,109 @@
+{
+	"name": "Fixit Computer Repair",
+	"tagline": "Computer and laptop repair at your doorstep",
+	"currency": "INR",
+	"kind": "leads",
+	"products": [],
+	"intro": "Tell us what is wrong with your computer or laptop. We call you back, you get a clear quote, and we fix it.",
+	"highlights": [
+		{
+			"title": "Doorstep service",
+			"text": "We come to your home or office."
+		},
+		{
+			"title": "Quote first",
+			"text": "You approve the price before we start."
+		},
+		{
+			"title": "Plain explanations",
+			"text": "We tell you what was wrong, in simple words."
+		}
+	],
+	"leads": {
+		"cta": "Get a free quote",
+		"thanks": "Thanks. We will call you back soon.",
+		"services": [
+			{
+				"slug": "laptop-repair",
+				"name": "Laptop repair",
+				"text": "Screens, keyboards, batteries and motherboards."
+			},
+			{
+				"slug": "desktop-repair",
+				"name": "Desktop repair",
+				"text": "Slow, noisy or not starting."
+			},
+			{
+				"slug": "data-recovery",
+				"name": "Data recovery",
+				"text": "Files lost from a drive or phone."
+			},
+			{
+				"slug": "virus-removal",
+				"name": "Virus removal",
+				"text": "Clean up and protect your computer."
+			}
+		],
+		"cities": [
+			{
+				"slug": "mumbai",
+				"name": "Mumbai"
+			},
+			{
+				"slug": "delhi",
+				"name": "Delhi"
+			},
+			{
+				"slug": "bengaluru",
+				"name": "Bengaluru"
+			},
+			{
+				"slug": "pune",
+				"name": "Pune"
+			},
+			{
+				"slug": "hyderabad",
+				"name": "Hyderabad"
+			}
+		]
+	},
+	"faqs": [
+		{
+			"q": "How do I get a quote?",
+			"a": "Send the form with your problem and phone number. We call you back with a quote."
+		},
+		{
+			"q": "Do you repair all brands?",
+			"a": "Tell us the brand and model in the form and we will confirm."
+		}
+	],
+	"contact": {
+		"phone": "+91 98765 43210",
+		"email": "hello@example.com",
+		"address": "Sample address, Mumbai",
+		"whatsapp": "+919876543210"
+	},
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"We repair computers and laptops for homes and small offices. This is sample text: replace it with your own story."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy",
+			"body": [
+				"We use the details you send in the form only to reply to your enquiry."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms",
+			"body": [
+				"A quote is given before any work starts. Replace this sample text with your own terms."
+			]
+		}
+	]
+}

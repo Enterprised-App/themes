@@ -1,0 +1,5 @@
+/* Trade: variables from @enterprised/commerce/leads/base.css, set for this look. */
+.leads{--accent:#f59e0b;--accent-fg:#111827;--hero:#0f172a;--hero-fg:#f8fafc;--card:#fff;--alt:#f1f5f9;--radius:4px}
+.lead-top{background:#0f172a;color:#f8fafc;border-color:#1e293b}.lead-top .lead-nav a{color:#cbd5e1}.lead-top .lead-nav a:hover{color:#fff}
+.lead-hero .lead-intro{opacity:.8}.lead-crumbs a{color:#fbbf24}
+.lead-grid a{border-left:4px solid var(--accent)}

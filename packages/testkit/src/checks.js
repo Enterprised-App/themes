@@ -28,7 +28,7 @@ const listed = (store) => store.products.filter((p) => !p.variantOf);
 const some = (list = [], n = 5) => (list.length <= n ? list : Array.from({ length: n }, (_, i) => list[Math.floor((i * (list.length - 1)) / (n - 1))]));
 
 export const CHECKS = [
-	{ id: "home", level: "required", about: "The home page renders with the store's name", async run(ctx) {
+	{ id: "home", kind: "both", level: "required", about: "The home page renders with the store's name", async run(ctx) {
 		const html = await ok(ctx, "/");
 		assert.ok(html.includes(escapeText(ctx.store.name)), "store name is missing from /");
 	} },
@@ -66,13 +66,13 @@ export const CHECKS = [
 			for (const value of p.choices.values) assert.ok(html.includes(`value="${escapeText(value)}"`), `${p.id}: choice ${value} is not offered`);
 		}
 	} },
-	{ id: "not-found", level: "required", about: "Unknown pages and products answer 404, not 200 or 500", async run(ctx) {
+	{ id: "not-found", kind: "both", level: "required", about: "Unknown pages and products answer 404, not 200 or 500", async run(ctx) {
 		for (const path of ["/no-such-page", "/products/no-such-product"]) assert.equal((await ctx.page(path)).status, 404, `GET ${path}`);
 	} },
-	{ id: "custom-css", level: "required", about: "The owner's custom.css is on the page", async run(ctx) {
+	{ id: "custom-css", kind: "both", level: "required", about: "The owner's custom.css is on the page", async run(ctx) {
 		assert.ok((await ok(ctx, "/")).includes(CSS_MARK), "CUSTOM_CSS is not in the page");
 	} },
-	{ id: "no-preview-bar", level: "required", about: "A real store never shows the theme preview bar", async run(ctx) {
+	{ id: "no-preview-bar", kind: "both", level: "required", about: "A real store never shows the theme preview bar", async run(ctx) {
 		assert.ok(!(await ok(ctx, "/")).includes('class="preview-bar"'), "preview bar shown on a store");
 	} },
 	{ id: "escaping", level: "required", about: "Store text is never rendered as markup", async run(ctx) {
@@ -88,23 +88,23 @@ export const CHECKS = [
 			assert.equal(r.headers.get("x-mock-received"), `POST /api/v1/stores/test-store${to} source=${SOURCE_HEADER[1]}`, `POST ${from}`);
 		}
 	} },
-	{ id: "assets", level: "required", about: "Every stylesheet and script a page links is served", async run(ctx) {
+	{ id: "assets", kind: "both", level: "required", about: "Every stylesheet and script a page links is served", async run(ctx) {
 		const html = await ok(ctx, "/");
 		const links = [...new Set([...html.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g)].map((m) => m[1]))];
 		assert.ok(links.length, "no built assets are linked from /");
 		for (const path of links) assert.equal((await ctx.page(path)).status, 200, `GET ${path}`);
 	} },
-	{ id: "content-pages", level: "required", about: "The store's pages and blog posts have routes", async run(ctx) {
+	{ id: "content-pages", kind: "both", level: "required", about: "The store's pages and blog posts have routes", async run(ctx) {
 		for (const p of some(ctx.store.pages, 3)) await ok(ctx, `/pages/${p.slug}`);
 		if (!ctx.store.posts?.length) return;
 		await ok(ctx, "/blog");
 		for (const p of some(ctx.store.posts, 3)) await ok(ctx, `/blog/${p.slug}`);
 	} },
-	{ id: "page-links", level: "required", about: "The home page links to the store's pages", async run(ctx) {
+	{ id: "page-links", kind: "both", level: "required", about: "The home page links to the store's pages", async run(ctx) {
 		const html = await ok(ctx, "/");
 		for (const p of (ctx.store.pages ?? []).filter((x) => ["about", "privacy"].includes(x.slug))) assert.ok(html.includes(`href="/pages/${p.slug}"`), `no link to ${p.slug}`);
 	} },
-	{ id: "basics", level: "advisory", about: "The page has a title, a viewport, one h1 and alt text on images", async run(ctx) {
+	{ id: "basics", kind: "both", level: "advisory", about: "The page has a title, a viewport, one h1 and alt text on images", async run(ctx) {
 		const html = await ok(ctx, "/");
 		assert.ok(/<title>[^<]+<\/title>/.test(html), "no <title>");
 		assert.ok(/name="viewport"/.test(html), "no viewport meta");
@@ -112,22 +112,63 @@ export const CHECKS = [
 		const bare = (html.match(/<img\b[^>]*>/g) ?? []).filter((tag) => !/\balt=/.test(tag));
 		assert.equal(bare.length, 0, `${bare.length} images without alt`);
 	} },
-	{ id: "page-weight", level: "advisory", about: "The home page's HTML stays under 1 MB, however big the catalogue", async run(ctx) {
+	{ id: "page-weight", kind: "both", level: "advisory", about: "The home page's HTML stays under 1 MB, however big the catalogue", async run(ctx) {
 		const bytes = Buffer.byteLength((await ctx.page("/")).html);
 		assert.ok(bytes < 1024 * 1024, `/ is ${(bytes / 1024 / 1024).toFixed(1)} MB`);
+	} },
+
+	// --- leads websites ---
+	{ id: "leads-pages", kind: "leads", level: "required", about: "Every service, city and service-in-city page renders with its name and the enquiry form", async run(ctx) {
+		const { services, cities } = ctx.store.leads;
+		const pairs = some(services.flatMap((s) => cities.map((c) => [s, c])), 6);
+		for (const s of some(services, 3)) { const html = await ok(ctx, `/${s.slug}`); assert.ok(html.includes(escapeText(s.name)), `name of /${s.slug} is missing`); assert.ok(html.includes('class="lead-form'), `no form on /${s.slug}`); }
+		for (const c of some(cities, 3)) { const html = await ok(ctx, `/${c.slug}`); assert.ok(html.includes(escapeText(c.name)), `name of /${c.slug} is missing`); assert.ok(html.includes('class="lead-form'), `no form on /${c.slug}`); }
+		for (const [s, c] of pairs) { const html = await ok(ctx, `/${s.slug}/${c.slug}`); assert.ok(html.includes(escapeText(s.name)) && html.includes(escapeText(c.name)), `/${s.slug}/${c.slug} is missing the service or city name`); }
+	} },
+	{ id: "leads-form", kind: "leads", level: "required", about: "The home page has the enquiry form, and it posts to the store API", async run(ctx) {
+		const html = await ok(ctx, "/");
+		assert.ok(html.includes('class="lead-form'), "no enquiry form on /");
+		for (const name of ["name", "phone"]) assert.ok(html.includes(`name="${name}"`), `no ${name} field`);
+		const r = await ctx.post("/api/leads", { name: "Asha", phone: "9876543210", message: "Hello", path: "/" });
+		assert.equal(r.headers.get("x-mock-received"), `POST /api/v1/stores/test-store/leads source=${SOURCE_HEADER[1]}`, "POST /api/leads");
+	} },
+	{ id: "leads-company", kind: "leads", level: "required", about: "A company field shows only when the store asks for it", async run(ctx) {
+		assert.equal((await ok(ctx, "/")).includes('name="company"'), !!ctx.store.leads.askCompany, "company field");
+	} },
+	{ id: "leads-404", kind: "leads", level: "required", about: "Unknown services and cities answer 404", async run(ctx) {
+		for (const path of ["/no-such-service", "/no-such-service/no-such-city", `/${ctx.store.leads.services[0].slug}/no-such-city`]) assert.equal((await ctx.page(path)).status, 404, `GET ${path}`);
+	} },
+	{ id: "leads-whatsapp", kind: "leads", level: "required", about: "A store with a WhatsApp number shows the WhatsApp button", async run(ctx) {
+		const html = await ok(ctx, "/");
+		const digits = (ctx.store.contact?.whatsapp ?? "").replace(/\D/g, "");
+		assert.equal(html.includes('class="lead-wa"'), !!digits, "WhatsApp button");
+		if (digits) assert.ok(html.includes(`https://wa.me/${digits}`), "WhatsApp link");
+	} },
+	{ id: "leads-escaping", kind: "leads", level: "required", about: "Store text is never rendered as markup", async run(ctx) {
+		if (ctx.fixture !== "edge") return;
+		for (const path of ["/", "/xss", "/city-xss", "/xss/city-xss"]) {
+			const html = await ok(ctx, path);
+			assert.ok(!html.includes(HOSTILE) && !html.includes("<img src=x"), `unescaped store text on ${path}`);
+		}
+	} },
+	{ id: "leads-structured-data", kind: "leads", level: "advisory", about: "City pages carry LocalBusiness structured data that stays valid JSON", async run(ctx) {
+		const html = await ok(ctx, `/${ctx.store.leads.cities[0].slug}`);
+		const ld = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
+		assert.ok(ld, "no JSON-LD");
+		assert.equal(JSON.parse(ld)["@type"], "LocalBusiness");
 	} },
 ];
 
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 
 export const STATIC_CHECKS = [
-	{ id: "registered", level: "required", about: "The theme is listed in themes.json with a name, description and preview", run({ theme, themes }) {
+	{ id: "registered", kind: "both", level: "required", about: "The theme is listed in themes.json with a name, description and preview", run({ theme, themes }) {
 		const entry = themes.find((t) => t.id === theme);
 		assert.ok(entry, `${theme} is not in themes.json`);
 		for (const key of ["name", "description", "preview"]) assert.ok(entry[key], `themes.json: ${theme} has no ${key}`);
 		assert.equal(entry.preview, `https://${theme}.enterprised.app`);
 	} },
-	{ id: "sample-store", level: "required", about: "store.json is a valid store that a new store can start from", run({ theme, root }) {
+	{ id: "sample-store", kind: "shop", level: "required", about: "store.json is a valid store that a new store can start from", run({ theme, root }) {
 		const path = join(root, "themes", theme, "store.json");
 		assert.ok(existsSync(path), "no store.json");
 		const s = json(path);
@@ -140,26 +181,38 @@ export const STATIC_CHECKS = [
 			if (p.variantOf) assert.ok(ids.has(p.variantOf), `product ${p.id}: variantOf ${p.variantOf} does not exist`);
 		}
 	} },
-	{ id: "policy-pages", level: "required", about: "A new store starts with about, refunds and cancellation, privacy and terms pages", run({ theme, root }) {
+	{ id: "policy-pages", kind: "shop", level: "required", about: "A new store starts with about, refunds and cancellation, privacy and terms pages", run({ theme, root }) {
 		const slugs = (json(join(root, "themes", theme, "store.json")).pages ?? []).map((p) => p.slug);
 		for (const slug of ["about", "returns", "privacy", "terms"]) assert.ok(slugs.includes(slug), `no "${slug}" page in store.json`);
 	} },
-	{ id: "preview-route", level: "required", about: "wrangler.jsonc serves the preview at <id>.enterprised.app", run({ theme, root }) {
+	{ id: "leads-sample-store", kind: "leads", level: "required", about: "store.json is a valid leads website that a new store can start from", run({ theme, root }) {
+		const s = json(join(root, "themes", theme, "store.json"));
+		assert.equal(s.kind, "leads", 'store.json needs "kind": "leads"');
+		assert.ok(s.name && s.leads?.services?.length && s.leads?.cities?.length, "store.json needs a name, services and cities");
+		const slugs = [...s.leads.services, ...s.leads.cities].map((x) => x.slug);
+		assert.equal(new Set(slugs).size, slugs.length, "service and city slugs must all be different");
+		for (const x of [...s.leads.services, ...s.leads.cities]) assert.ok(x.name && /^[a-z0-9-]+$/.test(x.slug), `${x.slug}: a name and a slug of lowercase letters, numbers and dashes`);
+	} },
+	{ id: "leads-policy-pages", kind: "leads", level: "required", about: "A new leads website starts with about, privacy and terms pages", run({ theme, root }) {
+		const slugs = (json(join(root, "themes", theme, "store.json")).pages ?? []).map((p) => p.slug);
+		for (const slug of ["about", "privacy", "terms"]) assert.ok(slugs.includes(slug), `no "${slug}" page in store.json`);
+	} },
+	{ id: "preview-route", kind: "both", level: "required", about: "wrangler.jsonc serves the preview at <id>.enterprised.app", run({ theme, root }) {
 		assert.ok(readFileSync(join(root, "themes", theme, "wrangler.jsonc"), "utf8").includes(`"${theme}.enterprised.app/*"`), "preview route is missing");
 	} },
-	{ id: "server-size", level: "required", about: "The server bundle fits in a Worker", run({ distDir, manifest }) {
+	{ id: "server-size", kind: "both", level: "required", about: "The server bundle fits in a Worker", run({ distDir, manifest }) {
 		const gz = manifest.server.reduce((s, p) => s + gzipSync(readFileSync(join(distDir, "server", p))).length, 0);
 		assert.ok(gz < MAX_SERVER_BYTES, `${(gz / 1024 / 1024).toFixed(1)} MB compressed`);
 	} },
-	{ id: "client-size", level: "advisory", about: "The browser downloads under 1 MB of compressed JS and CSS in total", run({ distDir, manifest }) {
+	{ id: "client-size", kind: "both", level: "advisory", about: "The browser downloads under 1 MB of compressed JS and CSS in total", run({ distDir, manifest }) {
 		const gz = manifest.client.filter((p) => /\.(js|css)$/.test(p)).reduce((s, p) => s + gzipSync(readFileSync(join(distDir, "client", p))).length, 0);
 		assert.ok(gz < 1024 * 1024, `${Math.round(gz / 1024)} KB`);
 	} },
-	{ id: "store-binding-size", level: "advisory", about: "The sample store fits Cloudflare's documented 5 KB per variable (the app deploys it as the STORE variable)", run({ theme, root }) {
+	{ id: "store-binding-size", kind: "both", level: "advisory", about: "The sample store fits Cloudflare's documented 5 KB per variable (the app deploys it as the STORE variable)", run({ theme, root }) {
 		const bytes = Buffer.byteLength(JSON.stringify(json(join(root, "themes", theme, "store.json"))));
 		assert.ok(bytes <= 5 * 1024, `${(bytes / 1024).toFixed(1)} KB`);
 	} },
-	{ id: "asset-files", level: "required", about: "Every asset in the build manifest exists", run({ distDir, manifest }) {
+	{ id: "asset-files", kind: "both", level: "required", about: "Every asset in the build manifest exists", run({ distDir, manifest }) {
 		for (const p of manifest.client) assert.ok(statSync(join(distDir, "client", p)).isFile(), p);
 	} },
 ];
