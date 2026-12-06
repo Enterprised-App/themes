@@ -3,7 +3,7 @@ import { AnimatePresence } from "motion/react";
 import { Link, useNavigate, useSearchParams, type MetaFunction } from "react-router";
 import { useCart } from "../cart";
 import { Accordion, Reviews, Stars, storeReviews } from "../content";
-import { storeFromMatches, useStore } from "../document";
+import { previewHead, storeFromMatches, useStore } from "../document";
 import { averageRating, buyNowHref, listed, money, optionsOf, productHref, type Product, type StoreData } from "../types";
 import type { ThemeConfig } from "./shell";
 import { ease, m, Reveal, tap } from "./ui";
@@ -12,6 +12,9 @@ export const homeMeta: MetaFunction = ({ matches }) => {
 	const s = storeFromMatches(matches);
 	return [{ title: s.tagline ? `${s.name} | ${s.tagline}` : s.name }, { name: "description", content: s.intro ?? s.tagline ?? "" }];
 };
+
+/** homeMeta for a theme; its own preview site gets the theme's name in the title. */
+export const homeMetaFor = (themeName: string): MetaFunction => (args) => previewHead(args.matches, themeName) ?? homeMeta(args);
 
 export function MotionHome({ theme }: { theme: ThemeConfig }) {
 	const store = useStore();

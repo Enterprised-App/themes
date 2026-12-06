@@ -16,6 +16,11 @@ export const usePreview = () => (useRouteLoaderData("root") as RootData).preview
 /** The store's data, anywhere under the root route. */
 export const useStore = (): StoreData => (useRouteLoaderData("root") as RootData).store;
 /** The store's data inside a route's meta function. */
+/** Title and description for a theme's own preview site, so it can rank for the theme's name. Null on a real store. */
+export const previewHead = (matches: readonly unknown[], themeName: string) =>
+	(matches[0] as { loaderData: RootData }).loaderData.preview
+		? [{ title: `${themeName} theme: free online store theme | Enterprised` }, { name: "description", content: `${themeName} is a free online store theme from Enterprised, built for Indian checkout. Preview it live, then open your own store with it.` }]
+		: null;
 export const storeFromMatches = (matches: readonly unknown[]): StoreData => ((matches[0] as { loaderData: RootData }).loaderData).store;
 
 /** theme: the theme's id and name, for the bar on its preview site. cart: the theme's default for Add to cart; the store's own setting wins. */

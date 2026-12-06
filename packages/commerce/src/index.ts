@@ -5,5 +5,5 @@ export { CartProvider, useCart, Quantity } from "./cart";
 export { Checkout } from "./checkout";
 export { DeliveryCheck, TrackOrder } from "./delivery";
 export { StoreStyles } from "./styles";
-export { rootLoader, StoreDocument, storeFromMatches, useCartDrawer, usePreview, useStore } from "./document";
+export { previewHead, rootLoader, StoreDocument, storeFromMatches, useCartDrawer, usePreview, useStore } from "./document";
 export { Accordion, BuiltWithBadge, PageLinks, ChoicePicker, OptionPicker, PreviewBar, Reviews, siteHref, Stars, StoreFooter, storeReviews } from "./content";

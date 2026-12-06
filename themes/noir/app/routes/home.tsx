@@ -1,10 +1,10 @@
 import { Link, useNavigate } from "react-router";
-import { buyNowHref, money, productHref, storeFromMatches, useCart, useStore } from "@enterprised/commerce";
+import { buyNowHref, money, productHref, previewHead, storeFromMatches, useCart, useStore } from "@enterprised/commerce";
 import type { Route } from "./+types/home";
 
 export const meta: Route.MetaFunction = ({ matches }) => {
 	const store = storeFromMatches(matches);
-	return [{ title: store.name }, { name: "description", content: store.tagline ?? "" }];
+	return previewHead(matches, "Noir") ?? [{ title: store.name }, { name: "description", content: store.tagline ?? "" }];
 };
 
 export default function Home() {
