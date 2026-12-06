@@ -8,7 +8,8 @@ import { SHARED_CSS, StoreStyles } from "./styles";
 import type { CartStyle, StoreData } from "./types";
 
 type RootData = { store: StoreData; customCss: string; preview: boolean };
-export const rootLoader = ({ context }: LoaderFunctionArgs): RootData => ({ store: context.store, customCss: context.customCss, preview: context.preview });
+/** The badge always shows on a theme's own preview; on a real store only when its owner turns it on. */
+export const rootLoader = ({ context }: LoaderFunctionArgs): RootData => ({ store: { ...context.store, badge: context.store.badge || context.preview }, customCss: context.customCss, preview: context.preview });
 /** True on the theme's own preview site; false on real stores. */
 export const usePreview = () => (useRouteLoaderData("root") as RootData).preview;
 
