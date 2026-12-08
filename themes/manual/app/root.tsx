@@ -11,7 +11,7 @@ export const links: Route.LinksFunction = () => [{ rel: "stylesheet", href: css 
 export const loader = rootLoader;
 
 export function Layout({ children }: { children: React.ReactNode }) {
-	return <StoreDocument theme={theme} shell={({ children: page }) => <RootProvider>{page}</RootProvider>}>{children}</StoreDocument>;
+	return <StoreDocument theme={theme} shell={({ children: page }) => <RootProvider theme={{ defaultTheme: "light", enableSystem: false }}>{page}</RootProvider>}>{children}</StoreDocument>;
 }
 
 export default function App() {
