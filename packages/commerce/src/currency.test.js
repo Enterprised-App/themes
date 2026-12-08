@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { inCurrency, shopperCurrency } from "./currency.ts";
+
+const store = { name: "S", currency: "INR", currencies: ["USD"], products: [{ id: "a", name: "A", price: 59900 }] };
+test("shoppers see converted prices only in currencies the store sells in", () => {
+	assert.equal(shopperCurrency(store, "US"), "USD");
+	assert.equal(shopperCurrency(store, "DE"), "INR");
+	assert.equal(shopperCurrency(store, "IN"), "INR");
+	assert.equal(inCurrency(store, "USD").products[0].price, 1400);
+	assert.equal(inCurrency(store, "INR"), store);
+});

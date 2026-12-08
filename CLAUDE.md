@@ -29,3 +29,6 @@ Most of this belongs to the platform, not to templates. The app's store worker (
 - Declarative WebMCP on forms (`toolname`, `tooldescription` on the add-to-cart and lead forms): worth it for leads and portfolio templates only once the platform WebMCP script exists; then add it as an advisory check.
 
 When a task touches a template's head, pages, routes or forms, re-read this list. If a "Not now" condition has become true, say so and propose the work; if a "Required" rule is missing from `checks.js`, add the check.
+
+## Currencies
+The worker (`createStoreWorker`) prices the store in the shopper's currency before any theme code runs (`packages/commerce/src/currency.ts`, from `store.currencies`). Themes must format with `money(minor, store.currency)` and never write ₹ or assume INR. Rates and parity are mirrored in the app's `workers/lib/currency-pure.ts`, the website's `lib/currency.tsx` and `billing-pure.ts`: change all four together.
