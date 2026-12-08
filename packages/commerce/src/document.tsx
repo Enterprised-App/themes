@@ -23,6 +23,21 @@ export const previewHead = (matches: readonly unknown[], themeName: string) =>
 		: null;
 export const storeFromMatches = (matches: readonly unknown[]): StoreData => ((matches[0] as { loaderData: RootData }).loaderData).store;
 
+/** For a store that sells in more than one currency: the shopper picks theirs. Their pick is a cookie the store worker reads (currency.ts). Styles are inline so it looks the same in every theme. */
+function CurrencySwitch({ store }: { store: StoreData }) {
+	const options = [store.baseCurrency ?? store.currency, ...(store.currencies ?? [])];
+	if (options.length < 2) return null;
+	return (
+		<label style={{ position: "fixed", left: 12, bottom: 12, zIndex: 40, font: "14px/1.2 system-ui,sans-serif", background: "#fff", color: "#111", border: "1px solid #ddd", borderRadius: 999, padding: "6px 10px", boxShadow: "0 1px 4px rgba(0,0,0,.12)" }}>
+			<span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Currency</span>
+			<select value={store.currency} aria-label="Currency" style={{ font: "inherit", background: "transparent", border: 0, cursor: "pointer" }}
+				onChange={(e) => { document.cookie = `cur=${e.target.value}; path=/; max-age=31536000; samesite=lax`; location.reload(); }}>
+				{options.map((c) => <option key={c} value={c}>{c}</option>)}
+			</select>
+		</label>
+	);
+}
+
 /** theme: the theme's id and name, for the bar on its preview site. cart: the theme's default for Add to cart; the store's own setting wins. */
 export function StoreDocument({ children, shell: Shell, theme, cart = "drawer" }: { children: ReactNode; theme: { id: string; name: string }; shell: (props: { store: StoreData; children: ReactNode }) => ReactNode; cart?: CartStyle }) {
 	const data = useRouteLoaderData("root") as RootData | undefined;
@@ -37,7 +52,7 @@ export function StoreDocument({ children, shell: Shell, theme, cart = "drawer" }
 				{data && <StoreStyles css={data.customCss} />}
 			</head>
 			<body>
-				{data ? <CartProvider products={data.store.products} style={data.store.cart ?? cart}>{data.preview && <PreviewBar theme={theme.id} name={theme.name} />}<Shell store={data.store}>{children}</Shell></CartProvider> : children}
+				{data ? <CartProvider products={data.store.products} style={data.store.cart ?? cart}>{data.preview && <PreviewBar theme={theme.id} name={theme.name} />}<Shell store={data.store}>{children}</Shell><CurrencySwitch store={data.store} /></CartProvider> : children}
 				<ScrollRestoration />
 				<Scripts />
 			</body>

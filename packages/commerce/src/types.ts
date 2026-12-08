@@ -39,7 +39,7 @@ export type PortfolioConfig = {
 };
 
 export type StoreData = {
-	name: string; tagline?: string; currency: string; /** Extra currencies shoppers can pay in (USD, EUR, GBP): shoppers in those countries see converted prices. */ currencies?: string[]; products: Product[];
+	name: string; tagline?: string; currency: string; /** Extra currencies shoppers can pay in (USD, EUR, GBP): shoppers in those countries see converted prices. */ currencies?: string[]; /** Set when the store is shown in a shopper's currency: the store's own. */ baseCurrency?: string; products: Product[];
 	/** A sentence or two under the tagline on the home page. */ intro?: string;
 	heroImage?: string;
 	/** Three or four short promises (free shipping, COD, returns…) shown under the hero. */ highlights?: { title: string; text: string }[];

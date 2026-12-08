@@ -15,13 +15,20 @@ function convert(minor: number, from: string, to: string) {
 }
 
 /** The currency this shopper pays in: theirs if the store sells in it, else the store's own. */
-export function shopperCurrency(store: StoreData, country?: string | null) {
-	const want = currencyOf(country);
-	return want !== store.currency && RATE[store.currency] && store.currencies?.includes(want) ? want : store.currency;
+export function shopperCurrency(store: StoreData, country?: string | null, picked?: string | null) {
+	const base = store.baseCurrency ?? store.currency;
+	const on = [base, ...(store.currencies ?? [])];
+	// The shopper's own pick (the switcher's cookie) wins over their country.
+	const want = picked && on.includes(picked) ? picked : currencyOf(country);
+	return want !== base && RATE[base] && on.includes(want) ? want : base;
 }
+
+/** The `cur` cookie the store's currency switcher sets. */
+export const pickedCurrency = (request: Request) => /(?:^|; )cur=([A-Z]{3})/.exec(request.headers.get("cookie") ?? "")?.[1] ?? null;
 
 /** The store with prices in the shopper's currency. */
 export function inCurrency(store: StoreData, cur: string): StoreData {
-	if (cur === store.currency) return store;
-	return { ...store, currency: cur, products: store.products.map((p) => ({ ...p, price: convert(p.price, store.currency, cur) })) };
+	if (cur === (store.baseCurrency ?? store.currency)) return store;
+	const base = store.baseCurrency ?? store.currency;
+	return { ...store, currency: cur, baseCurrency: base, products: store.products.map((p) => ({ ...p, price: convert(p.price, base, cur) })) };
 }

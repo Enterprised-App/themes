@@ -5,7 +5,7 @@
 // STORE_SLUG), so the website, the mobile app and agents share one backend and one set of orders.
 import { createRequestHandler, type ServerBuild } from "react-router";
 import { handleShipping } from "./shipping.js";
-import { inCurrency, shopperCurrency } from "./currency";
+import { inCurrency, pickedCurrency, shopperCurrency } from "./currency";
 import type { StoreData } from "./types";
 
 declare module "react-router" {
@@ -29,7 +29,7 @@ async function forward(request: Request, env: StoreEnv, to: string, store: Store
 	const ip = request.headers.get("cf-connecting-ip");
 	if (ip) headers.set("x-enterprised-ip", ip);
 	// Which currency to price the cart in; the store API only accepts one the store sells in.
-	headers.set("x-enterprised-currency", shopperCurrency(store, (request as { cf?: { country?: string } }).cf?.country));
+	headers.set("x-enterprised-currency", shopperCurrency(store, (request as { cf?: { country?: string } }).cf?.country, pickedCurrency(request)));
 	const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.text();
 	return env.PLATFORM.fetch(`https://localhost/api/v1/stores/${env.STORE_SLUG}${to}${new URL(request.url).search}`, { method: request.method, headers, body });
 }
@@ -42,7 +42,7 @@ export function createStoreWorker(sample: StoreData, build: () => Promise<Server
 			const base = env.STORE ?? sample;
 			if (to && (request.method === "POST" || to === "/mcp" || to === "/reviews")) return forward(request, env, to, base);
 			// /api/delivery and /api/track (Delhivery); everything else is a page, priced in the shopper's currency.
-			const store = inCurrency(base, shopperCurrency(base, (request as { cf?: { country?: string } }).cf?.country));
+			const store = inCurrency(base, shopperCurrency(base, (request as { cf?: { country?: string } }).cf?.country, pickedCurrency(request)));
 			return (await handleShipping(request, env)) ?? render(request, { store, customCss: env.CUSTOM_CSS ?? "", preview: !env.STORE });
 		},
 	};
