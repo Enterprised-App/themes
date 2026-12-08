@@ -1,6 +1,7 @@
 // Content blocks every theme can use: option picker, accordion, stars and reviews, footer, preview bar.
 // Plain markup with stable class names; each theme styles them in its theme.css.
 import { useId } from "react";
+import { collectionLinks } from "./collections";
 import { Link } from "react-router";
 import { averageRating, listed, money, type Product, type Review, type StoreData } from "./types";
 
@@ -108,6 +109,7 @@ export function StoreFooter({ store, theme }: { store: StoreData; theme: string 
 				<nav aria-label="Company"><h2>Company</h2><ul>
 					{pageLink("about")}
 					{store.posts?.length ? <li><Link to="/blog">Blog</Link></li> : null}
+					{collectionLinks(store).map((c) => <li key={c.id}><Link to={`/c/${c.id}`}>{c.name}</Link></li>)}
 					{c.instagram && <li><a href={`https://instagram.com/${c.instagram}`} rel="noreferrer" target="_blank">Instagram</a></li>}
 				</ul></nav>
 				{(c.email || c.phone || c.address) && (

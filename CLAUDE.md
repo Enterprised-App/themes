@@ -35,3 +35,9 @@ The worker (`createStoreWorker`) prices the store in the shopper's currency befo
 
 ## Docs websites (Manual) and Node APIs
 `themes/manual` is a documentation website (`kind: "docs"`) on Fumadocs. Its pages are the store's `pages` (written in the admin's editor); a page's first tag is its sidebar group, and `docs.nav` in store.json orders groups and pages. Fumadocs needs Node APIs, so Manual's wrangler.jsonc sets `nodejs_compat`: `scripts/package.mjs` copies it into the manifest as `flags`, the testkit harness uses it, and the app's `themeBuild` passes it as `compatibility_flags`. Push Manual only after the app with that change is deployed, or its stores will fail to start.
+
+## Collections (the store's own content)
+
+An owner declares `collections` in `store.json` (id, name, fields) and gets a dashboard page for each. The platform adds their entries to the STORE data as `store.entries[<collection id>]`, a list of `{ id, title, ...field values }`. Themes render them like any other data: read `store.entries?.testimonials ?? []`, and render nothing when it is empty. Treat every value as untrusted text (React escapes it; never use `dangerouslySetInnerHTML` on an entry). Only `url` and `image` fields are guaranteed to be web addresses. Do not add a theme feature that needs a particular collection: it must degrade to nothing.
+
+The shared commerce package already does the rendering: `/c/:collection` (route module `@enterprised/commerce/routes/collection`, add `route("c/:collection", "routes/collection.tsx")` to a new theme), a home-page section for collections with `home: true` (injected by `StoreDocument`), and footer links (`StoreFooter`). A theme that has its own document or footer (Tanya, Manual) must call `HomeCollections` and `collectionLinks` itself. The `collections` testkit check covers all of it.

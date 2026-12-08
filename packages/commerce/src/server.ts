@@ -38,7 +38,8 @@ export function createStoreWorker(sample: StoreData, build: () => Promise<Server
 	const render = createRequestHandler(build, mode);
 	return {
 		async fetch(request: Request, env: StoreEnv) {
-			const to = FORWARD[new URL(request.url).pathname];
+			const path = new URL(request.url).pathname;
+			const to = FORWARD[path] ?? (/^\/api\/forms\/[a-z][a-z0-9-]{0,29}$/.test(path) ? path.replace("/api", "") : undefined); // a collection's form
 			const base = env.STORE ?? sample;
 			if (to && (request.method === "POST" || to === "/mcp" || to === "/reviews")) return forward(request, env, to, base);
 			// /api/delivery and /api/track (Delhivery); everything else is a page, priced in the shopper's currency.

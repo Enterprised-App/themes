@@ -1,8 +1,9 @@
 // The HTML document every theme shares: head, the store owner's custom CSS, the cart. A theme's root.tsx exports
 // `loader = rootLoader` and a Layout that renders <StoreDocument shell={TheirShell}>.
 import { useEffect, useRef, type ReactNode } from "react";
-import { Links, Meta, Scripts, ScrollRestoration, useRouteLoaderData, type LoaderFunctionArgs } from "react-router";
+import { Links, Meta, Scripts, ScrollRestoration, useLocation, useRouteLoaderData, type LoaderFunctionArgs } from "react-router";
 import { CartProvider, useCart } from "./cart";
+import { HomeCollections } from "./collections";
 import { PreviewBar } from "./content";
 import { SHARED_CSS, StoreStyles } from "./styles";
 import type { CartStyle, StoreData } from "./types";
@@ -41,6 +42,7 @@ function CurrencySwitch({ store }: { store: StoreData }) {
 /** theme: the theme's id and name, for the bar on its preview site. cart: the theme's default for Add to cart; the store's own setting wins. */
 export function StoreDocument({ children, shell: Shell, theme, cart = "drawer" }: { children: ReactNode; theme: { id: string; name: string }; shell: (props: { store: StoreData; children: ReactNode }) => ReactNode; cart?: CartStyle }) {
 	const data = useRouteLoaderData("root") as RootData | undefined;
+	const { pathname } = useLocation();
 	return (
 		<html lang="en">
 			<head>
@@ -52,7 +54,7 @@ export function StoreDocument({ children, shell: Shell, theme, cart = "drawer" }
 				{data && <StoreStyles css={data.customCss} />}
 			</head>
 			<body>
-				{data ? <CartProvider products={data.store.products} style={data.store.cart ?? cart}>{data.preview && <PreviewBar theme={theme.id} name={theme.name} />}<Shell store={data.store}>{children}</Shell><CurrencySwitch store={data.store} /></CartProvider> : children}
+				{data ? <CartProvider products={data.store.products} style={data.store.cart ?? cart}>{data.preview && <PreviewBar theme={theme.id} name={theme.name} />}<Shell store={data.store}>{children}{pathname === "/" && <HomeCollections store={data.store} />}</Shell><CurrencySwitch store={data.store} /></CartProvider> : children}
 				<ScrollRestoration />
 				<Scripts />
 			</body>

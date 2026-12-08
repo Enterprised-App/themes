@@ -50,6 +50,10 @@ export type StoreData = {
 	/** "leads": a website that collects enquiries (see `leads`). Unset: an online store. */ kind?: "shop" | "leads" | "portfolio" | "docs";
 	/** Only for kind "portfolio". */ portfolio?: PortfolioConfig;
 	/** Only for kind "leads". */ leads?: LeadsConfig;
+	/** The store's own kinds of content, declared by the owner (each gets a dashboard page). Field types: text, longtext, number, boolean, select, url, image. */
+	collections?: { id: string; name: string; titleField: string; page: boolean; home: boolean; form: boolean; api: boolean; fields: { key: string; label: string; type: "text" | "longtext" | "number" | "boolean" | "select" | "url" | "image"; options?: string[]; required?: boolean }[] }[];
+	/** The entries of those collections, added by the platform when the store deploys: entries[collection id] is a list of { id, title, ...field values }. */
+	entries?: Record<string, Record<string, string | number | boolean>[]>;
 	/** Show the "Built with Enterprised" badge in the footer (₹50 off the monthly plan). */ badge?: boolean;
 	contact?: { email?: string; phone?: string; whatsapp?: string; address?: string; instagram?: string };
 };

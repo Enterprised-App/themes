@@ -1,5 +1,11 @@
 // Layout for the shared cart page and reviews form. Colours and fonts come from the theme; :where() lets any theme rule win.
 export const SHARED_CSS = `
+:where(.c-grid){list-style:none;margin:24px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+:where(.c-card){border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:12px;padding:16px;overflow:hidden}
+:where(.c-card img){display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:12px}
+:where(.c-form){max-width:520px;margin:24px 0;display:grid;gap:12px;position:relative}:where(.c-form label){display:block;margin-bottom:4px}:where(.c-form input:not([type=checkbox]),.c-form textarea,.c-form select){width:100%;padding:8px 10px;font:inherit;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:8px;background:transparent;color:inherit}
+:where(.c-card h3){margin:0 0 8px;font-size:1.05em}:where(.c-card p){margin:6px 0}:where(.c-long){white-space:pre-line}:where(.c-label,.c-flag){opacity:.7}
+
 :where(.cart-page,.review-box){max-width:720px;margin:40px auto;padding:0 20px}
 :where(.cart-page ul,.review-box ul){list-style:none;margin:0;padding:0}
 :where(.cart-page li){display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}

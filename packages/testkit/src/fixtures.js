@@ -102,7 +102,13 @@ export function random(seed) {
 }
 
 /** The fixtures every theme is checked with, by name. The theme's own store.json is added by the runner as "sample". */
-export const FIXTURES = { minimal, full, edge, large: () => large(1000) };
+// A store's own collection (testimonials) with its entries, as the platform adds them to the store data. The edge one is hostile.
+const withCollections = (make, hostile) => () => ({
+	...make(),
+	collections: [{ id: "testimonials", name: hostile ? `Words ${HOSTILE}` : "Testimonials", titleField: "name", page: true, home: true, form: true, api: false, fields: [{ key: "name", label: "Name", type: "text" }, { key: "quote", label: "Quote", type: "longtext" }, { key: "site", label: "Website", type: "url" }, { key: "stars", label: "Stars", type: "number" }, { key: "featured", label: "Featured", type: "boolean" }] }],
+	entries: { testimonials: [{ id: "t1", title: hostile ? HOSTILE : "Meera S.", name: hostile ? HOSTILE : "Meera S.", quote: hostile ? `<img src=x onerror=alert(1)> ${HOSTILE}` : "Great coffee.", site: hostile ? "javascript:alert(1)" : "https://example.com", stars: 5, featured: true }] },
+});
+export const FIXTURES = { minimal, full: withCollections(full), edge: withCollections(edge, true), large: () => large(1000) };
 
 // --- leads websites (kind "leads"): services and cities instead of products ---
 
@@ -132,7 +138,7 @@ export const leadsEdge = () => ({
 });
 
 /** Leads fixtures, by name. The theme's own store.json is added by the runner as "sample". */
-export const LEADS_FIXTURES = { minimal: leadsMinimal, full: leadsFull, edge: leadsEdge };
+export const LEADS_FIXTURES = { minimal: leadsMinimal, full: withCollections(leadsFull), edge: withCollections(leadsEdge, true) };
 
 // --- portfolio websites (kind "portfolio"): projects, an about page and a contact form instead of products ---
 

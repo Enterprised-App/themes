@@ -100,6 +100,18 @@ export const CHECKS = [
 		await ok(ctx, "/blog");
 		for (const p of some(ctx.store.posts, 3)) await ok(ctx, `/blog/${p.slug}`);
 	} },
+	{ id: "collections", kind: "both", level: "required", about: "A store's own collections show on a page and on the home page, as plain text, and 404 when absent", async run(ctx) {
+		const col = ctx.store.collections?.[0];
+		if (!col) return;
+		const html = await ok(ctx, `/c/${col.id}`);
+		assert.ok(html.includes(escapeText(ctx.store.entries[col.id][0].title)), `entry of /c/${col.id} is missing`);
+		assert.ok(!html.includes("<img src=x") && !html.includes(HOSTILE), "an entry was rendered as markup");
+		assert.ok(!html.includes('href="javascript:'), "a javascript: link was rendered");
+		assert.ok(html.includes(`/api/forms/${col.id}`) || html.includes("c-form"), "the collection form is missing"); // col.form is on in the fixtures
+		assert.equal((await ctx.page("/c/does-not-exist")).status, 404, "an unknown collection should be a 404");
+		const home = await ok(ctx, "/");
+		assert.ok(!home.includes("<img src=x") && !home.includes(HOSTILE), "an entry was rendered as markup on the home page");
+	} },
 	{ id: "page-links", kind: "both", level: "required", about: "The home page links to the store's pages", async run(ctx) {
 		const html = await ok(ctx, "/");
 		for (const p of (ctx.store.pages ?? []).filter((x) => ["about", "privacy"].includes(x.slug))) assert.ok(html.includes(`href="/pages/${p.slug}"`), `no link to ${p.slug}`);
