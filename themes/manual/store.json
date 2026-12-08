@@ -1,0 +1,82 @@
+{
+ "name": "Manual",
+ "tagline": "Documentation for your product",
+ "currency": "INR",
+ "kind": "docs",
+ "products": [],
+ "intro": "Guides, references and answers, searchable and easy to keep up to date.",
+ "docs": {
+  "nav": [
+   {
+    "group": "Get started",
+    "pages": [
+     "introduction",
+     "install"
+    ]
+   },
+   {
+    "group": "Guides",
+    "pages": [
+     "configure",
+     "deploy"
+    ]
+   }
+  ]
+ },
+ "pages": [
+  {
+   "slug": "introduction",
+   "title": "Introduction",
+   "description": "What Manual is and who it is for.",
+   "tags": [
+    "Get started"
+   ],
+   "body": [
+    "Manual is a documentation website. Write pages in the admin, and they appear here with a sidebar, search and a table of contents.",
+    "Everything on this site, from the layout to the colours, is code you own."
+   ]
+  },
+  {
+   "slug": "install",
+   "title": "Install",
+   "description": "Add Manual to your project in a few steps.",
+   "tags": [
+    "Get started"
+   ],
+   "body": [
+    "Install the package, then add one line to your config.",
+    "## Requirements",
+    "You need Node.js 20 or later.",
+    "## Steps",
+    "Run the install command, then start the dev server."
+   ]
+  },
+  {
+   "slug": "configure",
+   "title": "Configure",
+   "description": "The settings you are most likely to change.",
+   "tags": [
+    "Guides"
+   ],
+   "body": [
+    "Settings live in your admin. Change the site name, the tagline and the order of pages.",
+    "## Page order",
+    "Pages are grouped by their first tag. Set the order in the docs.nav setting."
+   ]
+  },
+  {
+   "slug": "deploy",
+   "title": "Deploy",
+   "description": "Publish your docs to your own domain.",
+   "tags": [
+    "Guides"
+   ],
+   "body": [
+    "Press Publish in the admin. Your docs go live on your Enterprised address, and you can connect your own domain on a paid plan."
+   ]
+  }
+ ],
+ "contact": {
+  "email": "hello@example.com"
+ }
+}

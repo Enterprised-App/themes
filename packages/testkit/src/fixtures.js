@@ -168,3 +168,36 @@ export const portfolioEdge = () => ({
 
 /** Portfolio fixtures, by name. The theme's own store.json is added by the runner as "sample". */
 export const PORTFOLIO_FIXTURES = { minimal: portfolioMinimal, full: portfolioFull, edge: portfolioEdge };
+
+// --- docs websites (kind "docs"): pages in a sidebar, grouped by their first tag ---
+
+const doc = (title, extra = {}) => ({ slug: slugOf(title), title, body: [`About ${title}.`], ...extra });
+
+/** Only what a docs website must have: a name, the kind and one page. */
+export const docsMinimal = () => ({ name: "Minimal Docs", currency: "EUR", kind: "docs", products: [], pages: [doc("Welcome")] });
+
+/** Groups, an order, descriptions, headings and a page written in the editor (html). */
+export const docsFull = () => ({
+	name: "Full Docs", tagline: "Everything about Full", intro: "Guides and references.", currency: "EUR", kind: "docs", products: [],
+	docs: { nav: [{ group: "Start", pages: ["install", "welcome"] }, { group: "Guides" }] },
+	pages: [
+		doc("Welcome", { tags: ["Start"], description: "Begin here." }),
+		doc("Install", { tags: ["Start"], body: ["Install it.", "## Requirements", "Node 20."] }),
+		{ slug: "configure", title: "Configure", tags: ["Guides"], body: [], html: "<p>Set it up.</p><h2>Options</h2><p>Many.</p><h3>One</h3><p>Single.</p>" },
+		doc("Deploy", { tags: ["Guides"] }),
+		doc("Untagged page"),
+	],
+});
+
+/** Strings that break careless rendering, in the places a docs website shows text. */
+export const docsEdge = () => ({
+	name: `Edge & "Quotes" ${HOSTILE}`, tagline: HOSTILE, currency: "EUR", kind: "docs", products: [],
+	docs: { nav: [{ group: HOSTILE, pages: ["xss"] }] },
+	pages: [
+		{ slug: "xss", title: `Page ${HOSTILE}`, tags: [HOSTILE], description: HOSTILE, body: [HOSTILE, `<img src=x onerror=alert(1)>`, `## ${HOSTILE}`] },
+		doc("Supercalifragilisticexpialidocious".repeat(4)),
+	],
+});
+
+/** Docs fixtures, by name. The theme's own store.json is added by the runner as "sample". */
+export const DOCS_FIXTURES = { minimal: docsMinimal, full: docsFull, edge: docsEdge };

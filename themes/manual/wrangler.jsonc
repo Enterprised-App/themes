@@ -1,0 +1,11 @@
+// The theme's preview. Stores run the same build, published by Enterprised with their own STORE and CUSTOM_CSS bindings.
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "enterprised-theme-manual",
+	"main": "./workers/app.ts",
+	"compatibility_date": "2025-10-08",
+	"compatibility_flags": ["nodejs_compat"],
+	// Preview at <id>.enterprised.app. DNS is one proxied wildcard record (*.enterprised.app), so a new theme needs only this route.
+	"routes": [{ "pattern": "manual.enterprised.app/*", "zone_name": "enterprised.app" }],
+	"workers_dev": true
+}

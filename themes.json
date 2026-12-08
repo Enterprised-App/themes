@@ -110,5 +110,15 @@
 		],
 		"preview": "https://tanya.enterprised.app",
 		"kind": "portfolio"
+	},
+	{
+		"id": "manual",
+		"name": "Manual",
+		"description": "A documentation website on Fumadocs: sidebar, search and a table of contents. Write pages in the admin.",
+		"kind": "docs",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://manual.enterprised.app"
 	}
 ]

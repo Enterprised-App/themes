@@ -25,7 +25,7 @@ export async function startTheme(distDir, { store = null, customCss = "", slug =
 	const server = join(dir, MANIFEST.serverDir);
 	const themeVars = (s, css) => ({ ...vars, ...(s ? { STORE: JSON.parse(JSON.stringify(s)), CUSTOM_CSS: css } : {}), ...(platform ? { STORE_SLUG: slug } : {}) });
 	const themeConfig = (s, css) => ({
-		name: "store", main: join(server, manifest.main), compatibility_date: COMPATIBILITY_DATE,
+		name: "store", main: join(server, manifest.main), compatibility_date: COMPATIBILITY_DATE, ...(manifest.flags ? { compatibility_flags: manifest.flags } : {}),
 		no_bundle: true, find_additional_modules: true, base_dir: server, rules: [{ type: "ESModule", globs: ["**/*.js"] }],
 		assets: { directory: join(dir, MANIFEST.clientDir) },
 		vars: themeVars(s, css),

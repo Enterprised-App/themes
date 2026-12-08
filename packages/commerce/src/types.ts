@@ -13,7 +13,7 @@ export type Product = {
 	/** A pick that doesn't change the price, e.g. grind size. The first value is the default. */ choices?: { label: string; values: string[] };
 };
 /** html: set for pages written in the admin's editor; shown instead of body. */
-export type Page = { slug: string; title: string; body: string[]; html?: string };
+export type Page = { slug: string; title: string; body: string[]; html?: string; /** From the admin's editor. The Manual theme uses the first tag as the sidebar group. */ tags?: string[]; description?: string };
 export type Post = { slug: string; title: string; excerpt: string; date: string; image?: string; body: string[]; /** Product ids to link at the end. */ products?: string[] };
 export type CartStyle = "drawer" | "page";
 /** A service a leads website sells, with its own page at /<slug> and one per city at /<slug>/<city>. */
@@ -47,7 +47,7 @@ export type StoreData = {
 	/** Blog posts at /blog. */ posts?: Post[];
 	faqs?: { q: string; a: string }[];
 	/** What Add to cart does: open the sidebar, or go to the /cart page. Unset: the theme's default. */ cart?: CartStyle;
-	/** "leads": a website that collects enquiries (see `leads`). Unset: an online store. */ kind?: "shop" | "leads" | "portfolio";
+	/** "leads": a website that collects enquiries (see `leads`). Unset: an online store. */ kind?: "shop" | "leads" | "portfolio" | "docs";
 	/** Only for kind "portfolio". */ portfolio?: PortfolioConfig;
 	/** Only for kind "leads". */ leads?: LeadsConfig;
 	/** Show the "Built with Enterprised" badge in the footer (₹50 off the monthly plan). */ badge?: boolean;

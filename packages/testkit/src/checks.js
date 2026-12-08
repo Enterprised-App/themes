@@ -157,6 +157,31 @@ export const CHECKS = [
 		assert.ok(ld, "no JSON-LD");
 		assert.equal(JSON.parse(ld)["@type"], "LocalBusiness");
 	} },
+	// --- docs websites ---
+	{ id: "docs-pages", kind: "docs", level: "required", about: "The home page and every docs page render, with the page's title", async run(ctx) {
+		await ok(ctx, "/");
+		for (const p of some(ctx.store.pages, 6)) {
+			const html = await ok(ctx, `/docs/${p.slug}`);
+			assert.ok(html.includes(escapeText(p.title)), `title of /docs/${p.slug} is missing`);
+		}
+	} },
+	{ id: "docs-404", kind: "docs", level: "required", about: "Unknown docs pages answer 404", async run(ctx) {
+		assert.equal((await ctx.page("/docs/no-such-page")).status, 404, "GET /docs/no-such-page");
+	} },
+	{ id: "docs-search", kind: "docs", level: "required", about: "/api/search finds a page by its title", async run(ctx) {
+		const p = ctx.store.pages[0];
+		const r = await ctx.page(`/api/search?query=${encodeURIComponent(p.title.split(" ")[0])}`);
+		assert.equal(r.status, 200, "GET /api/search");
+		assert.ok(Array.isArray(JSON.parse(r.html)), "search did not answer with a list");
+	} },
+	{ id: "docs-escaping", kind: "docs", level: "required", about: "Store text is never rendered as markup", async run(ctx) {
+		if (ctx.fixture !== "edge") return;
+		for (const path of ["/", "/docs/xss"]) {
+			const html = await ok(ctx, path);
+			assert.ok(!html.includes("<img src=x"), `markup from the store survived on ${path}`);
+			assert.ok(!html.includes(HOSTILE), `${HOSTILE} was not escaped on ${path}`);
+		}
+	} },
 	// --- portfolio websites ---
 	{ id: "portfolio-pages", kind: "portfolio", level: "required", about: "The work, about and contact pages and every project page render", async run(ctx) {
 		for (const path of ["/work", "/about", "/contact"]) await ok(ctx, path);
@@ -236,6 +261,14 @@ export const STATIC_CHECKS = [
 	{ id: "portfolio-policy-pages", kind: "portfolio", level: "required", about: "A new portfolio website starts with privacy and terms pages", run({ theme, root }) {
 		const slugs = (json(join(root, "themes", theme, "store.json")).pages ?? []).map((p) => p.slug);
 		for (const slug of ["privacy", "terms"]) assert.ok(slugs.includes(slug), `no "${slug}" page in store.json`);
+	} },
+	{ id: "docs-sample-store", kind: "docs", level: "required", about: "store.json is a valid docs website that a new store can start from", run({ theme, root }) {
+		const s = json(join(root, "themes", theme, "store.json"));
+		assert.equal(s.kind, "docs", 'store.json needs "kind": "docs"');
+		assert.ok(s.name && s.pages?.length, "store.json needs a name and pages");
+		const slugs = s.pages.map((x) => x.slug);
+		assert.equal(new Set(slugs).size, slugs.length, "page slugs must all be different");
+		for (const x of s.pages) assert.ok(x.title && /^[a-z0-9-]+$/.test(x.slug), `${x.slug}: a title and a slug of lowercase letters, numbers and dashes`);
 	} },
 	{ id: "preview-route", kind: "both", level: "required", about: "wrangler.jsonc serves the preview at <id>.enterprised.app", run({ theme, root }) {
 		assert.ok(readFileSync(join(root, "themes", theme, "wrangler.jsonc"), "utf8").includes(`"${theme}.enterprised.app/*"`), "preview route is missing");

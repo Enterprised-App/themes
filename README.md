@@ -32,6 +32,10 @@ Every theme is a React Router app on Cloudflare Workers, built on `packages/comm
 
 Newer templates, starting with **Tanya** (`kind: "portfolio"`), keep every component, page and style inside `themes/<id>/app/`. Nothing is re-exported from a shared package, so an owner's agent (Claude Code, Codex) can change any part of the template without touching other stores. Only the document shell, `useStore()` and the Worker come from `@enterprised/commerce`. Content comes from the store's `store.json`: for a portfolio that is `portfolio` (projects, about, contact), plus `posts`, `pages` and `contact`. The contact form posts to `/api/leads`, so messages land in the enquiries list (an email is enough; no phone needed). Images the sample store uses live in the theme's `public/`.
 
+## Documentation websites (Manual)
+
+**Manual** (`kind: "docs"`) is a docs website on Fumadocs: sidebar, search and a table of contents. Owners write pages in the admin's editor; the first tag of a page is its group, and `docs` in store.json (`nav: [{ group, pages: [slug…] }]`) sets the order. Pages open at `/docs/<slug>` and `/pages/<slug>`. It needs the `nodejs_compat` flag, which the build manifest carries.
+
 ## What every theme has
 
 Product pages with a reviews section and form, product choices that don't change the price (`choices: { label, values }`, e.g. grind size), a cart sidebar and a `/cart` page (`cart: "drawer" | "page"` in the store; Kraft and Linen default to the page), `/checkout`, `/track`, `/blog`, `/pages/:slug` with About, Refunds and cancellation, Privacy policy and Terms pages, and a preview bar on the preview site. The app serves each store's `sitemap.xml` and `robots.txt`.

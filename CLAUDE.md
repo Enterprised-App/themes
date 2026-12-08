@@ -32,3 +32,6 @@ When a task touches a template's head, pages, routes or forms, re-read this list
 
 ## Currencies
 The worker (`createStoreWorker`) prices the store in the shopper's currency before any theme code runs (`packages/commerce/src/currency.ts`, from `store.currencies`). Themes must format with `money(minor, store.currency)` and never write ₹ or assume INR. Rates and parity are mirrored in the app's `workers/lib/currency-pure.ts`, the website's `lib/currency.tsx` and `billing-pure.ts`: change all four together.
+
+## Docs websites (Manual) and Node APIs
+`themes/manual` is a documentation website (`kind: "docs"`) on Fumadocs. Its pages are the store's `pages` (written in the admin's editor); a page's first tag is its sidebar group, and `docs.nav` in store.json orders groups and pages. Fumadocs needs Node APIs, so Manual's wrangler.jsonc sets `nodejs_compat`: `scripts/package.mjs` copies it into the manifest as `flags`, the testkit harness uses it, and the app's `themeBuild` passes it as `compatibility_flags`. Push Manual only after the app with that change is deployed, or its stores will fail to start.
