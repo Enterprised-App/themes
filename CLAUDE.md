@@ -7,3 +7,25 @@ One of three enterprised.app projects that ship as one product: this repo, the a
 - When a theme needs something new from the app (a store API path, binding, or store.json field), add it in the app in the same task, and update `packages/testkit/src/contract.js` and the mock in `platform.worker.js`.
 - Adding or renaming a theme means updating `themes.json` and the website's theme pages.
 - A push to `main` publishes builds that real stores use on their next publish. Don't push a theme that needs an app change before the app is deployed.
+
+## Agent discovery and SEO rules (check these on every template task)
+
+Most of this belongs to the platform, not to templates. The app's store worker (`workers/lib/seo.ts`, `platformPath`) already answers `/robots.txt`, `/sitemap.xml`, `/products.xml`, `/llms.txt`, `*.md` and `/mcp` on a store's domain, and rewrites each page's `<head>` (title, description, canonical, Open Graph, JSON-LD, markdown alternate). So a template must not build any of that.
+
+**Required in every template (checked by `basics`, advisory today):**
+- A `<title>`, a viewport meta, exactly one `<h1>` per page, alt text on every image.
+- Never write your own canonical, Open Graph or JSON-LD for `/` or `/products/:id`: the platform replaces them. Only add JSON-LD for page types the platform does not cover (e.g. leads and portfolio pages).
+- Never add routes at `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/mcp`, `/chat` or `*.md`: the platform answers those first.
+- Keep store text escaped (already a required check) so markdown and JSON-LD stay safe.
+
+**Do in the platform once, never per template (open items in the app repo):**
+- `Link` response headers (api-catalog, service-doc, describedby), `Accept: text/markdown` negotiation, `Content-Signal` in robots.txt, `/.well-known/*` files (api-catalog, mcp/server-card.json, agent-skills index), `agent:` meta tags and Search for Agents. Add them in the store worker next to `rewriteHead`, so every store gets them without a theme rebuild.
+- WebMCP tools (`document.modelContext`): inject a script like `/chat.js` does, driven by the store's own products, instead of putting it in each template.
+
+**Not now. Revisit only when the condition is true:**
+- OAuth/OIDC discovery, protected-resource metadata, auth.md: when the store MCP or a public API accepts OAuth. Today it is a bearer token, so publishing them would be false.
+- x402, MPP, Universal Commerce Protocol, ACP: when the app can take payment or create orders through that protocol. Today checkout is Razorpay or Cashfree, and no protocol is implemented. Never publish a manifest for a protocol we do not run.
+- Poppy with `auth`, DNS-AID, DNSSEC: when we have an agent identity or sessions, and DNS access for the store domain. DNS records cannot come from a template.
+- Declarative WebMCP on forms (`toolname`, `tooldescription` on the add-to-cart and lead forms): worth it for leads and portfolio templates only once the platform WebMCP script exists; then add it as an advisory check.
+
+When a task touches a template's head, pages, routes or forms, re-read this list. If a "Not now" condition has become true, say so and propose the work; if a "Required" rule is missing from `checks.js`, add the check.
