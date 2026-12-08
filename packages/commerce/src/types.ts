@@ -54,6 +54,8 @@ export type StoreData = {
 	collections?: { id: string; name: string; titleField: string; page: boolean; home: boolean; form: boolean; api: boolean; fields: { key: string; label: string; type: "text" | "longtext" | "number" | "boolean" | "select" | "url" | "image"; options?: string[]; required?: boolean }[] }[];
 	/** The entries of those collections, added by the platform when the store deploys: entries[collection id] is a list of { id, title, ...field values }. */
 	entries?: Record<string, Record<string, string | number | boolean>[]>;
+	/** Sign in and a newsletter box on the website. The platform keeps the people (workers/lib/members.ts); show the forms only when these are true. */
+	members?: { accounts?: boolean; newsletter?: boolean };
 	/** Show the "Built with Enterprised" badge in the footer (₹50 off the monthly plan). */ badge?: boolean;
 	contact?: { email?: string; phone?: string; whatsapp?: string; address?: string; instagram?: string };
 };

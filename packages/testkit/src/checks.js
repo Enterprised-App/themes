@@ -112,6 +112,17 @@ export const CHECKS = [
 		const home = await ok(ctx, "/");
 		assert.ok(!home.includes("<img src=x") && !home.includes(HOSTILE), "an entry was rendered as markup on the home page");
 	} },
+	{ id: "members", kind: "both", level: "required", about: "Sign in and the newsletter box show only when the owner turned them on", async run(ctx) {
+		const on = ctx.store.members ?? {};
+		const home = await ok(ctx, "/");
+		if (!on.accounts) assert.equal((await ctx.page("/account")).status, 404, "/account should be a 404 when sign in is off");
+		else {
+			const html = await ok(ctx, "/account");
+			assert.ok(html.includes("Sign in"), "/account has no sign-in page");
+			assert.ok(home.includes('href="/account"'), "no sign-in link on the page");
+		}
+		assert.equal(home.includes('class="m-news"'), on.newsletter === true, on.newsletter ? "the newsletter box is missing" : "a newsletter box shows although it is off");
+	} },
 	{ id: "page-links", kind: "both", level: "required", about: "The home page links to the store's pages", async run(ctx) {
 		const html = await ok(ctx, "/");
 		for (const p of (ctx.store.pages ?? []).filter((x) => ["about", "privacy"].includes(x.slug))) assert.ok(html.includes(`href="/pages/${p.slug}"`), `no link to ${p.slug}`);

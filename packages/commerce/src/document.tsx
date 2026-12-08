@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Links, Meta, Scripts, ScrollRestoration, useLocation, useRouteLoaderData, type LoaderFunctionArgs } from "react-router";
 import { CartProvider, useCart } from "./cart";
 import { HomeCollections } from "./collections";
+import { MembersStrip } from "./members";
 import { PreviewBar } from "./content";
 import { SHARED_CSS, StoreStyles } from "./styles";
 import type { CartStyle, StoreData } from "./types";
@@ -54,7 +55,7 @@ export function StoreDocument({ children, shell: Shell, theme, cart = "drawer" }
 				{data && <StoreStyles css={data.customCss} />}
 			</head>
 			<body>
-				{data ? <CartProvider products={data.store.products} style={data.store.cart ?? cart}>{data.preview && <PreviewBar theme={theme.id} name={theme.name} />}<Shell store={data.store}>{children}{pathname === "/" && <HomeCollections store={data.store} />}</Shell><CurrencySwitch store={data.store} /></CartProvider> : children}
+				{data ? <CartProvider products={data.store.products} style={data.store.cart ?? cart}>{data.preview && <PreviewBar theme={theme.id} name={theme.name} />}<Shell store={data.store}>{children}{pathname === "/" && <HomeCollections store={data.store} />}</Shell><MembersStrip store={data.store} /><CurrencySwitch store={data.store} /></CartProvider> : children}
 				<ScrollRestoration />
 				<Scripts />
 			</body>

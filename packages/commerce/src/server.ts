@@ -22,13 +22,37 @@ export type StoreEnv = { STORE?: StoreData; CUSTOM_CSS?: string; STORE_SLUG?: st
 // Store path → store API path.
 const FORWARD: Record<string, string> = { "/api/cart": "/cart", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/api/reviews": "/reviews", "/api/leads": "/leads", "/mcp": "/mcp" };
 
-async function forward(request: Request, env: StoreEnv, to: string, store: StoreData) {
+// Members: the session token lives in an HttpOnly cookie, so the page's scripts never see it.
+const COOKIE = "ent_member";
+const MEMBER_PATHS: Record<string, string> = { "/api/members/code": "/members/code", "/api/members/verify": "/members/verify", "/api/members/me": "/members/me", "/api/members/logout": "/members/logout", "/api/newsletter": "/newsletter" };
+const cookieOf = (request: Request, name: string) => request.headers.get("cookie")?.split(/;\s*/).map((c) => c.split("=")).find(([k]) => k === name)?.[1];
+const setCookie = (request: Request, value: string, maxAge: number) => `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax${new URL(request.url).protocol === "https:" ? "; Secure" : ""}`;
+
+async function members(request: Request, env: StoreEnv, path: string, to: string, store: StoreData) {
+	const post = request.method === "POST";
+	if (!post && !(request.method === "GET" && path === "/api/members/me")) return Response.json({ error: "Not found" }, { status: 404 });
+	// A page on another site cannot send JSON without a preflight, so this also keeps cross-site form posts out.
+	if (post && !request.headers.get("content-type")?.includes("application/json")) return Response.json({ error: "Send JSON" }, { status: 415 });
+	const token = cookieOf(request, COOKIE);
+	const res = await forward(request, env, to, store, token ? { authorization: `Bearer ${token}` } : undefined);
+	const out = new Headers({ "content-type": "application/json", "cache-control": "no-store" });
+	let text = await res.text();
+	if (path === "/api/members/verify" && res.ok) {
+		const { token: fresh, ...rest } = JSON.parse(text) as { token?: string };
+		if (fresh) { out.append("set-cookie", setCookie(request, fresh, 30 * 86400)); text = JSON.stringify(rest); }
+	}
+	if (path === "/api/members/logout") out.append("set-cookie", setCookie(request, "", 0));
+	return new Response(text, { status: res.status, headers: out });
+}
+
+async function forward(request: Request, env: StoreEnv, to: string, store: StoreData, extra?: Record<string, string>) {
 	if (!env.PLATFORM || !env.STORE_SLUG) return Response.json({ error: "Not available in this preview." }, { status: 503 });
 	const headers = new Headers({ "content-type": request.headers.get("content-type") ?? "application/json", "x-enterprised-source": "web" });
 	// The shopper's address, so the store API can limit how often one person posts a review.
 	const ip = request.headers.get("cf-connecting-ip");
 	if (ip) headers.set("x-enterprised-ip", ip);
 	// Which currency to price the cart in; the store API only accepts one the store sells in.
+	for (const [k, v] of Object.entries(extra ?? {})) headers.set(k, v);
 	headers.set("x-enterprised-currency", shopperCurrency(store, (request as { cf?: { country?: string } }).cf?.country, pickedCurrency(request)));
 	const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.text();
 	return env.PLATFORM.fetch(`https://localhost/api/v1/stores/${env.STORE_SLUG}${to}${new URL(request.url).search}`, { method: request.method, headers, body });
@@ -41,6 +65,7 @@ export function createStoreWorker(sample: StoreData, build: () => Promise<Server
 			const path = new URL(request.url).pathname;
 			const to = FORWARD[path] ?? (/^\/api\/forms\/[a-z][a-z0-9-]{0,29}$/.test(path) ? path.replace("/api", "") : undefined); // a collection's form
 			const base = env.STORE ?? sample;
+			if (MEMBER_PATHS[path]) return members(request, env, path, MEMBER_PATHS[path], base);
 			if (to && (request.method === "POST" || to === "/mcp" || to === "/reviews")) return forward(request, env, to, base);
 			// /api/delivery and /api/track (Delhivery); everything else is a page, priced in the shopper's currency.
 			const store = inCurrency(base, shopperCurrency(base, (request as { cf?: { country?: string } }).cf?.country, pickedCurrency(request)));
