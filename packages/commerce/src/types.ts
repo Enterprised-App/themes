@@ -21,7 +21,9 @@ export type LeadService = { slug: string; name: string; text?: string };
 /** A place a leads website serves, with its own page at /<slug>. */
 export type LeadCity = { slug: string; name: string; text?: string };
 /** Leads websites: forms and pages for services and cities instead of products and checkout. */
-export type LeadsConfig = { /** Button text. */ cta?: string; /** Shown after the form is sent. */ thanks?: string; /** Ask for the company name (B2B). */ askCompany?: boolean; services: LeadService[]; cities: LeadCity[] };
+/** A priced engagement on a services website's pricing page (the Keyforce template). */
+export type LeadPlan = { name: string; kind: string; price: string; unit: string; from?: boolean; popular?: boolean; cta: string; intro: string; groups: { title: string; items: string[]; excluded?: boolean }[] };
+export type LeadsConfig = { /** Button text. */ cta?: string; /** Priced engagements, for templates with a pricing page. */ plans?: LeadPlan[]; /** Shown after the form is sent. */ thanks?: string; /** Ask for the company name (B2B). */ askCompany?: boolean; services: LeadService[]; cities: LeadCity[] };
 
 /** A portfolio website's project: a page at /work/<slug> with a short case study. Images are paths or URLs. */
 export type PortfolioProject = { slug: string; title: string; category?: string; year?: string; client?: string; role?: string; summary?: string; cover: string; challenge?: string; approach?: string; approachImage?: string; outcome?: string; outcomeImage?: string };

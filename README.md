@@ -13,6 +13,7 @@ Storefront themes for [Enterprised](https://enterprised.app). Every theme takes 
 | Linen | https://linen.enterprised.app |
 | Orbit | https://orbit.enterprised.app |
 | Tanya (portfolio) | https://tanya.enterprised.app |
+| Keyforce (services) | https://keyforce.enterprised.app |
 
 ## How a theme works
 

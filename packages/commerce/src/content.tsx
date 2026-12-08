@@ -140,8 +140,8 @@ export function PreviewBar({ theme, name }: { theme: string; name: string }) {
 	return (
 		<div className="preview-bar">
 			<span>You're previewing <strong>{name}</strong>, a free Enterprised theme.</span>
-			<a href={siteHref(`/themes/${theme}`, theme, "preview-bar")}>About this theme</a>
-			<a href={siteHref("/themes", theme, "preview-bar")}>All themes</a>
+			<a href={siteHref(`/templates/${theme}`, theme, "preview-bar")}>About this theme</a>
+			<a href={siteHref("/templates", theme, "preview-bar")}>All themes</a>
 			<a href={siteHref("/pricing", theme, "preview-bar")}>Pricing</a>
 			<a className="preview-cta" href={`https://app.enterprised.app/signup?utm_source=theme-${theme}&utm_medium=preview-bar`}>Start free with {name}</a>
 		</div>

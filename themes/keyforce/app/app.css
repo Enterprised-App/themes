@@ -1,0 +1,73 @@
+@import "tailwindcss" source(".");
+
+@theme {
+	--breakpoint-*: initial;
+	--breakpoint-md: 810px;
+	--breakpoint-lg: 1200px;
+
+	--color-ink: #17201c;
+	--color-muted: #17201c99;
+	--color-brand: #0f5c46;
+	--color-brand-dark: #0a4132;
+	--color-night: #0c1f18;
+	--color-cream: #f6f3ea;
+	--color-line: #e5e0d3;
+	--color-lime: #d9f26b;
+	--color-mint: #7fd8ae;
+	--color-teal: #23a98a;
+	--color-coral: #ff7a59;
+	--color-amber: #ffc24b;
+
+	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+	body {
+		@apply bg-white font-sans text-ink antialiased;
+	}
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-display font-medium;
+	}
+}
+
+@utility bg-hero {
+	background-image: linear-gradient(141deg, #06362b 6%, #0f6b50 48%, #3fae86 76%, #cfe96a 108%);
+}
+@utility bg-accent {
+	background-image: linear-gradient(135deg, #23a98a 0%, #7fd8ae 55%, #d9f26b 100%);
+}
+@utility bg-warm {
+	background-image: linear-gradient(135deg, #ff7a59 0%, #ffc24b 100%);
+}
+@utility bg-deep {
+	background-image: linear-gradient(160deg, #0a3a2c 0%, #14654c 100%);
+}
+@utility text-hero {
+	@apply font-display text-[44px] leading-[1.02] font-medium tracking-[-0.04em] md:text-[60px] lg:text-[72px] lg:leading-none;
+}
+@utility text-h2 {
+	@apply font-display text-[32px] leading-[1.1] font-medium tracking-[-0.035em] md:text-[40px] lg:text-[48px];
+}
+@utility text-h3 {
+	@apply font-display text-[24px] leading-[1.2] font-medium tracking-[-0.025em] lg:text-[30px];
+}
+@utility text-lead {
+	@apply text-base leading-[1.55] tracking-[-0.01em] text-muted md:text-lg;
+}
+/* Content column: 1080px on desktop. */
+@utility wrap {
+	@apply mx-auto w-full max-w-[1120px] px-5;
+}
+/* Large rounded section inset from the page edges. */
+@utility panel {
+	@apply mx-3 rounded-[20px] md:mx-5 lg:mx-8 lg:rounded-[28px];
+}
+
+/* The floating WhatsApp button (class name is part of the leads template contract). */
+.lead-wa {
+	@apply fixed right-4 bottom-4 z-40 grid size-12 place-items-center rounded-full bg-brand text-white shadow-lg hover:bg-brand-dark;
+}

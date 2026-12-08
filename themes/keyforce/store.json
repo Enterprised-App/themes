@@ -1,0 +1,289 @@
+{
+	"name": "Keyforce",
+	"tagline": "Put AI to work across your whole business",
+	"currency": "USD",
+	"kind": "leads",
+	"products": [],
+	"intro": "Keyforce finds where AI saves you time, builds the automations and agents to do it, and trains your team to run them.",
+	"highlights": [
+		{
+			"title": "Fixed-scope pricing",
+			"text": "You know the cost before we start."
+		},
+		{
+			"title": "No long-term lock-in",
+			"text": "Everything we build is documented and handed over."
+		},
+		{
+			"title": "Built for non-technical teams",
+			"text": "Training and systems that run inside the tools you already use."
+		}
+	],
+	"leads": {
+		"cta": "Book a free audit",
+		"thanks": "Thanks. We will set up a free 30-minute call to map your biggest AI opportunities.",
+		"askCompany": true,
+		"services": [
+			{
+				"slug": "ai-automation",
+				"name": "AI automation",
+				"text": "Hand the repetitive steps to a workflow: new leads, follow-ups and handoffs keep moving after hours."
+			},
+			{
+				"slug": "ai-outreach",
+				"name": "AI outreach",
+				"text": "Personalised outreach and follow-ups that run on your CRM and inbox."
+			},
+			{
+				"slug": "ai-content",
+				"name": "AI content",
+				"text": "On-brand drafts for posts, emails and reports, reviewed by your team."
+			},
+			{
+				"slug": "ai-analytics",
+				"name": "AI analytics",
+				"text": "Weekly AI reports, anomaly alerts and the ability to ask questions of your own data."
+			},
+			{
+				"slug": "ai-training",
+				"name": "AI training",
+				"text": "Role-based workshops, prompt playbooks and certification for non-technical teams."
+			}
+		],
+		"cities": [
+			{
+				"slug": "united-states",
+				"name": "United States"
+			},
+			{
+				"slug": "united-kingdom",
+				"name": "United Kingdom"
+			},
+			{
+				"slug": "india",
+				"name": "India"
+			}
+		],
+		"plans": [
+			{
+				"name": "AI Audit",
+				"kind": "One-time engagement",
+				"price": "$2,500",
+				"unit": "/one-time",
+				"cta": "Book an audit",
+				"intro": "Includes:",
+				"groups": [
+					{
+						"title": "Discovery",
+						"items": [
+							"Two-week workflow audit",
+							"Stakeholder interviews",
+							"Tool & data review"
+						]
+					},
+					{
+						"title": "Build",
+						"items": [
+							"Prioritized opportunity map",
+							"ROI estimate per use case",
+							"90-day AI roadmap"
+						]
+					}
+				]
+			},
+			{
+				"name": "Launch",
+				"kind": "Fixed-scope project",
+				"price": "$8k",
+				"unit": "/project",
+				"from": true,
+				"cta": "Start a project",
+				"intro": "Everything in AI Audit, and:",
+				"groups": [
+					{
+						"title": "Build",
+						"items": [
+							"Up to 3 live automations",
+							"CRM & tool integrations",
+							"QA, monitoring & handoff docs"
+						]
+					},
+					{
+						"title": "Training",
+						"items": [
+							"One team onboarding session"
+						]
+					},
+					{
+						"title": "Support",
+						"items": [
+							"Monthly automation sprints",
+							"Priority support"
+						],
+						"excluded": true
+					}
+				]
+			},
+			{
+				"name": "AI Partner",
+				"kind": "Monthly retainer",
+				"price": "$4,500",
+				"unit": "/month",
+				"popular": true,
+				"cta": "Become a partner",
+				"intro": "Everything in Launch, and:",
+				"groups": [
+					{
+						"title": "Build",
+						"items": [
+							"Monthly automation sprints",
+							"Custom AI agents",
+							"Ongoing optimization"
+						]
+					},
+					{
+						"title": "Training",
+						"items": [
+							"Role-based workshops",
+							"Prompt playbooks & SOPs",
+							"Weekly office hours"
+						]
+					},
+					{
+						"title": "Support",
+						"items": [
+							"Priority Slack support"
+						]
+					}
+				]
+			}
+		]
+	},
+	"faqs": [
+		{
+			"q": "Is our data safe if you implement AI in our workflows?",
+			"a": "Yes. We agree on data access and guardrails before building anything, use only the access each workflow needs, and keep your data inside the tools you approve."
+		},
+		{
+			"q": "Which AI models and tools do you use?",
+			"a": "We're model-agnostic and pick the right tool for each job, usually from OpenAI, Anthropic, or your existing stack's built-in AI features, rather than locking you into one vendor."
+		},
+		{
+			"q": "How long until we see results?",
+			"a": "Most audits finish in two weeks, and the first automations usually go live within 4-6 weeks. Full engagements vary by scope, but we agree on milestones upfront."
+		},
+		{
+			"q": "Do our employees need to be technical?",
+			"a": "No. Our training is built for non-technical teams, and the systems we build are designed to run inside the tools your team already uses every day."
+		},
+		{
+			"q": "Who owns the systems once they're built?",
+			"a": "You do. Every automation, agent, and integration we build is documented and handed over, so you're never dependent on us to keep things running."
+		},
+		{
+			"q": "Can we start small and scale up later?",
+			"a": "Yes. Most clients start with a single audit or workflow, then expand into an ongoing AI Partner engagement once they've seen the time savings firsthand."
+		}
+	],
+	"posts": [
+		{
+			"slug": "where-to-start-with-ai-in-your-business",
+			"title": "Where to start with AI in your business",
+			"excerpt": "Most teams start with the flashiest use case. Start with the most repetitive one instead.",
+			"date": "2026-11-04",
+			"image": "/images/work-1.jpg",
+			"body": [
+				"Most teams start with the flashiest use case. Start with the most repetitive one instead. In this post we share what we have learned from rolling AI out across dozens of teams, and the mistakes worth avoiding.",
+				"The best AI projects begin with a clear picture of how work actually gets done today. Map the steps, count the hours, and look for tasks that repeat the same way every time. Those are your first candidates."
+			]
+		},
+		{
+			"slug": "5-workflows-every-ops-team-should-automate-first",
+			"title": "5 workflows every ops team should automate first",
+			"excerpt": "Reporting, intake, follow-ups and handoffs. The boring work that quietly eats your week.",
+			"date": "2026-10-21",
+			"image": "/images/work-2.jpg",
+			"body": [
+				"Reporting, intake, follow-ups and handoffs. The boring work that quietly eats your week. In this post we share what we have learned from rolling AI out across dozens of teams, and the mistakes worth avoiding.",
+				"The best AI projects begin with a clear picture of how work actually gets done today. Map the steps, count the hours, and look for tasks that repeat the same way every time. Those are your first candidates."
+			]
+		},
+		{
+			"slug": "ai-agents-vs-automations-which-do-you-need",
+			"title": "AI agents vs. automations: which do you need?",
+			"excerpt": "Automations follow rules. Agents make judgment calls. Here’s how to tell which job is which.",
+			"date": "2026-10-08",
+			"image": "/images/work-3.jpg",
+			"body": [
+				"Automations follow rules. Agents make judgment calls. Here’s how to tell which job is which. In this post we share what we have learned from rolling AI out across dozens of teams, and the mistakes worth avoiding.",
+				"The best AI projects begin with a clear picture of how work actually gets done today. Map the steps, count the hours, and look for tasks that repeat the same way every time. Those are your first candidates."
+			]
+		},
+		{
+			"slug": "how-to-train-a-team-that-s-skeptical-about-ai",
+			"title": "How to train a team that’s skeptical about AI",
+			"excerpt": "Skepticism is a feature. Here’s how we turn it into careful, confident daily use.",
+			"date": "2026-09-24",
+			"image": "/images/work-4.jpg",
+			"body": [
+				"Skepticism is a feature. Here’s how we turn it into careful, confident daily use. In this post we share what we have learned from rolling AI out across dozens of teams, and the mistakes worth avoiding.",
+				"The best AI projects begin with a clear picture of how work actually gets done today. Map the steps, count the hours, and look for tasks that repeat the same way every time. Those are your first candidates."
+			]
+		},
+		{
+			"slug": "the-real-roi-of-ai-what-to-measure-and-when",
+			"title": "The real ROI of AI: what to measure and when",
+			"excerpt": "Hours saved is just the start. The metrics that actually prove an AI project worked.",
+			"date": "2026-09-10",
+			"image": "/images/work-5.jpg",
+			"body": [
+				"Hours saved is just the start. The metrics that actually prove an AI project worked. In this post we share what we have learned from rolling AI out across dozens of teams, and the mistakes worth avoiding.",
+				"The best AI projects begin with a clear picture of how work actually gets done today. Map the steps, count the hours, and look for tasks that repeat the same way every time. Those are your first candidates."
+			]
+		},
+		{
+			"slug": "keeping-your-data-safe-when-you-adopt-ai",
+			"title": "Keeping your data safe when you adopt AI",
+			"excerpt": "A plain-language checklist for permissions, vendors and audit trails before you go live.",
+			"date": "2026-08-27",
+			"image": "/images/work-6.jpg",
+			"body": [
+				"A plain-language checklist for permissions, vendors and audit trails before you go live. In this post we share what we have learned from rolling AI out across dozens of teams, and the mistakes worth avoiding.",
+				"The best AI projects begin with a clear picture of how work actually gets done today. Map the steps, count the hours, and look for tasks that repeat the same way every time. Those are your first candidates."
+			]
+		}
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About",
+			"body": [
+				"Keyforce is a team of operators, engineers and trainers. We build AI into the tools you already use, then teach your people to run it."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy Policy",
+			"body": [
+				"This policy explains what information Keyforce collects, how we use it, and the choices you have. This is template placeholder text, so replace it with your own policy before publishing.",
+				"Information we collect. We collect the details you share with us through forms, such as your name, work email and company, plus basic analytics about how you use our website.",
+				"How we use it. We use your information to respond to inquiries, deliver our services, and improve our website. We never sell your personal data.",
+				"Your choices. You can ask us to access, correct or delete your data at any time by emailing hello@example.com."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms of Service",
+			"body": [
+				"These terms govern your use of the Keyforce website and services. This is template placeholder text, so replace it with your own terms before publishing.",
+				"Using our services. Engagements are governed by a separate statement of work agreed with each client.",
+				"Intellectual property. Systems and documentation we build for you belong to you once the engagement is paid in full.",
+				"Contact. Questions about these terms can be sent to hello@example.com."
+			]
+		}
+	],
+	"contact": {
+		"email": "hello@example.com",
+		"address": "Remote-first, working worldwide"
+	}
+}

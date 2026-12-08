@@ -120,5 +120,15 @@
 			"store.json"
 		],
 		"preview": "https://manual.enterprised.app"
+	},
+	{
+		"id": "keyforce",
+		"name": "Keyforce",
+		"description": "A bold green website for an AI, automation or consulting business: services, pricing plans, a blog, an about page and a contact form that lands in your enquiries.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://keyforce.enterprised.app",
+		"kind": "leads"
 	}
 ]
