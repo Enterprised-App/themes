@@ -1,5 +1,5 @@
 // Browser-safe parts of @enterprised/commerce. Server parts: "@enterprised/commerce/server".
-export { money, productHref, lineId, lineProduct, buyNowHref, listed, optionsOf, averageRating, type Product, type StoreData, type Review, type Page, type Post, type CartStyle } from "./types";
+export { money, productHref, lineId, lineProduct, buyNowHref, listed, optionsOf, averageRating, type Product, type StoreData, type Review, type Page, type Post, type PortfolioConfig, type PortfolioProject, type CartStyle } from "./types";
 export { ProductReviews } from "./reviews";
 export { CartProvider, useCart, Quantity } from "./cart";
 export { Checkout } from "./checkout";

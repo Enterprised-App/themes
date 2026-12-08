@@ -157,6 +157,33 @@ export const CHECKS = [
 		assert.ok(ld, "no JSON-LD");
 		assert.equal(JSON.parse(ld)["@type"], "LocalBusiness");
 	} },
+	// --- portfolio websites ---
+	{ id: "portfolio-pages", kind: "portfolio", level: "required", about: "The work, about and contact pages and every project page render", async run(ctx) {
+		for (const path of ["/work", "/about", "/contact"]) await ok(ctx, path);
+		for (const p of some(ctx.store.portfolio.projects, 4)) {
+			const html = await ok(ctx, `/work/${p.slug}`);
+			assert.ok(html.includes(escapeText(p.title.split(" ")[0])), `title of /work/${p.slug} is missing`); // the h1 animates word by word, so check its first word
+			assert.ok(html.includes(p.cover), `cover of /work/${p.slug} is missing`);
+		}
+	} },
+	{ id: "portfolio-404", kind: "portfolio", level: "required", about: "Unknown projects answer 404", async run(ctx) {
+		assert.equal((await ctx.page("/work/no-such-project")).status, 404, "GET /work/no-such-project");
+	} },
+	{ id: "portfolio-form", kind: "portfolio", level: "required", about: "The contact page has the enquiry form, and it posts to the store API", async run(ctx) {
+		const html = await ok(ctx, "/contact");
+		assert.ok(html.includes("<form"), "no form on /contact");
+		for (const name of ["name", "email", "message"]) assert.ok(html.includes(`name="${name}"`), `no ${name} field`);
+		const r = await ctx.post("/api/leads", { name: "Asha", email: "asha@example.com", message: "Hello", path: "/contact" });
+		assert.equal(r.headers.get("x-mock-received"), `POST /api/v1/stores/test-store/leads source=${SOURCE_HEADER[1]}`, "POST /api/leads");
+	} },
+	{ id: "portfolio-escaping", kind: "portfolio", level: "required", about: "Store text is never rendered as markup", async run(ctx) {
+		if (ctx.fixture !== "edge") return;
+		for (const path of ["/", "/work", "/work/xss", "/about", "/contact"]) {
+			const html = await ok(ctx, path);
+			assert.ok(!html.includes(HOSTILE) && !html.includes("<img src=x"), `unescaped store text on ${path}`);
+		}
+	} },
+
 ];
 
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -196,6 +223,19 @@ export const STATIC_CHECKS = [
 	{ id: "leads-policy-pages", kind: "leads", level: "required", about: "A new leads website starts with about, privacy and terms pages", run({ theme, root }) {
 		const slugs = (json(join(root, "themes", theme, "store.json")).pages ?? []).map((p) => p.slug);
 		for (const slug of ["about", "privacy", "terms"]) assert.ok(slugs.includes(slug), `no "${slug}" page in store.json`);
+	} },
+	{ id: "portfolio-sample-store", kind: "portfolio", level: "required", about: "store.json is a valid portfolio website that a new store can start from", run({ theme, root }) {
+		const s = json(join(root, "themes", theme, "store.json"));
+		assert.equal(s.kind, "portfolio", 'store.json needs "kind": "portfolio"');
+		assert.ok(s.name && s.portfolio?.projects?.length, "store.json needs a name and projects");
+		const slugs = s.portfolio.projects.map((x) => x.slug);
+		assert.equal(new Set(slugs).size, slugs.length, "project slugs must all be different");
+		for (const x of s.portfolio.projects) assert.ok(x.title && x.cover && /^[a-z0-9-]+$/.test(x.slug), `${x.slug}: a title, a cover and a slug of lowercase letters, numbers and dashes`);
+		for (const x of s.portfolio.projects) for (const img of [x.cover, x.approachImage, x.outcomeImage].filter((i) => i?.startsWith("/"))) assert.ok(existsSync(join(root, "themes", theme, "public", img)), `${x.slug}: ${img} is not in public/`);
+	} },
+	{ id: "portfolio-policy-pages", kind: "portfolio", level: "required", about: "A new portfolio website starts with privacy and terms pages", run({ theme, root }) {
+		const slugs = (json(join(root, "themes", theme, "store.json")).pages ?? []).map((p) => p.slug);
+		for (const slug of ["privacy", "terms"]) assert.ok(slugs.includes(slug), `no "${slug}" page in store.json`);
 	} },
 	{ id: "preview-route", kind: "both", level: "required", about: "wrangler.jsonc serves the preview at <id>.enterprised.app", run({ theme, root }) {
 		assert.ok(readFileSync(join(root, "themes", theme, "wrangler.jsonc"), "utf8").includes(`"${theme}.enterprised.app/*"`), "preview route is missing");

@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { CHECKS, CUSTOM_CSS, STATIC_CHECKS } from "./checks.js";
-import { FIXTURES, LEADS_FIXTURES, large, random } from "./fixtures.js";
+import { FIXTURES, LEADS_FIXTURES, PORTFOLIO_FIXTURES, large, random } from "./fixtures.js";
 import { readManifest, startTheme } from "./harness.js";
 
 const root = resolve(fileURLToPath(import.meta.url), "../../../..");
@@ -36,12 +36,12 @@ async function testTheme(theme) {
 	};
 
 	const sample = JSON.parse(readFileSync(join(root, "themes", theme, "store.json"), "utf8"));
-	const kind = sample.kind === "leads" ? "leads" : "shop"; // a leads website has no products, cart or checkout
+	const kind = ["leads", "portfolio"].includes(sample.kind) ? sample.kind : "shop"; // leads and portfolio websites have no products, cart or checkout
 	const applies = (rule) => (rule.kind ?? "shop") === kind || rule.kind === "both";
 	for (const rule of STATIC_CHECKS.filter(applies)) await check(rule, "files", { theme, root, distDir, manifest: readManifest(distDir), themes });
 
-	const stores = [["sample", sample], ...Object.entries(kind === "leads" ? LEADS_FIXTURES : FIXTURES).map(([name, make]) => [name, make()])];
-	for (let i = 0; i < (kind === "leads" ? 0 : number("random")); i++) stores.push([`random seed ${number("seed") + i}`, random(number("seed") + i)]);
+	const stores = [["sample", sample], ...Object.entries({ leads: LEADS_FIXTURES, portfolio: PORTFOLIO_FIXTURES }[kind] ?? FIXTURES).map(([name, make]) => [name, make()])];
+	for (let i = 0; i < (kind === "shop" ? number("random") : 0); i++) stores.push([`random seed ${number("seed") + i}`, random(number("seed") + i)]);
 
 	const running = await startTheme(distDir, { store: sample, customCss: CUSTOM_CSS });
 	let load;
@@ -81,7 +81,7 @@ async function testTheme(theme) {
 			if (delivery.status !== 503) throw new Error(`delivery check without a token answered ${delivery.status}, expected 503`);
 		} }, "preview", {});
 		await check({ id: "preview-bar", level: "required", async run() {
-			for (const path of kind === "leads" ? ["/", "/pages/about"] : ["/", "/cart", "/checkout", "/track", "/pages/about"]) if (!(await (await preview.fetch(path)).text()).includes('class="preview-bar"')) throw new Error(`no preview bar on ${path}`);
+			for (const path of kind === "portfolio" ? ["/", "/about"] : kind === "leads" ? ["/", "/pages/about"] : ["/", "/cart", "/checkout", "/track", "/pages/about"]) if (!(await (await preview.fetch(path)).text()).includes('class="preview-bar"')) throw new Error(`no preview bar on ${path}`);
 		} }, "preview", {});
 	} finally {
 		await preview.close();

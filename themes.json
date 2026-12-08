@@ -100,5 +100,15 @@
 			"store.json"
 		],
 		"preview": "https://practice.enterprised.app"
+	},
+	{
+		"id": "tanya",
+		"name": "Tanya",
+		"description": "A quiet portfolio for designers and studios: selected work with case studies, an about page, a blog and a contact form. Every page is in the template, so it is easy to edit.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://tanya.enterprised.app",
+		"kind": "portfolio"
 	}
 ]

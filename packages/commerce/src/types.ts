@@ -23,6 +23,21 @@ export type LeadCity = { slug: string; name: string; text?: string };
 /** Leads websites: forms and pages for services and cities instead of products and checkout. */
 export type LeadsConfig = { /** Button text. */ cta?: string; /** Shown after the form is sent. */ thanks?: string; /** Ask for the company name (B2B). */ askCompany?: boolean; services: LeadService[]; cities: LeadCity[] };
 
+/** A portfolio website's project: a page at /work/<slug> with a short case study. Images are paths or URLs. */
+export type PortfolioProject = { slug: string; title: string; category?: string; year?: string; client?: string; role?: string; summary?: string; cover: string; challenge?: string; approach?: string; approachImage?: string; outcome?: string; outcomeImage?: string };
+/** Portfolio websites (the Tanya template): projects, an about page and a contact form instead of products and checkout. */
+export type PortfolioConfig = {
+	/** Short line next to the name in the navbar, e.g. "Independent designer". */ role?: string;
+	/** Small line above the name on the home page, e.g. "Portfolio, 2019 / 2026". */ label?: string;
+	/** A sentence under "Selected work" on the work page. */ workIntro?: string;
+	/** Hairlined facts under the hero's About section, e.g. { label: "Based in", value: "Lisbon" }. */ facts?: { label: string; value: string }[];
+	projects: PortfolioProject[];
+	/** The About section on the home page. */ aboutHeading?: string; aboutText?: string;
+	about?: { lead?: string; image?: string; imageAlt?: string; paragraphs?: string[]; experience?: { period: string; title: string; place?: string }[]; tools?: { name: string; tools: string; note?: string }[]; steps?: { title: string; text: string }[] };
+	contact?: { heading?: string; replyTime?: string; services?: string[]; budgets?: string[]; cta?: string; thanks?: string };
+	/** Social links in the footer. */ links?: { label: string; href: string }[];
+};
+
 export type StoreData = {
 	name: string; tagline?: string; currency: string; products: Product[];
 	/** A sentence or two under the tagline on the home page. */ intro?: string;
@@ -32,7 +47,8 @@ export type StoreData = {
 	/** Blog posts at /blog. */ posts?: Post[];
 	faqs?: { q: string; a: string }[];
 	/** What Add to cart does: open the sidebar, or go to the /cart page. Unset: the theme's default. */ cart?: CartStyle;
-	/** "leads": a website that collects enquiries (see `leads`). Unset: an online store. */ kind?: "shop" | "leads";
+	/** "leads": a website that collects enquiries (see `leads`). Unset: an online store. */ kind?: "shop" | "leads" | "portfolio";
+	/** Only for kind "portfolio". */ portfolio?: PortfolioConfig;
 	/** Only for kind "leads". */ leads?: LeadsConfig;
 	/** Show the "Built with Enterprised" badge in the footer (₹50 off the monthly plan). */ badge?: boolean;
 	contact?: { email?: string; phone?: string; whatsapp?: string; address?: string; instagram?: string };

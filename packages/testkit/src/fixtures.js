@@ -133,3 +133,38 @@ export const leadsEdge = () => ({
 
 /** Leads fixtures, by name. The theme's own store.json is added by the runner as "sample". */
 export const LEADS_FIXTURES = { minimal: leadsMinimal, full: leadsFull, edge: leadsEdge };
+
+// --- portfolio websites (kind "portfolio"): projects, an about page and a contact form instead of products ---
+
+const project = (title, extra = {}) => ({ slug: slugOf(title), title, cover: "/images/cover.jpg", ...extra });
+
+/** Only what a portfolio website must have: a name, the kind and one project. */
+export const portfolioMinimal = () => ({ name: "Minimal Portfolio", currency: "EUR", kind: "portfolio", products: [], portfolio: { projects: [project("First project")] } });
+
+/** Every optional field filled in. */
+export const portfolioFull = () => ({
+	name: "Full Portfolio", tagline: "Designer in Lisbon", intro: "Brands and packaging.", currency: "EUR", kind: "portfolio", products: [],
+	portfolio: {
+		role: "Designer", label: "Portfolio 2026", workIntro: "Selected work.", facts: [{ label: "Based in", value: "Lisbon" }], aboutHeading: "Twelve years of design.", aboutText: "One person to talk to.",
+		projects: [project("Coffee identity", { category: "Brand", year: "2025", client: "Coffee Co", role: "Lead", summary: "A quiet identity.", challenge: "No face.", approach: "One wordmark.", approachImage: "/images/a.jpg", outcome: "Sold out.", outcomeImage: "/images/o.jpg" }), project("Skincare packaging"), project("Poster season")],
+		about: { lead: "Independent designer.", image: "/images/about.jpg", imageAlt: "A desk", paragraphs: ["I design identities."], experience: [{ period: "2019 — Now", title: "Independent", place: "Lisbon" }], tools: [{ name: "Identity", tools: "Figma", note: "Marks" }], steps: [{ title: "Brief", text: "A call." }] },
+		contact: { heading: "Say hello.", replyTime: "Two days", cta: "Write to me.", thanks: "Thanks.", services: ["Brand identity", "Packaging"], budgets: ["Under €5k", "€5k+"] },
+		links: [{ label: "Instagram", href: "https://instagram.com" }],
+	},
+	pages: [{ slug: "privacy", title: "Privacy", body: ["We keep your details private."] }, { slug: "terms", title: "Terms", body: ["Projects are agreed in writing."] }],
+	posts: [{ slug: "notes", title: "Why I sketch first", excerpt: "Paper is cheap.", date: "2026-11-20", body: ["Sketch on paper."] }],
+	contact: { email: "hello@example.com", phone: "+351 912 345 678", address: "Lisbon", instagram: "studio" },
+});
+
+/** Strings that break careless rendering, in places only a portfolio website has. */
+export const portfolioEdge = () => ({
+	name: `Edge & "Quotes" ${HOSTILE}`, tagline: `شuد ${HOSTILE}`, currency: "EUR", kind: "portfolio", products: [],
+	portfolio: {
+		label: HOSTILE, facts: [{ label: HOSTILE, value: HOSTILE }], aboutHeading: HOSTILE, contact: { heading: HOSTILE, services: [HOSTILE], thanks: HOSTILE },
+		projects: [{ slug: "xss", title: `Work ${HOSTILE}`, category: HOSTILE, summary: `<img src=x onerror=alert(1)>`, cover: "/images/c.jpg", challenge: HOSTILE }, project("Supercalifragilisticexpialidocious".repeat(4))],
+	},
+	contact: { email: HOSTILE, phone: HOSTILE },
+});
+
+/** Portfolio fixtures, by name. The theme's own store.json is added by the runner as "sample". */
+export const PORTFOLIO_FIXTURES = { minimal: portfolioMinimal, full: portfolioFull, edge: portfolioEdge };

@@ -1,0 +1,232 @@
+{
+	"name": "Tanya Pai",
+	"tagline": "Independent designer in Lisbon",
+	"currency": "EUR",
+	"kind": "portfolio",
+	"products": [],
+	"intro": "Independent designer in Lisbon. I make quiet, useful brands, packaging and products for small companies that care about the details.",
+	"portfolio": {
+		"role": "Independent designer",
+		"label": "Portfolio, 2019 / 2026",
+		"workIntro": "Identities, packaging, posters and objects for small companies, studios and cultural clients.",
+		"facts": [
+			{
+				"label": "Based in",
+				"value": "Lisbon, working with clients everywhere"
+			},
+			{
+				"label": "Focus",
+				"value": "Brand identity, packaging and product design"
+			},
+			{
+				"label": "Clients",
+				"value": "Food and drink, beauty, books and culture"
+			},
+			{
+				"label": "Working on",
+				"value": "Two projects at a time, from first sketch to launch"
+			}
+		],
+		"aboutHeading": "Twelve years of design, one person to talk to.",
+		"aboutText": "I worked at studios in London and Copenhagen before going independent in 2019. Now I take on a few projects at a time, so the person you brief is the person who does the work.",
+		"projects": [
+			{
+				"slug": "ordinary-coffee",
+				"title": "Ordinary Coffee",
+				"category": "Brand identity",
+				"year": "2025",
+				"client": "Ordinary Coffee Co.",
+				"role": "Lead designer",
+				"summary": "A quiet identity for a roastery that refuses to shout.",
+				"cover": "/images/coffee-cover.jpg",
+				"challenge": "Ordinary had great coffee and no face. Bags, cups and the shop sign all came from different printers and looked like three different businesses.",
+				"approach": "We built the system around one plain wordmark and a strict grid of origin labels. Every bag carries the farm, the altitude and the roast date in the same place, so the shelf reads like a library.",
+				"approachImage": "/images/coffee-cups.jpg",
+				"outcome": "The new bags launched in two shops and online in the same week. Wholesale cafés started asking for the cups by name.",
+				"outcomeImage": "/images/coffee-shop.jpg"
+			},
+			{
+				"slug": "lune-skincare",
+				"title": "Lune Skincare",
+				"category": "Packaging",
+				"year": "2025",
+				"client": "Lune Laboratories",
+				"role": "Lead designer",
+				"summary": "A five-product skincare line that sells on texture, not promises.",
+				"cover": "/images/lune-cover.jpg",
+				"challenge": "Lune's formulas were good, but the bottles looked like every other amber dropper on the shelf.",
+				"approach": "We dropped the claims from the front of pack, gave each product a single number and let the materials do the work: frosted glass, warm paper labels and one line of type.",
+				"approachImage": "/images/lune-range.jpg",
+				"outcome": "The line sold out its first batch in eleven days and was picked up by two concept stores in Copenhagen.",
+				"outcomeImage": "/images/lune-flatlay.jpg"
+			},
+			{
+				"slug": "typeset-posters",
+				"title": "Typeset",
+				"category": "Graphic design",
+				"year": "2024",
+				"client": "Kino Lumen",
+				"role": "Lead designer",
+				"summary": "A season of type-only posters for an independent cinema.",
+				"cover": "/images/typeset-cover.jpg",
+				"challenge": "The cinema had no budget for film stills and a rule against using studio key art.",
+				"approach": "Each poster is built from the film's title alone, set in one typeface and one colour, printed in risograph on recycled stock.",
+				"approachImage": "/images/typeset-posters.jpg",
+				"outcome": "The series ran for a full season and the posters now sell in the cinema's lobby shop.",
+				"outcomeImage": "/images/typeset-street.jpg"
+			},
+			{
+				"slug": "form-objects",
+				"title": "Form Objects",
+				"category": "Product design",
+				"year": "2023",
+				"client": "Form Objects",
+				"role": "Lead designer",
+				"summary": "Folded paper objects for the desk, from sketch to launch.",
+				"cover": "/images/form-cover.jpg",
+				"challenge": "A small studio wanted to sell desk objects without plastic or glue.",
+				"approach": "We developed a family of shapes folded from a single sheet of recycled board, then designed flat-pack packaging that is itself one of the objects.",
+				"approachImage": "/images/form-board.jpg",
+				"outcome": "The first edition of 500 sets sold out at a design fair before the online shop opened.",
+				"outcomeImage": "/images/form-objects.jpg"
+			}
+		],
+		"about": {
+			"lead": "An independent designer in Lisbon. Before that, seven years at studios in London and Copenhagen.",
+			"image": "/images/about-desk.jpg",
+			"imageAlt": "Sketches, pens and a laptop on a design desk",
+			"paragraphs": [
+				"I design identities, packaging and objects for companies small enough that the founder still answers the email. Most of my clients make physical things: coffee, skincare, posters, furniture.",
+				"I care about type, about how a thing feels in the hand and about leaving a system the client can keep using after the project ends. I work alone, with a small group of photographers and printers I trust."
+			],
+			"experience": [
+				{
+					"period": "2019 — Now",
+					"title": "Independent designer",
+					"place": "Lisbon"
+				},
+				{
+					"period": "2016 — 2019",
+					"title": "Senior designer, Nord Studio",
+					"place": "Copenhagen"
+				},
+				{
+					"period": "2014 — 2016",
+					"title": "Designer, Field & Form",
+					"place": "London"
+				}
+			],
+			"tools": [
+				{
+					"name": "Identity",
+					"tools": "Figma, Illustrator, Glyphs",
+					"note": "Marks, type, systems"
+				},
+				{
+					"name": "Print",
+					"tools": "InDesign, Affinity Publisher",
+					"note": "Packaging, posters, books"
+				},
+				{
+					"name": "Web",
+					"tools": "Framer",
+					"note": "Sites for small studios"
+				}
+			],
+			"steps": [
+				{
+					"title": "Brief",
+					"text": "A call, a shared document and a clear list of what done looks like."
+				},
+				{
+					"title": "Sketch",
+					"text": "Rough directions on paper first, so you see ideas before polish."
+				},
+				{
+					"title": "Refine",
+					"text": "Two focused review rounds. I show work, you answer in plain words."
+				},
+				{
+					"title": "Hand-off",
+					"text": "Files, guidelines and a short call so your team can run it alone."
+				}
+			]
+		},
+		"contact": {
+			"heading": "Let’s make something good.",
+			"replyTime": "Within two working days",
+			"cta": "Have a project in mind? Write to me.",
+			"thanks": "Thank you. Your message is in and I will reply within two working days.",
+			"services": [
+				"Brand identity",
+				"Packaging",
+				"Product design",
+				"Art direction",
+				"Not sure yet"
+			],
+			"budgets": [
+				"Under €5k",
+				"€5k – €15k",
+				"€15k – €30k",
+				"€30k+"
+			]
+		},
+		"links": [
+			{
+				"label": "Instagram",
+				"href": "https://instagram.com"
+			},
+			{
+				"label": "LinkedIn",
+				"href": "https://linkedin.com"
+			},
+			{
+				"label": "Dribbble",
+				"href": "https://dribbble.com"
+			}
+		]
+	},
+	"posts": [
+		{
+			"slug": "how-i-brief-a-project",
+			"title": "How I brief a project",
+			"excerpt": "One call, one shared document and a list of what done looks like.",
+			"date": "2026-02-10",
+			"body": [
+				"Every project starts with a call and ends with a list. The call is for listening. The list says what done looks like, in plain words, so nobody argues about it later.",
+				"This is sample text: replace it with your own writing from the admin."
+			]
+		},
+		{
+			"slug": "why-i-sketch-first",
+			"title": "Why I sketch on paper first",
+			"excerpt": "Rough directions are cheaper to throw away than polished ones.",
+			"date": "2026-01-15",
+			"body": [
+				"Paper makes it easy to be wrong early. A client can point at a rough sketch and say not that, and nobody has lost a week.",
+				"This is sample text: replace it with your own writing from the admin."
+			]
+		}
+	],
+	"pages": [
+		{
+			"slug": "privacy",
+			"title": "Privacy",
+			"body": [
+				"I use the details you send in the contact form only to reply to your message. This is sample text: replace it with your own."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms",
+			"body": [
+				"Projects are agreed in writing before work starts. This is sample text: replace it with your own terms."
+			]
+		}
+	],
+	"contact": {
+		"email": "hello@example.com",
+		"address": "Rua das Flores 28, Lisbon",
+		"instagram": "instagram"
+	}
+}

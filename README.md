@@ -12,6 +12,7 @@ Storefront themes for [Enterprised](https://enterprised.app). Every theme takes 
 | Halo | https://halo.enterprised.app |
 | Linen | https://linen.enterprised.app |
 | Orbit | https://orbit.enterprised.app |
+| Tanya (portfolio) | https://tanya.enterprised.app |
 
 ## How a theme works
 
@@ -26,6 +27,10 @@ Every theme is a React Router app on Cloudflare Workers, built on `packages/comm
 - Checkout, payment confirmation and the customer MCP server run on the Enterprised store API (the `PLATFORM` service binding), so the website, the mobile app and AI agents share one set of orders.
 
 `themes.json` lists the themes and their preview URLs. The enterprised.app themes page reads it.
+
+## Full-fledged templates (Tanya)
+
+Newer templates, starting with **Tanya** (`kind: "portfolio"`), keep every component, page and style inside `themes/<id>/app/`. Nothing is re-exported from a shared package, so an owner's agent (Claude Code, Codex) can change any part of the template without touching other stores. Only the document shell, `useStore()` and the Worker come from `@enterprised/commerce`. Content comes from the store's `store.json`: for a portfolio that is `portfolio` (projects, about, contact), plus `posts`, `pages` and `contact`. The contact form posts to `/api/leads`, so messages land in the enquiries list (an email is enough; no phone needed). Images the sample store uses live in the theme's `public/`.
 
 ## What every theme has
 
