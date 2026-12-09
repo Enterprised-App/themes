@@ -101,16 +101,6 @@
 		"preview": "https://nudge.enterprised.app"
 	},
 	{
-		"id": "hush",
-		"name": "Hush",
-		"kind": "leads",
-		"description": "Light and calm with a faint grid and an orange accent, for privacy and software products that collect sign-ups. A page for every product and region.",
-		"files": [
-			"store.json"
-		],
-		"preview": "https://hush.enterprised.app"
-	},
-	{
 		"id": "trade",
 		"name": "Trade",
 		"kind": "leads",
