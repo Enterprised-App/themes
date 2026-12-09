@@ -7,7 +7,7 @@ import { theme } from "./theme";
 import base from "@enterprised/commerce/leads/base.css?url";
 import css from "./theme.css?url";
 
-const font = "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap";
+const font = "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Fragment+Mono&display=swap";
 
 export const links: Route.LinksFunction = () => [{ rel: "stylesheet", href: font }, { rel: "stylesheet", href: base }, { rel: "stylesheet", href: css }];
 export const loader = rootLoader;

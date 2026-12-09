@@ -1,5 +1,6 @@
 import { storeFromMatches } from "@enterprised/commerce";
 import type { MetaFunction } from "react-router";
+import { motion } from "motion/react";
 import { Link } from "react-router";
 import { Appear, Reveal, Words } from "../components/animate";
 import { ContactForm } from "../components/contact-form";
@@ -11,6 +12,23 @@ export const meta: MetaFunction = ({ matches }) => {
 	return pageMeta(s.tagline ? `${s.name}: ${s.tagline}` : s.name, s.intro ?? s.tagline ?? s.name);
 };
 
+const fan = [{ rot: -12, x: "-4%", y: "12%" }, { rot: 8, x: "14%", y: "0%" }, { rot: -5, x: "6%", y: "22%" }, { rot: 3, x: "12%", y: "14%" }];
+
+function Fan({ covers }: { covers: { slug: string; cover: string; title: string }[] }) {
+	return (
+		<div className="relative -mr-8 hidden h-[380px] md:block" aria-hidden>
+			{covers.slice(0, 4).map((c, i) => {
+				const f = fan[3 - i];
+				return (
+					<motion.div key={c.slug} className="absolute w-[82%]" style={{ left: f.x, top: f.y, zIndex: i + 1 }} initial={{ opacity: 0, y: 70, rotate: 0 }} animate={{ opacity: 1, y: 0, rotate: f.rot }} transition={{ delay: 0.25 + i * 0.12, duration: 1.1, ease: [0.22, 1, 0.36, 1] }} whileHover={{ rotate: f.rot / 2, y: -8 }}>
+						<Link to={`/work/${c.slug}`} tabIndex={-1} className="block"><img src={c.cover} alt="" className="card-shadow aspect-[4/3] w-full rounded-xl object-cover" /></Link>
+					</motion.div>
+				);
+			})}
+		</div>
+	);
+}
+
 export default function Home() {
 	const { store, p, projects, contact } = useSite();
 	const featured = projects.slice(0, 4);
@@ -18,19 +36,22 @@ export default function Home() {
 	const tag = store.tagline ?? store.name;
 	const cut = Math.max(tag.indexOf(" ", Math.floor(tag.length / 2.4)), 0) || tag.length;
 	return (
-		<div className="container-page pt-12 pb-18 md:pt-19 md:pb-24 lg:pt-24 lg:pb-35">
-			<section>
+		<div className="container-page pt-32 pb-18 md:pt-36 md:pb-24 lg:pt-40 lg:pb-35">
+			<section className="grid items-center gap-4 md:grid-cols-[540px_1fr]">
+				<div>
 				{p.label && <Appear delay={0.1} y={10} duration={0.8}><p className="card-shadow inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-medium"><span className="size-2.5 rounded-full bg-[#2fc15a]" />{p.label}</p></Appear>}
 				<Appear delay={0.2} y={24} duration={0.9}>
-					<h1 className="text-hero mt-8"><span className="text-black/50">{tag.slice(0, cut)}</span><br />{tag.slice(cut + 1)}</h1>
+					<h1 className="text-hero mt-8"><span className="text-black/50">{tag.slice(0, cut)}</span><br className="max-md:hidden" />{tag.slice(cut + 1)}</h1>
 				</Appear>
-				<div className="mt-10 flex flex-col gap-7 md:gap-8 lg:flex-row lg:items-end lg:justify-between">
-					<Appear delay={0.45} className="max-w-[620px]"><p className="text-value text-black/55">{store.intro ?? store.tagline}</p></Appear>
+				<div className="mt-8 flex flex-col gap-7">
+					<Appear delay={0.45} className="max-w-[420px]"><p className="text-value text-black/55">{store.intro ?? store.tagline}</p></Appear>
 					<Appear delay={0.6} className="flex flex-col items-start gap-2.5 md:flex-row lg:gap-1.5">
 						<Button to="/contact">Start a project</Button>
 						{projects.length > 0 && <Button to="/work" outline>See the work</Button>}
 					</Appear>
 				</div>
+				</div>
+				<Fan covers={projects} />
 			</section>
 
 			{featured.length > 0 && (

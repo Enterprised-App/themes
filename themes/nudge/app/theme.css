@@ -1,8 +1,8 @@
 /* Nudge: light and clean, with a condensed headline and a lime highlight. For SaaS, CRM and software products that collect demo requests. Follows the standalone Nudge site. */
-.leads{--bg:#fff;--fg:#232323;--muted:#6b6b6b;--accent:#181a1a;--accent-fg:#fff;--card:#f7f7f7;--alt:#f7f7f7;--line:#e6e6e6;--radius:8px;--head:"Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--hero:#fff;--hero-fg:#181a1a;--lime:#efff2d}
+.leads{--bg:#fff;--fg:#232323;--muted:#6b6b6b;--accent:#181a1a;--accent-fg:#fff;--card:#f6f6f6;--alt:#f6f6f6;--line:#e6e6e6;--radius:8px;--head:"Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--hero:#fff;--hero-fg:#181a1a;--lime:#eeff2d}
 .lead-hero{background:#fff;padding:72px 0 64px}
 .lead-hero h1,.lead-section h2,.lead-cta h2{color:#181a1a}
-.lead-hero h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(3.2rem,8vw,6.6rem);letter-spacing:-.01em;line-height:.92;background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 94%,transparent 94%) no-repeat;background-size:100% 100%;display:inline}
+.lead-hero h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(3.2rem,8vw,6.6rem);letter-spacing:-.01em;line-height:.92;background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 94%,transparent 94%) no-repeat;background-size:100% 100%;display:inline}
 .lead-hero p{color:var(--muted)}
 .lead-top{background:rgb(255 255 255 / .9);backdrop-filter:blur(12px)}
 .lead-logo{letter-spacing:-.04em;font-weight:600}
@@ -10,3 +10,7 @@
 .leads .lead-btn:hover,.lead-form button:hover{background:#333;filter:none}
 .lead-form input,.lead-form select,.lead-form textarea{background:#f7f7f7;color:var(--fg);border-color:var(--line)}
 .lead-points strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--lime);box-shadow:0 0 0 1px #181a1a;margin-right:10px}
+.lead-section h2,.lead-cta h2{font-weight:500;letter-spacing:-.065em;line-height:1.1}
+.lead-nav a{font-family:"Fragment Mono",ui-monospace,monospace;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.leads .lead-btn,.lead-form button{transition:transform .15s,background .15s}
+.leads .lead-btn:hover{transform:translateY(-1px)}
