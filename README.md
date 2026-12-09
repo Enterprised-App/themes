@@ -14,6 +14,7 @@ Storefront themes for [Enterprised](https://enterprised.app). Every theme takes 
 | Scoop | https://scoop.enterprised.app |
 | Orbit | https://orbit.enterprised.app |
 | Tanya (portfolio) | https://tanya.enterprised.app |
+| Shipfolio (portfolio) | https://shipfolio.enterprised.app |
 | Keyforce (services) | https://keyforce.enterprised.app |
 | Nudge (software, leads) | https://nudge.enterprised.app |
 | Hush (privacy software, leads) | https://hush.enterprised.app |

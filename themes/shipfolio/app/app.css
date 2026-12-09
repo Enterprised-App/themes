@@ -1,0 +1,57 @@
+@import "tailwindcss" source(".");
+
+@theme {
+	--breakpoint-*: initial;
+	--breakpoint-md: 810px;
+	--breakpoint-lg: 1200px;
+
+	--color-paper: #f6f3ec;
+	--color-panel: #fffdf8;
+	--color-line: #e1ddd0;
+	--color-ink: #11141c;
+	--color-muted: #11141c99;
+	--color-accent: #ff5b2e;
+
+	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-display: "Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, sans-serif;
+	--font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@layer base {
+	body {
+		@apply bg-paper font-sans text-ink antialiased;
+		font-optical-sizing: none;
+	}
+}
+
+/* Inter's large optical size stands in for "Inter Display". */
+@utility display {
+	font-family: var(--font-display);
+	font-variation-settings: "opsz" 32;
+	font-weight: 500;
+}
+
+@utility text-hero {
+	@apply display text-[64px] leading-[0.96] tracking-[-0.055em] md:text-[104px] md:leading-[0.94] lg:text-[152px] lg:leading-[0.92];
+}
+@utility text-section {
+	@apply display text-[40px] leading-[1.06] tracking-[-0.045em] md:text-[56px] md:leading-[1.02] lg:text-[72px] lg:leading-none;
+}
+@utility text-title {
+	@apply display text-[22px] leading-[1.2] tracking-[-0.025em] md:text-[26px] md:leading-[1.15] lg:text-[28px];
+}
+@utility text-label {
+	@apply font-mono text-[11px] leading-[1.4] tracking-[0.04em] text-muted uppercase md:text-xs;
+}
+@utility text-value {
+	@apply text-[18px] leading-[1.5] tracking-[-0.015em] md:text-[20px] md:leading-[1.45] lg:text-[22px];
+}
+@utility text-prose {
+	@apply text-[17px] leading-[1.65] tracking-[-0.01em] text-muted md:text-[18px] lg:text-[19px];
+}
+@utility text-small {
+	@apply text-[13px] leading-normal md:text-sm;
+}
+@utility container-page {
+	@apply mx-auto w-full max-w-[1200px] px-5 md:px-8 lg:px-10;
+}

@@ -141,6 +141,16 @@
 		"kind": "portfolio"
 	},
 	{
+		"id": "shipfolio",
+		"name": "Shipfolio",
+		"description": "Warm paper, ink and an orange accent with Bricolage headings, for designers and studios. Case-study project pages and a blog.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://shipfolio.enterprised.app",
+		"kind": "portfolio"
+	},
+	{
 		"id": "manual",
 		"name": "Manual",
 		"description": "A documentation website on Fumadocs: sidebar, search and a table of contents. Write pages in the admin.",
