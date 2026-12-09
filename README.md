@@ -11,9 +11,12 @@ Storefront themes for [Enterprised](https://enterprised.app). Every theme takes 
 | Bloom | https://bloom.enterprised.app |
 | Halo | https://halo.enterprised.app |
 | Linen | https://linen.enterprised.app |
+| Scoop | https://scoop.enterprised.app |
 | Orbit | https://orbit.enterprised.app |
 | Tanya (portfolio) | https://tanya.enterprised.app |
 | Keyforce (services) | https://keyforce.enterprised.app |
+| Nudge (software, leads) | https://nudge.enterprised.app |
+| Hush (privacy software, leads) | https://hush.enterprised.app |
 
 ## How a theme works
 
@@ -21,7 +24,7 @@ Every theme is a React Router app on Cloudflare Workers, built on `packages/comm
 
 - `themes/<id>/app/`: the theme's routes, layout and `theme.css`.
 - `packages/commerce/src/routes/`: pages every theme can re-export: `/track`, `/pages/:slug`, `/blog`, `/blog/:slug`. Re-export by name (`export { loader, meta, default } from ...`), never `export *`, or React Router can't see the loader in the browser.
-- `packages/commerce/src/motion/`: the minimal Motion storefront Halo, Linen and Orbit share (`@enterprised/commerce/motion`). A theme picks its hero (`center`, `split`, `spotlight`) in `app/theme.ts` and its look in `theme.css`.
+- `packages/commerce/src/motion/`: the minimal Motion storefront Halo, Linen, Orbit and Scoop share (`@enterprised/commerce/motion`). A theme picks its hero (`center`, `split`, `spotlight`) in `app/theme.ts` and its look in `theme.css`.
 - Options such as sizes are real products with `variantOf` (the parent's id) and `option` (the label), so each has its own price and checkout needs nothing new.
 - `themes/<id>/store.json`: sample data for the preview, and the starting data of a new store. Prices are in paise.
 - One compiled theme serves every store that uses it. Enterprised publishes a store with its `store.json` as the `STORE` binding and the owner's `custom.css` as `CUSTOM_CSS`.

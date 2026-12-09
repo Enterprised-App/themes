@@ -63,6 +63,15 @@
 		"preview": "https://linen.enterprised.app"
 	},
 	{
+		"id": "scoop",
+		"name": "Scoop",
+		"description": "Playful colour-pop with thick outlines, pill buttons and a hero collage. For homeware, gifts and design objects.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://scoop.enterprised.app"
+	},
+	{
 		"id": "orbit",
 		"name": "Orbit",
 		"description": "Cool, rounded and crisp with a buyable product spotlight in the hero. For electronics and gadgets.",
@@ -80,6 +89,26 @@
 			"store.json"
 		],
 		"preview": "https://fixit.enterprised.app"
+	},
+	{
+		"id": "nudge",
+		"name": "Nudge",
+		"kind": "leads",
+		"description": "Dark with an electric yellow accent, for CRM and software products that collect demo requests. A page for every feature and region.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://nudge.enterprised.app"
+	},
+	{
+		"id": "hush",
+		"name": "Hush",
+		"kind": "leads",
+		"description": "Light and calm with a faint grid and an orange accent, for privacy and software products that collect sign-ups. A page for every product and region.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://hush.enterprised.app"
 	},
 	{
 		"id": "trade",

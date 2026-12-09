@@ -1,0 +1,7 @@
+/* Nudge: dark, with an electric yellow accent. For SaaS, CRM and software products that collect demo requests. */
+.leads{--bg:#0e0e0e;--fg:#f2f2ee;--muted:#9a9a94;--accent:#efff2d;--accent-fg:#151700;--card:#171717;--alt:#141414;--line:#2c2c2c;--radius:8px;--head:"Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--hero:#0e0e0e}
+.lead-hero h1{font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:-.035em;line-height:1.02}
+.lead-top{background:rgb(14 14 14 / .85);backdrop-filter:blur(12px)}
+.lead-logo{letter-spacing:-.04em}
+.lead-form input,.lead-form select,.lead-form textarea{background:#0e0e0e;color:var(--fg);border-color:var(--line)}
+.lead-points strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent);margin-right:10px}

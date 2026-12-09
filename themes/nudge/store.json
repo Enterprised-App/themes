@@ -1,0 +1,113 @@
+{
+	"name": "Nudge",
+	"tagline": "The CRM that updates itself",
+	"currency": "INR",
+	"kind": "leads",
+	"products": [],
+	"intro": "Nudge reads your inbox and calendar, keeps every customer record current and tells you who to follow up with each morning. Ask for a walkthrough.",
+	"highlights": [
+		{
+			"title": "One view of every customer",
+			"text": "Emails, calls, invoices and notes on one timeline."
+		},
+		{
+			"title": "A clear next step",
+			"text": "A short list of who to follow up with, and why, every morning."
+		},
+		{
+			"title": "Forecasts from real activity",
+			"text": "Deal likelihood comes from what happened, not a guess."
+		}
+	],
+	"leads": {
+		"cta": "Book a walkthrough",
+		"thanks": "Thanks. We will set up a 30-minute walkthrough and reply within one working day.",
+		"services": [
+			{
+				"slug": "customer-view",
+				"name": "Customer view",
+				"text": "Every email, call, invoice and note on one timeline."
+			},
+			{
+				"slug": "daily-next-steps",
+				"name": "Daily next steps",
+				"text": "Who to follow up with each morning, in order, with the reason."
+			},
+			{
+				"slug": "forecasting",
+				"name": "Forecasting",
+				"text": "Likelihood for every open deal from real activity, rolled up weekly."
+			},
+			{
+				"slug": "auto-updates",
+				"name": "Automatic updates",
+				"text": "Stages, contacts and follow-up dates change as work happens."
+			},
+			{
+				"slug": "signals",
+				"name": "Relationship signals",
+				"text": "See a quiet champion or a new stakeholder before the customer says it."
+			}
+		],
+		"cities": [
+			{
+				"slug": "india",
+				"name": "India"
+			},
+			{
+				"slug": "united-states",
+				"name": "United States"
+			},
+			{
+				"slug": "united-kingdom",
+				"name": "United Kingdom"
+			}
+		],
+		"askCompany": true
+	},
+	"faqs": [
+		{
+			"q": "Does it replace my inbox?",
+			"a": "No. Nudge reads your mail and calendar and keeps the CRM current. You keep using the tools you already use."
+		},
+		{
+			"q": "Who can see our customer data?",
+			"a": "Only people you invite. Every view and change is recorded in an audit log."
+		},
+		{
+			"q": "Is there a free trial?",
+			"a": "Yes, 14 days on the Pro plan with no card."
+		},
+		{
+			"q": "Can I import from a spreadsheet?",
+			"a": "Yes. Upload a CSV and map the columns. Duplicates are merged."
+		}
+	],
+	"contact": {
+		"email": "hello@example.com",
+		"address": "Sample address, Bengaluru"
+	},
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"We built Nudge so customer records keep themselves up to date and teams spend their time with customers. This is sample text: replace it with your own story."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy",
+			"body": [
+				"We use the details you send in the form only to reply to your enquiry."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms",
+			"body": [
+				"A quote is given before any work starts. Replace this sample text with your own terms."
+			]
+		}
+	]
+}

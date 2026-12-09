@@ -1,0 +1,334 @@
+{
+	"name": "Scoop",
+	"tagline": "Loud objects for quiet rooms.",
+	"intro": "Lamps, vases, glassware and chairs in colours you can taste. Small batches, packed in pink.",
+	"currency": "INR",
+	"heroImage": "/images/room.svg",
+	"highlights": [
+		{
+			"title": "Packed in pink",
+			"text": "Every order arrives in our pink box with a handwritten note."
+		},
+		{
+			"title": "Free shipping over ₹1,999",
+			"text": "Tracked delivery across India."
+		},
+		{
+			"title": "30-day returns",
+			"text": "Unused pieces can go back, no questions."
+		}
+	],
+	"products": [
+		{
+			"id": "mallow",
+			"name": "Mallow",
+			"category": "Lamps",
+			"price": 349900,
+			"image": "/images/mallow.svg",
+			"description": "Mushroom table lamp in powder-coated steel with an opal glass dome. A soft pool of light for the evening.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Powder-coated steel, opal glass. 32 × 22 cm. E14 bulb, 40 W max."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			],
+			"badge": "New",
+			"choices": {
+				"label": "Shade",
+				"values": [
+					"Tangerine",
+					"Pink",
+					"Mint"
+				]
+			}
+		},
+		{
+			"id": "gumdrop",
+			"name": "Gumdrop",
+			"category": "Lamps",
+			"price": 239900,
+			"image": "/images/gumdrop.svg",
+			"description": "Cordless dome lamp, rechargeable. Three hours to charge, about 20 hours of light.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Silicone and ABS. 16 × 24 cm. USB-C charging."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			]
+		},
+		{
+			"id": "tango",
+			"name": "Tango",
+			"category": "Lamps",
+			"price": 259900,
+			"image": "/images/tango.svg",
+			"description": "Desk lamp with a swivel arm and a weighted base, so it needs no clamp.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Steel, cast base. Reach 48 cm. E27 bulb, 25 W max."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			],
+			"badge": "Sale"
+		},
+		{
+			"id": "fizzle",
+			"name": "Fizzle",
+			"category": "Lamps",
+			"price": 149900,
+			"image": "/images/fizzle.svg",
+			"description": "Folding paper lantern in an ombré. Flat in a drawer, glowing in ten seconds.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Recycled paper, steel ribs. 40 cm wide. LED bulbs only."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			]
+		},
+		{
+			"id": "bonbon",
+			"name": "Bonbon",
+			"category": "Vases",
+			"price": 129900,
+			"image": "/images/bonbon.svg",
+			"description": "Round matte ceramic vessel, sturdy enough for a whole bunch of marigolds.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Stoneware, matte glaze. 22 × 26 cm. Hand wash."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			]
+		},
+		{
+			"id": "wavy",
+			"name": "Wavy",
+			"category": "Vases",
+			"price": 169900,
+			"image": "/images/wavy.svg",
+			"description": "Glazed stoneware vase with a waist and a flared neck. The glaze pools in the curves.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Stoneware, gloss glaze. 14 × 30 cm. Water-tight."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			],
+			"badge": "New"
+		},
+		{
+			"id": "pip",
+			"name": "Pip",
+			"category": "Vases",
+			"price": 109900,
+			"image": "/images/pip.svg",
+			"description": "Frilled bud pots, set of three. One stem each, lined up along a shelf.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Glazed ceramic. Three pots, 8 to 12 cm. Hand wash."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			]
+		},
+		{
+			"id": "pebble",
+			"name": "Pebble",
+			"category": "Vases",
+			"price": 189900,
+			"image": "/images/pebble.svg",
+			"description": "Bud vases, set of five small colours for the table.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Glazed ceramic. Five pots, 6 to 11 cm. Hand wash."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			],
+			"badge": "New"
+		},
+		{
+			"id": "rosy",
+			"name": "Rosy",
+			"category": "Glassware",
+			"price": 99900,
+			"image": "/images/rosy.svg",
+			"description": "Hand-blown tumblers, set of two. Thick, tinted and nice to hold.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Hand-blown glass. 300 ml each. Dishwasher safe, top rack."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			]
+		},
+		{
+			"id": "soda",
+			"name": "Soda",
+			"category": "Glassware",
+			"price": 149900,
+			"image": "/images/soda.svg",
+			"description": "Blue-tinted pressed glasses, set of three. A tall glass for the third refill.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Pressed glass. 350 ml each. Dishwasher safe."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			]
+		},
+		{
+			"id": "pouf",
+			"name": "Pouf",
+			"category": "Seating",
+			"price": 449900,
+			"image": "/images/pouf.svg",
+			"description": "Moulded foam stool: a seat, a side table and a footrest, light enough to move with one hand.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Moulded foam, wipe-clean skin. 45 × 40 cm."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			],
+			"choices": {
+				"label": "Colour",
+				"values": [
+					"Red",
+					"Pink",
+					"Cream"
+				]
+			}
+		},
+		{
+			"id": "cherry",
+			"name": "Cherry",
+			"category": "Seating",
+			"price": 469900,
+			"image": "/images/cherry.svg",
+			"description": "Café chair in red steel and birch. Stacks, lasts, suits any table.",
+			"details": [
+				{
+					"title": "Materials and size",
+					"body": "Powder-coated steel, birch seat. H 82 cm, seat 45 cm."
+				},
+				{
+					"title": "Shipping and returns",
+					"body": "Packed in pink and shipped within 3 working days. Free shipping over ₹1,999. Returns within 30 days if unused."
+				}
+			],
+			"badge": "New"
+		}
+	],
+	"faqs": [
+		{
+			"q": "Are the colours as bright as the pictures?",
+			"a": "The pictures on this template are illustrations. Replace them with your own photos and keep the colours true to the product."
+		},
+		{
+			"q": "When is the next drop?",
+			"a": "New objects land on the first Friday of every month."
+		},
+		{
+			"q": "Do you gift wrap?",
+			"a": "Every order comes in our pink box. Add your message in the order notes at checkout."
+		}
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Scoop started with one red lamp we couldn't find anywhere.",
+				"Now we make small batches of objects in colours that make a room louder. Each drop is a handful of pieces, and when they're gone they're gone."
+			]
+		},
+		{
+			"slug": "shipping",
+			"title": "Shipping",
+			"body": [
+				"Shipping is free on orders over ₹1,999. Below that, a flat ₹99 is added at checkout.",
+				"Orders ship from Jaipur within 1 to 2 working days. Most metro pincodes get their parcel in 2 to 4 days, and the rest of India in 4 to 7.",
+				"You'll get a tracking number by email and SMS as soon as your parcel leaves us. Track it any time on our Track order page."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Refunds and cancellation",
+			"body": [
+				"Unused items in their original packing can be returned within 30 days of delivery. Breakages in transit are replaced free; just send us a photo.",
+				"To start a return, write to us with your order number and a photo if something arrived damaged. We'll arrange a pickup where the courier offers one.",
+				"Refunds go back to the original payment method within 5 to 7 working days of the item reaching us.",
+				"You can cancel an order for a full refund any time before it is shipped. Write to us with your order number."
+			]
+		},
+		{
+			"slug": "contact",
+			"title": "Contact us",
+			"body": [
+				"Write to hello@example.com and we'll reply within one working day, Monday to Saturday.",
+				"Please include your order number if your message is about an order. For tracking, the Track order page is quickest."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Scoop collects only what it needs to deliver your order: your name, phone, email and address. We never sell your details.",
+				"Payments are handled by our payment provider; we never see or store your card or UPI details.",
+				"Write to hello@example.com to see or delete the details we hold about you."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms and conditions",
+			"body": [
+				"Prices are in Indian rupees and include GST. The price you pay is the one shown at checkout.",
+				"We ship within India only. If an item is out of stock after you order, we'll refund you in full straight away."
+			]
+		}
+	],
+	"posts": [],
+	"contact": {
+		"email": "hello@example.com",
+		"address": "C-Scheme, Jaipur, Rajasthan",
+		"instagram": "scoop.example"
+	}
+}

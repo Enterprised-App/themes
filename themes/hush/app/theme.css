@@ -1,0 +1,7 @@
+/* Hush: light and calm, a faint grid and an orange-red accent. For privacy, security and software products that collect sign-ups or demo requests. */
+.leads{--bg:#f4f4f2;--fg:#111;--muted:#6b6b66;--accent:#ef5a3c;--accent-fg:#fff;--card:#fff;--alt:#fff;--line:#e6e6e1;--radius:14px;--head:"Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--hero:#f4f4f2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px}
+.lead-hero h1{font-weight:400;letter-spacing:-.035em;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.04}
+.lead-top{background:#1b1b1b;color:#fff;border:0;border-radius:999px;margin:12px auto 0;width:min(1120px,100% - 24px);box-shadow:0 12px 32px -12px rgb(0 0 0 / .4)}
+.lead-top a{color:#fff}
+.lead-btn,.lead-top-cta a{border-radius:999px}
+.lead-points strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:10px}
