@@ -17,6 +17,7 @@ Storefront themes for [Enterprised](https://enterprised.app). Every theme takes 
 | Shipfolio (portfolio) | https://shipfolio.enterprised.app |
 | Keyforce (services) | https://keyforce.enterprised.app |
 | Nudge (software, leads) | https://nudge.enterprised.app |
+| Anvil (developer tool, leads) | https://anvil.enterprised.app |
 
 ## How a theme works
 

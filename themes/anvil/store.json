@@ -1,0 +1,113 @@
+{
+	"name": "Anvil",
+	"tagline": "The workspace where teams and coding agents ship together",
+	"currency": "INR",
+	"kind": "leads",
+	"products": [],
+	"intro": "Anvil is where teams and coding agents plan, build, review and ship software. Start with the desktop app or the command line, then hand work to cloud agents. Book a demo for your team.",
+	"highlights": [
+		{
+			"title": "Plan, build and review in one place",
+			"text": "Agents and people work on the same projects, branches and pull requests."
+		},
+		{
+			"title": "Cloud agents that keep running",
+			"text": "Hand off a plan and it carries on while you are offline."
+		},
+		{
+			"title": "Control your team can trust",
+			"text": "Single sign-on, zero data retention and central security rules."
+		}
+	],
+	"leads": {
+		"cta": "Book a demo",
+		"thanks": "Thanks. We will set up a demo and reply within one working day.",
+		"services": [
+			{
+				"slug": "cloud-agents",
+				"name": "Cloud agents",
+				"text": "Hand off a plan and agents keep working while you are offline."
+			},
+			{
+				"slug": "code-review",
+				"name": "Code review",
+				"text": "Review agents read every pull request and leave comments you can act on."
+			},
+			{
+				"slug": "bug-triage",
+				"name": "Bug triage and fixes",
+				"text": "Assign a ticket to an agent and get a pull request back."
+			},
+			{
+				"slug": "migrations",
+				"name": "Migrations",
+				"text": "Move a codebase to a new framework with agents doing the repetitive work."
+			},
+			{
+				"slug": "testing",
+				"name": "Automated testing",
+				"text": "Find flaky tests and have agents repair them."
+			}
+		],
+		"cities": [
+			{
+				"slug": "india",
+				"name": "India"
+			},
+			{
+				"slug": "united-states",
+				"name": "United States"
+			},
+			{
+				"slug": "united-kingdom",
+				"name": "United Kingdom"
+			}
+		],
+		"askCompany": true
+	},
+	"faqs": [
+		{
+			"q": "Where does Anvil run?",
+			"a": "On your desktop, in the command line and in the cloud. Cloud agents keep running while your laptop is closed."
+		},
+		{
+			"q": "Is our code used for training?",
+			"a": "No. Enterprise plans include zero data retention, with no training by us or by any model provider."
+		},
+		{
+			"q": "Can we sign in with our identity provider?",
+			"a": "Yes. Business and Enterprise plans support SAML single sign-on."
+		},
+		{
+			"q": "Is there a free plan?",
+			"a": "Yes. Start free with limited agent requests, then move up as your usage grows."
+		}
+	],
+	"contact": {
+		"email": "hello@example.com",
+		"address": "Sample address, Bengaluru"
+	},
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"We built Anvil so teams and coding agents can ship software together. This is sample text: replace it with your own story."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy",
+			"body": [
+				"We use the details you send in the form only to reply to your enquiry."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms",
+			"body": [
+				"A demo is arranged before any commitment. Replace this sample text with your own terms."
+			]
+		}
+	]
+}

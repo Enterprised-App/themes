@@ -101,6 +101,16 @@
 		"preview": "https://nudge.enterprised.app"
 	},
 	{
+		"id": "anvil",
+		"name": "Anvil",
+		"kind": "leads",
+		"description": "Dark charcoal with an ember glow, for developer tools and AI products that collect demo requests. A page for every capability and region.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://anvil.enterprised.app"
+	},
+	{
 		"id": "trade",
 		"name": "Trade",
 		"kind": "leads",
