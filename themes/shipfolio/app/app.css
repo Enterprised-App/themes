@@ -5,15 +5,15 @@
 	--breakpoint-md: 810px;
 	--breakpoint-lg: 1200px;
 
-	--color-paper: #f6f3ec;
-	--color-panel: #fffdf8;
-	--color-line: #e1ddd0;
-	--color-ink: #11141c;
-	--color-muted: #11141c99;
-	--color-accent: #ff5b2e;
+	--color-paper: #fafafa;
+	--color-panel: #ffffff;
+	--color-line: #e8e8e8;
+	--color-ink: #000000;
+	--color-muted: #00000080;
+	--color-accent: #097888;
 
 	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-display: "Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, sans-serif;
+	--font-display: "Inter Variable", ui-sans-serif, sans-serif;
 	--font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
@@ -29,10 +29,11 @@
 	font-family: var(--font-display);
 	font-variation-settings: "opsz" 32;
 	font-weight: 500;
+	letter-spacing: -0.04em;
 }
 
 @utility text-hero {
-	@apply display text-[64px] leading-[0.96] tracking-[-0.055em] md:text-[104px] md:leading-[0.94] lg:text-[152px] lg:leading-[0.92];
+	@apply display text-[48px] leading-[1] tracking-[-0.055em] md:text-[64px] lg:text-[80px] lg:leading-[0.95];
 }
 @utility text-section {
 	@apply display text-[40px] leading-[1.06] tracking-[-0.045em] md:text-[56px] md:leading-[1.02] lg:text-[72px] lg:leading-none;
@@ -55,3 +56,10 @@
 @utility container-page {
 	@apply mx-auto w-full max-w-[1200px] px-5 md:px-8 lg:px-10;
 }
+
+/* LaunchFolio-style page guides: two hairlines at the edges of the content column. */
+body::before, body::after { content: ""; position: fixed; top: 0; bottom: 0; width: 1px; background: var(--color-line); pointer-events: none; z-index: 0; }
+body::before { left: max(20px, calc(50% - 600px)); }
+body::after { right: max(20px, calc(50% - 600px)); }
+@media (max-width: 810px) { body::before, body::after { display: none; } }
+.card-shadow { box-shadow: 0 1px 1px rgb(0 0 0 / .07), 0 4px 8px -4px rgb(0 0 0 / .07), 0 16px 24px -12px rgb(0 0 0 / .06); }

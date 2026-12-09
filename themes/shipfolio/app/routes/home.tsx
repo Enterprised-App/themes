@@ -15,13 +15,17 @@ export default function Home() {
 	const { store, p, projects, contact } = useSite();
 	const featured = projects.slice(0, 4);
 	const facts = p.facts ?? [];
+	const tag = store.tagline ?? store.name;
+	const cut = Math.max(tag.indexOf(" ", Math.floor(tag.length / 2.4)), 0) || tag.length;
 	return (
 		<div className="container-page pt-12 pb-18 md:pt-19 md:pb-24 lg:pt-24 lg:pb-35">
 			<section>
-				{p.label && <Appear delay={0.1} y={10} duration={0.8}><p className="text-label">{p.label}</p></Appear>}
-				<Words as="h1" onLoad text={store.name} className="text-hero mt-10" />
+				{p.label && <Appear delay={0.1} y={10} duration={0.8}><p className="card-shadow inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-medium"><span className="size-2.5 rounded-full bg-[#2fc15a]" />{p.label}</p></Appear>}
+				<Appear delay={0.2} y={24} duration={0.9}>
+					<h1 className="text-hero mt-8"><span className="text-black/50">{tag.slice(0, cut)}</span><br />{tag.slice(cut + 1)}</h1>
+				</Appear>
 				<div className="mt-10 flex flex-col gap-7 md:gap-8 lg:flex-row lg:items-end lg:justify-between">
-					<Appear delay={0.45} className="max-w-[620px]"><p className="text-title">{store.intro ?? store.tagline}</p></Appear>
+					<Appear delay={0.45} className="max-w-[620px]"><p className="text-value text-black/55">{store.intro ?? store.tagline}</p></Appear>
 					<Appear delay={0.6} className="flex flex-col items-start gap-2.5 md:flex-row lg:gap-1.5">
 						<Button to="/contact">Start a project</Button>
 						{projects.length > 0 && <Button to="/work" outline>See the work</Button>}
@@ -37,7 +41,7 @@ export default function Home() {
 						{featured.map((pr) => (
 							<Reveal key={pr.slug} y={24}>
 								<Link to={`/work/${pr.slug}`} className="block">
-									<img src={pr.cover} alt={pr.title} className="h-60 w-full rounded-lg object-cover md:h-75 md:rounded-[10px] lg:h-105" />
+									<img src={pr.cover} alt={pr.title} className="card-shadow h-60 w-full rounded-2xl object-cover transition-transform duration-500 hover:-rotate-1 hover:scale-[1.015] md:h-75 lg:h-105" />
 									<h3 className="text-title mt-4">{pr.title}</h3>
 									<p className="mt-4 text-[15px] leading-[1.6] tracking-[-0.005em] text-balance text-muted md:text-base">{[pr.category, pr.summary].filter(Boolean).join(": ")}</p>
 								</Link>

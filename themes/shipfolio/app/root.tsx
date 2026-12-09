@@ -4,7 +4,6 @@ import { rootLoader, StoreDocument } from "@enterprised/commerce";
 import { MotionConfig } from "motion/react";
 import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/jetbrains-mono";
-import "@fontsource-variable/bricolage-grotesque";
 import type { Route } from "./+types/root";
 import { SiteLayout } from "./components/site-layout";
 import { theme } from "./theme";

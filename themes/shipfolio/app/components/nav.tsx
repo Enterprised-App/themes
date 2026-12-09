@@ -27,13 +27,13 @@ export function Nav() {
 	}, [open]);
 
 	return (
-		<header className="sticky top-0 z-50">
-			<nav className={`flex h-16 items-center justify-between px-5 md:px-8 lg:h-18 lg:px-10 ${open ? "bg-paper" : "bg-paper/86 backdrop-blur-[14px]"}`}>
-				<div className="flex items-center gap-10">
+		<header className="sticky top-3 z-50 px-3">
+			<nav className="card-shadow mx-auto flex h-14 w-full max-w-[640px] items-center justify-between rounded-full border border-line bg-white/90 pr-5 pl-6 backdrop-blur-[14px]">
+				<div className="flex items-center gap-3">
 					<Link to="/" onClick={() => setOpen(false)} className="display flex h-11 items-center text-xl tracking-[-0.03em]">{store.name}</Link>
-					{p.role && <span className="text-label hidden lg:block">{p.role}</span>}
+					
 				</div>
-				<div className="hidden gap-5 lg:flex">
+				<div className="hidden gap-3 lg:flex">
 					{links.map((l) => (
 						<Link key={l.to} to={l.to} className="flex h-11 items-center px-1.5 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-250 hover:text-accent">{l.label}</Link>
 					))}
@@ -44,7 +44,7 @@ export function Nav() {
 			</nav>
 			<AnimatePresence>
 				{open && (
-					<motion.div className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-paper px-5 pt-7 md:px-8 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+					<motion.div className="fixed inset-x-0 top-20 bottom-0 overflow-y-auto bg-paper px-5 pt-7 md:px-8 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
 						{links.map((l, i) => (
 							<motion.div key={l.to} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05, type: "spring", bounce: 0.2, duration: 0.4 }}>
 								<Link to={l.to} onClick={() => setOpen(false)} className="display block text-5xl leading-[59px] tracking-[-0.04em]">{l.label}</Link>

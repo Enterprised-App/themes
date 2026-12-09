@@ -7,7 +7,9 @@ import { theme } from "./theme";
 import base from "@enterprised/commerce/leads/base.css?url";
 import css from "./theme.css?url";
 
-export const links: Route.LinksFunction = () => [{ rel: "stylesheet", href: base }, { rel: "stylesheet", href: css }];
+const font = "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap";
+
+export const links: Route.LinksFunction = () => [{ rel: "stylesheet", href: font }, { rel: "stylesheet", href: base }, { rel: "stylesheet", href: css }];
 export const loader = rootLoader;
 const Shell = leadsShell(theme);
 
