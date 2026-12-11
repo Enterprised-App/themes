@@ -1,10 +1,10 @@
 {
 	"name": "Fixit Computer Repair",
-	"tagline": "Computer and laptop repair at your doorstep",
+	"tagline": "Computer trouble? Let\u2019s get you back to it.",
 	"currency": "INR",
 	"kind": "leads",
 	"products": [],
-	"intro": "Tell us what is wrong with your computer or laptop. We call you back, you get a clear quote, and we fix it.",
+	"intro": "Laptop won\u2019t start? Screen cracked? Files gone missing? Get computer and laptop repair at your home or office, with a clear quote before we begin.",
 	"highlights": [
 		{
 			"title": "Doorstep service",
@@ -26,22 +26,22 @@
 			{
 				"slug": "laptop-repair",
 				"name": "Laptop repair",
-				"text": "Screens, keyboards, batteries and motherboards."
+				"text": "Cracked screens, failing batteries, broken keyboards or a laptop that won\u2019t charge. Tell us the model and symptoms."
 			},
 			{
 				"slug": "desktop-repair",
 				"name": "Desktop repair",
-				"text": "Slow, noisy or not starting."
+				"text": "Slow startups, overheating, unexpected shutdowns or a PC that won\u2019t turn on. We\u2019ll help identify the cause."
 			},
 			{
 				"slug": "data-recovery",
 				"name": "Data recovery",
-				"text": "Files lost from a drive or phone."
+				"text": "Accidentally deleted files or a drive that won\u2019t open? Stop using the device and ask us about recovery options."
 			},
 			{
 				"slug": "virus-removal",
 				"name": "Virus removal",
-				"text": "Clean up and protect your computer."
+				"text": "Pop-ups, unwanted apps or suspicious behaviour? Get help removing threats and protecting your computer."
 			}
 		],
 		"cities": [
@@ -69,12 +69,20 @@
 	},
 	"faqs": [
 		{
-			"q": "How do I get a quote?",
-			"a": "Send the form with your problem and phone number. We call you back with a quote."
+			"q": "What should I include in my repair request?",
+			"a": "Share your device brand and model, what happens when you use it, and when the problem started. A short description is enough to get the conversation going."
 		},
 		{
-			"q": "Do you repair all brands?",
-			"a": "Tell us the brand and model in the form and we will confirm."
+			"q": "Will I know the cost before the repair?",
+			"a": "Yes. We discuss the issue and give you a quote before starting work. If a closer inspection is needed, we explain that first."
+		},
+		{
+			"q": "Should I back up my files first?",
+			"a": "If the device is working, back up important files before a repair. If files are missing or a drive may be damaged, stop using it and mention this in your request."
+		},
+		{
+			"q": "Can you repair my particular brand or model?",
+			"a": "Include the brand and model in your request. We\u2019ll confirm whether we can help, parts availability and the next steps when we call."
 		}
 	],
 	"contact": {

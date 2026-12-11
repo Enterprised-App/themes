@@ -1,5 +1,23 @@
-import { homeMetaFor } from "@enterprised/commerce/leads";
+import { useState } from "react";
+import { Link, useLoaderData } from "react-router";
+import { useStore } from "@enterprised/commerce";
+import { homeMetaFor, leadsOf, serviceHref, cityHref, businessLd, ldJson } from "@enterprised/commerce/leads";
+import { loader } from "@enterprised/commerce/leads/routes/home";
 import { theme } from "../theme";
-
-export { loader, default } from "@enterprised/commerce/leads/routes/home";
+import { Part } from "../components/part";
+import { LeadForm } from "../components/lead-form";
+export { loader };
 export const meta = homeMetaFor(theme.name);
+export default function Home() {
+ const [motionPaused, setMotionPaused] = useState(false);
+ const store=useStore(); const {origin}=useLoaderData<typeof loader>(); const {services,cities}=leadsOf(store);
+ return <>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:ldJson(businessLd(store,origin,cities.map(c=>c.name)))}}/>
+  <section className="trade-hero"><div className="wrap trade-hero-in"><div><p className="trade-label">INDUSTRIAL SUPPLY / BUILT AROUND YOUR REQUIREMENTS</p><h1>{store.tagline??store.name}</h1><p className="trade-intro">{store.intro}</p><div className="trade-actions"><a className="lead-btn" href="#quote">{store.leads?.cta??'Enquire now'} <span aria-hidden="true">↗</span></a><a href="#services">Browse catalogue <span aria-hidden="true">↓</span></a></div><p className="trade-hero-note">FOR PROCUREMENT TEAMS, PLANTS & WORKSHOPS</p></div><div className="trade-hero-art" data-motion={motionPaused ? "paused" : "playing"}><span className="trade-art-caption">THE COMPONENT LIBRARY</span><Part kind={1}/><div className="trade-art-footer"><span>PRECISION IN EVERY DETAIL</span><button type="button" className="trade-motion-toggle" aria-label={motionPaused ? "Play component animation" : "Pause component animation"} aria-pressed={motionPaused} onClick={() => setMotionPaused(!motionPaused)}>{motionPaused ? "Play motion ▷" : "Pause motion Ⅱ"}</button></div></div></div></section>
+  {store.highlights?.length ? <section className="wrap trade-assurance">{store.highlights.map((h,i)=><div key={h.title}><span className="trade-number">0{i+1}</span><div><h2>{h.title}</h2><p>{h.text}</p></div></div>)}</section>:null}
+  <section className="wrap trade-catalogue" id="services"><div className="trade-heading"><div><p className="trade-label">OUR PRODUCT LINES</p><h2>The parts behind<br/>the bigger picture.</h2></div><p>Source for the job at hand.<br/>Enquire with your specifications and quantity.</p></div><div className="trade-products">{services.map((s,i)=><Link key={s.slug} to={serviceHref(s)} className="trade-product"><div className="trade-product-image"><span className="trade-number">CAT. / {String(i+1).padStart(2,'0')}</span><Part kind={i}/></div><div className="trade-product-copy"><h3>{s.name}<span aria-hidden="true">↗</span></h3><p>{s.text}</p><span className="trade-product-action">View product line</span></div></Link>)}</div></section>
+  <section className="trade-process"><div className="wrap"><div className="trade-heading"><div><p className="trade-label">FROM REQUIREMENT TO QUOTATION</p><h2>Less back and forth.<br/>More clarity.</h2></div><p>A clear specification helps us<br/>put together a useful quote.</p></div><ol>{[['Specify','Send the part number, dimensions, grade and quantity. Include any brand requirements.'],['Confirm','We discuss availability, suitable options and delivery requirements with you.'],['Review','Receive a written quote. Review prices and terms before placing your order.']].map(([title,text],i)=><li key={title}><span className="trade-number">0{i+1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol></div></section>
+  <section className="wrap trade-enquiry"><div><p className="trade-label">LET’S GET SPECIFIC</p><h2>Your next order<br/>starts here.</h2><p>One part or a recurring requirement—tell us what you need. We’ll discuss the details before you commit.</p><div className="trade-checklist"><h3>For a more accurate quote</h3><ul><li>Part number, size or dimensions</li><li>Material, grade and preferred brand</li><li>Quantity and delivery location</li><li>Any required certificates or documents</li></ul></div>{cities.length>0&&<div id="areas" className="trade-areas"><h3>Enquire in your city</h3><div>{cities.map(c=><Link key={c.slug} to={cityHref(c)}>{c.name} <span aria-hidden="true">↗</span></Link>)}</div></div>}</div><LeadForm id="quote"/></section>
+  {store.faqs?.length?<section className="wrap trade-faq"><div><p className="trade-label">BEFORE YOU ORDER</p><h2>A few practical details.</h2></div><div>{store.faqs.map(f=><details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></section>:null}
+ </>;
+}

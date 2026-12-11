@@ -1,82 +1,181 @@
 {
- "name": "Manual",
- "tagline": "Documentation for your product",
- "currency": "INR",
- "kind": "docs",
- "products": [],
- "intro": "Guides, references and answers, searchable and easy to keep up to date.",
- "docs": {
-  "nav": [
-   {
-    "group": "Get started",
-    "pages": [
-     "introduction",
-     "install"
-    ]
-   },
-   {
-    "group": "Guides",
-    "pages": [
-     "configure",
-     "deploy"
-    ]
-   }
-  ]
- },
- "pages": [
-  {
-   "slug": "introduction",
-   "title": "Introduction",
-   "description": "What Manual is and who it is for.",
-   "tags": [
-    "Get started"
-   ],
-   "body": [
-    "Manual is a documentation website. Write pages in the admin, and they appear here with a sidebar, search and a table of contents.",
-    "Everything on this site, from the layout to the colours, is code you own."
-   ]
-  },
-  {
-   "slug": "install",
-   "title": "Install",
-   "description": "Add Manual to your project in a few steps.",
-   "tags": [
-    "Get started"
-   ],
-   "body": [
-    "Install the package, then add one line to your config.",
-    "## Requirements",
-    "You need Node.js 20 or later.",
-    "## Steps",
-    "Run the install command, then start the dev server."
-   ]
-  },
-  {
-   "slug": "configure",
-   "title": "Configure",
-   "description": "The settings you are most likely to change.",
-   "tags": [
-    "Guides"
-   ],
-   "body": [
-    "Settings live in your admin. Change the site name, the tagline and the order of pages.",
-    "## Page order",
-    "Pages are grouped by their first tag. Set the order in the docs.nav setting."
-   ]
-  },
-  {
-   "slug": "deploy",
-   "title": "Deploy",
-   "description": "Publish your docs to your own domain.",
-   "tags": [
-    "Guides"
-   ],
-   "body": [
-    "Press Publish in the admin. Your docs go live on your Enterprised address, and you can connect your own domain on a paid plan."
-   ]
-  }
- ],
- "contact": {
-  "email": "hello@example.com"
- }
+	"name": "Manual",
+	"tagline": "A practical guide to your documentation",
+	"currency": "INR",
+	"kind": "docs",
+	"products": [],
+	"intro": "Everything you need to write, organise and publish a useful documentation site. Start with the essentials, then explore the details at your own pace.",
+	"docs": {
+		"nav": [
+			{
+				"group": "Get started",
+				"pages": [
+					"introduction",
+					"install",
+					"first-page"
+				]
+			},
+			{
+				"group": "Writing guides",
+				"pages": [
+					"writing",
+					"navigation",
+					"links"
+				]
+			},
+			{
+				"group": "Site management",
+				"pages": [
+					"configure",
+					"deploy",
+					"maintenance"
+				]
+			},
+			{
+				"group": "Reference",
+				"pages": [
+					"configuration",
+					"page-schema",
+					"troubleshooting"
+				]
+			}
+		]
+	},
+	"pages": [
+		{
+			"slug": "introduction",
+			"title": "Introduction",
+			"description": "Your starting point for a clear, useful documentation site.",
+			"tags": [
+				"Get started"
+			],
+			"body": [
+				"Good documentation helps someone take their next step. Manual brings your guides, explanations and reference pages together in a searchable site with a sidebar and an outline for each article.\n\n## How this manual is organised\n\n| Chapter | What you’ll learn |\n| --- | --- |\n| Get started | Understand the site and create your first page. |\n| Writing guides | Structure articles, organise chapters and connect related ideas. |\n| Site management | Configure, publish and maintain the site. |\n| Reference | Look up configuration fields and resolve common problems. |\n\n## Choose your path\n\nIf you’re setting up the site for the first time, begin with the [quickstart](/docs/install). If you already have content, go straight to [organising navigation](/docs/navigation).\n\nFor exact field names and examples, keep the [configuration reference](/docs/configuration) nearby.\n\n## What powers a page\n\nManual reads articles from the site’s page data. Each article has a title, a stable slug and a body. Its first tag determines its chapter. The sidebar and search index are generated from that content.\n\n> These articles are the template’s example documentation. Replace them with guides for your own product as you make the site yours.\n\n## Before you begin\n\nDecide who you’re writing for and the first task they need to complete. A short, accurate guide is a better starting point than an exhaustive list of features.\n\nContinue with the [quickstart](/docs/install)."
+			]
+		},
+		{
+			"slug": "install",
+			"title": "Quickstart",
+			"description": "Go from a new site to your first organised chapter.",
+			"tags": [
+				"Get started"
+			],
+			"body": [
+				"This walkthrough introduces the three pieces you’ll work with most: site settings, pages and navigation. You can manage content in the admin or work directly with the template’s `store.json`.\n\n## 1. Set the site identity\n\nGive the site a recognisable name and a short introduction. Explain what the documentation covers, rather than repeating the product’s tagline.\n\n```json\n{\n  \"name\": \"Acme Handbook\",\n  \"intro\": \"Guides and reference for teams building with Acme.\"\n}\n```\n\n## 2. Create an introduction\n\nAdd a page titled “Introduction” with the slug `introduction`. Assign “Get started” as its first tag. Write a few paragraphs explaining who the documentation is for and where to begin.\n\n## 3. Put the page in your navigation\n\n```json\n{\n  \"docs\": {\n    \"nav\": [\n      { \"group\": \"Get started\", \"pages\": [\"introduction\"] }\n    ]\n  }\n}\n```\n\nThe chapter name must match the page’s first tag. Page entries use slugs, not titles.\n\n## 4. Review the result\n\nOpen the home page and check that your article appears in the right chapter. Follow its link, read the article on a small screen and use search to find a distinctive phrase from the body.\n\n## Next steps\n\nCreate a [first task guide](/docs/first-page), then learn how to [publish your changes](/docs/deploy)."
+			]
+		},
+		{
+			"slug": "first-page",
+			"title": "Your first page",
+			"description": "Write a short guide that gets a reader to one useful result.",
+			"tags": [
+				"Get started"
+			],
+			"body": [
+				"Choose one task that a new reader needs to complete. Give it a clear outcome, list what they need and keep each step focused on one action.\n\n## Start with the outcome\n\nUse a title such as “Create a project” rather than “Projects overview” when you’re explaining a task. The description should add context, not repeat the title.\n\n## Add the essentials\n\nA useful first guide includes:\n\n1. What the reader will accomplish.\n2. What they need before starting.\n3. The steps, in the order they’ll perform them.\n4. A way to check that the task worked.\n5. A relevant next step.\n\n## Use a small outline\n\n```markdown\n## Before you begin\nList any prerequisites.\n\n## Create your first project\nExplain each action and what the reader should see.\n\n## Check your work\nDescribe the expected result.\n\n## Next steps\nLink to the next task.\n```\n\n## Give the page a stable address\n\nA page with the slug `create-project` opens at `/docs/create-project`. Keep slugs short and descriptive. Avoid changing a published slug without considering links that already point to it.\n\nLearn more about [writing articles](/docs/writing) and [linking pages](/docs/links)."
+			]
+		},
+		{
+			"slug": "writing",
+			"title": "Writing articles",
+			"description": "Use headings, examples and notes to make instructions easy to follow.",
+			"tags": [
+				"Writing guides"
+			],
+			"body": [
+				"Readers often arrive with a specific question. Structure the page so they can find the answer, act on it and confirm the result.\n\n## Build a clear hierarchy\n\nThe page title is the top-level heading. Use second-level headings for the main sections and third-level headings for details within a section. These headings also build the article’s table of contents.\n\n## Keep examples complete\n\nGive code blocks a language label and explain what the reader should change. Use sample values that are clearly examples.\n\n```json\n{\n  \"slug\": \"getting-started\",\n  \"title\": \"Getting started\",\n  \"tags\": [\"Get started\"]\n}\n```\n\n## Use notes sparingly\n\n> A note should clarify a decision or prevent a likely mistake. If every paragraph needs a note, simplify the main instructions first.\n\n## Make lists work harder\n\nUse numbered lists for a sequence of actions. Use bullet lists for requirements, options or items that have no required order.\n\n- Put the action at the start of a step.\n- Explain unfamiliar terms when you first use them.\n- Include the expected result when it isn’t obvious.\n- Finish with a useful next step.\n\n## Review before publishing\n\nRead the guide as someone trying the task for the first time. Check the examples, remove repeated explanations and confirm that every link points somewhere useful."
+			]
+		},
+		{
+			"slug": "navigation",
+			"title": "Organising navigation",
+			"description": "Group pages into chapters and put them in a deliberate reading order.",
+			"tags": [
+				"Writing guides"
+			],
+			"body": [
+				"The sidebar is a reading path. Use a small number of chapters, each with a clear purpose: getting started, task guides and reference are useful starting points.\n\n## Assign a chapter\n\nA page’s first tag determines its group. A page tagged with `[\"Guides\", \"Advanced\"]` belongs to “Guides”. Additional tags do not create extra sidebar entries.\n\n## Set the reading order\n\nUse `docs.nav` to list chapters and the page slugs within them.\n\n```json\n{\n  \"docs\": {\n    \"nav\": [\n      { \"group\": \"Get started\", \"pages\": [\"introduction\", \"install\"] },\n      { \"group\": \"Guides\", \"pages\": [\"configure\", \"deploy\"] }\n    ]\n  }\n}\n```\n\n## Understand unlisted pages\n\nPages not explicitly listed still appear in their assigned chapter, sorted by title after the listed pages. Chapters not included in the configuration follow the configured ones. Pages without a first tag belong to “Docs”.\n\n## Keep the structure predictable\n\nPlace prerequisites before advanced tasks. Keep reference material together so returning readers can look up a field without reading a tutorial.\n\nIf an article appears in the wrong place, check its first tag and the spelling of its configured chapter name. See [troubleshooting](/docs/troubleshooting)."
+			]
+		},
+		{
+			"slug": "links",
+			"title": "Links and cross-references",
+			"description": "Connect related guides and keep navigation understandable.",
+			"tags": [
+				"Writing guides"
+			],
+			"body": [
+				"A good link explains where it leads. Prefer “Read the configuration reference” to “Click here”. Put links near the point where a reader needs the extra detail.\n\n## Link to another article\n\n```markdown\nRead the [configuration reference](/docs/configuration).\n```\n\nUse the page slug in the address. Changing the title does not require changing the slug.\n\n## Link to a section\n\nSecond- and third-level headings receive IDs derived from their text. For example, “Page order” becomes `page-order`.\n\n```markdown\nSee [page order](/docs/configure#page-order).\n```\n\nChoose distinct heading names within an article. Check section links after renaming a heading.\n\n## Link outside the manual\n\nUse a complete address for external resources, and make the destination clear in the link text. Avoid sending readers away before they have enough context to continue.\n\n## Audit your links\n\nWhen moving or removing a page, search the rest of the documentation for its old address. Check both sidebar entries and links in article bodies."
+			]
+		},
+		{
+			"slug": "configure",
+			"title": "Site settings",
+			"description": "Make the site feel like part of your product.",
+			"tags": [
+				"Site management"
+			],
+			"body": [
+				"Your site identity should be consistent across the home page, sidebar and browser title. Keep the name short and use the introduction to explain what readers can find here.\n\n## Name and introduction\n\n`name` identifies the site. `tagline` provides a short summary. `intro` supplies the longer description shown on the documentation home page.\n\n## Page order\n\nThe `docs.nav` configuration controls chapter order and the order of articles within each chapter. See [organising navigation](/docs/navigation) for an example.\n\n## Appearance\n\nManual includes light and dark appearances. Its colours and reading styles live in `app/app.css`. The layout and typography use shared colour variables so text, navigation and code examples stay consistent.\n\nWhen changing a colour, review both appearances, keyboard focus indicators and links inside paragraphs.\n\n## Review your changes\n\nCheck a short page, a long page and the home page. Include a small-screen review so sidebar navigation and wide code examples remain usable.\n\nFor exact data fields, see the [configuration reference](/docs/configuration)."
+			]
+		},
+		{
+			"slug": "deploy",
+			"title": "Publishing",
+			"description": "Review your documentation and make the next version available.",
+			"tags": [
+				"Site management"
+			],
+			"body": [
+				"Treat publishing as a short editorial review. Changes to navigation, page addresses and examples can affect readers even when the visual difference is small.\n\n## Before publishing\n\n- Read each changed article from beginning to end.\n- Follow internal links and check section anchors.\n- Confirm that sidebar chapters and page order are correct.\n- Check examples for private information and placeholder values.\n- Review light and dark appearances.\n\n## Publish from your admin\n\nUse your site’s publishing action after reviewing the changes. Open the published site separately and confirm that the updated title, article and navigation are visible.\n\n## Verify the published result\n\nSearch for a phrase from the new content. Open the article directly by its URL, then navigate to it from the home page. Check that the table of contents follows the article’s headings.\n\n## Keep a revision record\n\nFor substantial changes, record what changed and which pages were affected. Keep the previous content available in your own revision process so you can correct a mistaken edit.\n\nContinue with [maintaining your docs](/docs/maintenance)."
+			]
+		},
+		{
+			"slug": "maintenance",
+			"title": "Keeping docs useful",
+			"description": "Build a review habit that keeps instructions accurate.",
+			"tags": [
+				"Site management"
+			],
+			"body": [
+				"Documentation changes along with the product. A small, regular review is easier than a complete rewrite after the content becomes outdated.\n\n## Review when the product changes\n\nWhen a feature changes, update the task guide, reference entry and troubleshooting notes together. Check screenshots and example values as well as prose.\n\n## Look for friction\n\nRepeated support questions often point to missing explanations. Add the answer where a reader would expect it, then link to it from related articles.\n\n## Remove stale content carefully\n\nBefore deleting a page, check incoming links and navigation references. If the topic has moved, update links to the replacement page.\n\n## A lightweight checklist\n\n| Review area | Questions to ask |\n| --- | --- |\n| Accuracy | Do the steps still match the product? |\n| Completeness | Can a new reader finish the task? |\n| Navigation | Is the article easy to find? |\n| Examples | Are the values safe and clearly explained? |\n| Language | Can any sentence be shorter or clearer? |\n\nEnd each review by following one complete reader journey, from the documentation home page to a finished task."
+			]
+		},
+		{
+			"slug": "configuration",
+			"title": "Configuration reference",
+			"description": "Look up site identity and navigation fields.",
+			"tags": [
+				"Reference"
+			],
+			"body": [
+				"The examples below describe the fields this template reads from `store.json`. They are configuration data, not a separate HTTP API.\n\n## Site identity\n\n| Field | Type | Purpose |\n| --- | --- | --- |\n| `name` | string | Site name in navigation and page titles. |\n| `tagline` | string | Short summary used in home-page metadata. |\n| `intro` | string | Description shown on the home page. |\n| `pages` | array | Documentation articles and their content. |\n| `docs.nav` | array | Ordered chapters and page slugs. |\n\n## Navigation entries\n\nEach entry in `docs.nav` has a `group` and an optional `pages` list. The group must match the first tag on its articles.\n\n```json\n{\n  \"group\": \"Reference\",\n  \"pages\": [\"configuration\", \"page-schema\"]\n}\n```\n\n## Minimal site example\n\n```json\n{\n  \"name\": \"Team Handbook\",\n  \"intro\": \"How we work, written down.\",\n  \"docs\": {\n    \"nav\": [{ \"group\": \"Get started\", \"pages\": [\"welcome\"] }]\n  },\n  \"pages\": [{\n    \"slug\": \"welcome\",\n    \"title\": \"Welcome\",\n    \"tags\": [\"Get started\"],\n    \"body\": [\"Start here to find your way around the team.\"]\n  }]\n}\n```\n\nFor article fields and content formats, see the [page schema](/docs/page-schema)."
+			]
+		},
+		{
+			"slug": "page-schema",
+			"title": "Page schema",
+			"description": "Understand the fields that make up a documentation article.",
+			"tags": [
+				"Reference"
+			],
+			"body": [
+				"An article combines metadata with content. Its slug identifies the address, its first tag selects a chapter and its body supplies the text.\n\n## Article fields\n\n| Field | Type | Purpose |\n| --- | --- | --- |\n| `slug` | string | Unique page identifier, used in `/docs/<slug>`. |\n| `title` | string | Article title and sidebar label. |\n| `description` | string | Optional summary beneath the title and in search. |\n| `tags` | string array | First entry determines the chapter. |\n| `body` | string array | Paragraphs or Markdown blocks. |\n| `html` | string | Editor-produced HTML, used in preference to `body` when present. |\n\n## Markdown content\n\nBody entries are joined with blank lines before rendering. You can use paragraphs, lists, tables, fenced code blocks and links.\n\n```json\n{\n  \"slug\": \"example\",\n  \"title\": \"An example page\",\n  \"description\": \"A small page with a clear structure.\",\n  \"tags\": [\"Guides\"],\n  \"body\": [\n    \"An introductory paragraph.\",\n    \"## Before you begin\",\n    \"What the reader needs to know.\"\n  ]\n}\n```\n\n## Headings and outlines\n\nSecond- and third-level headings are included in the table of contents. Their generated IDs also allow links to individual sections.\n\n## HTML content\n\nPages created in the admin’s editor can provide `html`. If both `html` and `body` exist, the HTML version is rendered. Raw HTML written inside Markdown body content is displayed as text.\n\n## Searchable content\n\nManual builds search entries from each page’s title, description and article text. Use descriptive titles and explain abbreviations in the article so readers can find the right page."
+			]
+		},
+		{
+			"slug": "troubleshooting",
+			"title": "Troubleshooting",
+			"description": "Resolve common problems with pages, navigation and content.",
+			"tags": [
+				"Reference"
+			],
+			"body": [
+				"Start by checking the page data and navigation configuration. Most problems come from a mismatched slug, a first tag that differs from a chapter name, or content that has not been published.\n\n## A page is in the wrong chapter\n\nCheck the first entry in its `tags` array. It must match the chapter’s `group` exactly. Additional tags do not change its position.\n\n## A page appears after the configured list\n\nMake sure its slug is included in the chapter’s `pages` list. Unlisted pages are appended alphabetically by title.\n\n## A direct link shows “Page not found”\n\nConfirm that the URL uses the page slug rather than its title. The page must exist in the site’s page data. Update old links after changing a slug.\n\n## A heading is missing from the outline\n\nUse a second- or third-level heading. Plain bold text does not create a section in the table of contents.\n\n## Editing the body does not change the article\n\nCheck whether the page also contains `html`. Editor-produced HTML takes priority over `body`. Update the active content source rather than maintaining two conflicting versions.\n\n## Search cannot find a recent change\n\nConfirm that you are viewing the published revision and that the page is present in its data. Try searching for a distinctive word from the title or body. If the article itself is still old, review the publishing step first.\n\n## Still stuck?\n\nWrite down the affected URL, the expected result and what you see instead. Include the relevant page slug and chapter configuration when asking your site maintainer for help."
+			]
+		}
+	],
+	"contact": {
+		"email": "hello@example.com"
+	}
 }

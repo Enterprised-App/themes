@@ -3,6 +3,7 @@ import { isRouteErrorResponse, Link, Outlet } from "react-router";
 import { rootLoader, StoreDocument } from "@enterprised/commerce";
 import { leadsShell } from "@enterprised/commerce/leads";
 import type { Route } from "./+types/root";
+import { PageMotion } from "./components/motion";
 import { theme } from "./theme";
 import base from "@enterprised/commerce/leads/base.css?url";
 import css from "./theme.css?url";
@@ -16,7 +17,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-	return <Outlet />;
+	return <><PageMotion /><Outlet /></>;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
