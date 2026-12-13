@@ -151,6 +151,26 @@
 		"kind": "portfolio"
 	},
 	{
+		"id": "verso",
+		"name": "Verso",
+		"description": "An editorial studio site in black and white with Baskervville headlines: stacked full-screen project panels, a services carousel, a flying testimonial stack and scroll-linked type.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://verso.enterprised.app",
+		"kind": "portfolio"
+	},
+	{
+		"id": "umber",
+		"name": "Umber",
+		"description": "A dark, hairline-framed portfolio for brand designers, set in Newsreader italics and DM Mono, with a cursor image trail, wipe reveals and counted stats.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://umber.enterprised.app",
+		"kind": "portfolio"
+	},
+	{
 		"id": "manual",
 		"name": "Manual",
 		"description": "A documentation website on Fumadocs: sidebar, search and a table of contents. Write pages in the admin.",

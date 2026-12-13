@@ -1,0 +1,329 @@
+{
+	"name": "Marlowe Studio",
+	"tagline": "Brand and editorial studio",
+	"intro": "A brand and editorial studio for companies that would rather be understood than noticed.",
+	"currency": "INR",
+	"kind": "portfolio",
+	"heroImage": "/images/hero.webp",
+	"products": [],
+	"portfolio": {
+		"role": "Brand and editorial studio",
+		"label": "Creative Agency",
+		"heroLines": [
+			"Designed to endure.",
+			"Written to resonate.",
+			"Considered in every detail."
+		],
+		"workIntro": "Identities, publications and content systems, made with the patience of print.",
+		"aboutHeading": "We are a brand and editorial studio for companies that would rather be understood than noticed. We build identities, publications and content systems with the patience of print.",
+		"aboutText": "Fewer projects, closer attention, and work that reads the same on a billboard as it does on a business card.",
+		"projects": [
+			{
+				"slug": "saltmarsh",
+				"title": "Saltmarsh",
+				"category": "Brand identity",
+				"year": "2026",
+				"client": "Saltmarsh Botanics",
+				"role": "Identity, packaging, guidelines",
+				"summary": "A botanical identity for a skincare brand rooted in slow, seasonal rituals.",
+				"cover": "/images/saltmarsh-cover.webp",
+				"challenge": "Saltmarsh made careful, small-batch skincare, but its packaging looked like every other green brand on the shelf. Customers who found it loved it; nobody else noticed it.",
+				"approach": "We built the identity around the plants themselves: a quiet serif wordmark, a palette taken from salt flats at dawn, and labels that read like a herbarium card.",
+				"approachImage": "/images/saltmarsh-1.webp",
+				"outcome": "The new range launched in twelve stores across Mumbai and Pune, and the first run of the night balm sold out in three weeks.",
+				"outcomeImage": "/images/saltmarsh-2.webp"
+			},
+			{
+				"slug": "ledger-grid",
+				"title": "Ledger Grid",
+				"category": "Visual design",
+				"year": "2025",
+				"client": "Ledger Grid",
+				"role": "Visual system, product UI, motion",
+				"summary": "A crisp visual system for a data platform that wanted to feel human.",
+				"cover": "/images/ledger-grid-cover.webp",
+				"challenge": "A powerful finance dashboard that looked like a spreadsheet and sounded like a manual. Sales demos lost people in the first five minutes.",
+				"approach": "One grid for everything, from charts to slides. A warm accent for the moments that matter, and a type scale that lets numbers breathe.",
+				"approachImage": "/images/ledger-grid-1.webp",
+				"outcome": "Demo-to-trial conversion rose by a third, and the product team now ships new screens from the same system without a designer in the room.",
+				"outcomeImage": "/images/ledger-grid-2.webp"
+			},
+			{
+				"slug": "kettle-and-co",
+				"title": "Kettle & Co.",
+				"category": "Packaging",
+				"year": "2025",
+				"client": "Kettle & Co. Roasters",
+				"role": "Identity, packaging, signage",
+				"summary": "A bold, honest identity for a roaster obsessed with origin and craft.",
+				"cover": "/images/kettle-cover.webp",
+				"challenge": "A roaster with excellent single-estate coffee and a logo drawn on a napkin in 2014. It needed to grow up without losing its warmth.",
+				"approach": "A stamped wordmark, kraft bags printed in one colour, and an origin card in every bag that tells the estate's story in a hundred words.",
+				"approachImage": "/images/kettle-1.webp",
+				"outcome": "Two new cafes opened under the identity, and wholesale enquiries doubled in the first season.",
+				"outcomeImage": "/images/kettle-2.webp"
+			},
+			{
+				"slug": "monsoon-press",
+				"title": "Monsoon Press",
+				"category": "Editorial",
+				"year": "2024",
+				"client": "Monsoon Press",
+				"role": "Art direction, editorial design",
+				"summary": "A quarterly magazine redesigned to be read slowly, and kept.",
+				"cover": "/images/monsoon-cover.webp",
+				"challenge": "A literary quarterly with loyal readers and a layout that had drifted issue by issue into something nobody recognised.",
+				"approach": "A strict editorial grid, one serif for reading and one sans for wayfinding, and covers built around a single colour per season.",
+				"approachImage": "/images/monsoon-1.webp",
+				"outcome": "Subscriptions grew for the first time in four years, and issue twelve sold out its print run.",
+				"outcomeImage": "/images/monsoon-2.webp"
+			}
+		],
+		"services": [
+			{
+				"title": "Brand identity",
+				"text": "A complete visual identity built from strategy up: logo suite, type and colour systems, and a flexible design language. Includes a full guidelines document so your team can apply it with confidence.",
+				"price": 50000000,
+				"image": "/images/service-identity.webp"
+			},
+			{
+				"title": "Visual design",
+				"text": "Design work that turns your brand into real, usable assets: packaging, web layouts, social templates and marketing collateral, kept coherent at every scale.",
+				"price": 30000000,
+				"image": "/images/service-visual.webp"
+			},
+			{
+				"title": "Brand refresh",
+				"text": "A focused evolution for brands that are close but not quite there. We audit what works, sharpen the rest, and modernise without losing what people already recognise.",
+				"price": 35000000,
+				"image": "/images/service-refresh.webp"
+			},
+			{
+				"title": "Content and voice",
+				"text": "An editorial voice and content strategy that make your brand sound as intentional as it looks: tone guidelines, key messages and a publishing rhythm your team can keep.",
+				"price": 20000000,
+				"image": "/images/service-voice.webp"
+			}
+		],
+		"process": [
+			{
+				"title": "Discovery",
+				"duration": "1–2 weeks",
+				"text": "We get under the skin of your business: stakeholder interviews, an audit of your current brand and a map of the landscape, so we share one picture of where you are and where you want to go."
+			},
+			{
+				"title": "Strategy",
+				"duration": "1 week",
+				"text": "We define your positioning, your messages and the story that sets you apart. It becomes the brief for every creative decision after it."
+			},
+			{
+				"title": "Design",
+				"duration": "2–3 weeks",
+				"text": "We explore directions, refine the details and craft an identity that feels unmistakably yours, from typography and colour to the small moments."
+			},
+			{
+				"title": "Production",
+				"duration": "2–4 weeks",
+				"text": "We bring the work to life across print, packaging and screens, testing every piece in the places it will actually be used."
+			},
+			{
+				"title": "Launch",
+				"duration": "1 week",
+				"text": "Final checks, a clean handover of files and guidelines, and a launch plan so your team can carry the work forward."
+			}
+		],
+		"testimonials": [
+			{
+				"quote": "From day one they understood who we wanted to become. The identity feels bold, calm and completely ours, and it has changed how people remember us.",
+				"name": "Meera Iyer",
+				"role": "Founder, Saltmarsh Botanics"
+			},
+			{
+				"quote": "Every screen they touched came back sharper and more considered. The system gives our product a clarity we could not reach on our own.",
+				"name": "Arjun Rao",
+				"role": "Head of Product, Ledger Grid"
+			},
+			{
+				"quote": "They found the words we had been looking for for years. Everything we publish now sounds like one clear voice.",
+				"name": "Nisha Fernandes",
+				"role": "Editor, Monsoon Press"
+			}
+		],
+		"stats": [
+			{
+				"value": "2016",
+				"label": "Founded"
+			},
+			{
+				"value": "60+",
+				"label": "Brands shaped"
+			},
+			{
+				"value": "4",
+				"label": "Disciplines"
+			},
+			{
+				"value": "12",
+				"label": "Cities served"
+			}
+		],
+		"about": {
+			"lead": "Founder and creative director",
+			"image": "/images/studio.webp",
+			"imageAlt": "Camera lenses on a warm orange table in the studio",
+			"paragraphs": [
+				"Marlowe Studio is a small team of designers and writers in Bengaluru. We work with founders, publishers and cultural institutions who care how their work is read.",
+				"We take on a handful of projects at a time, so the people you meet on the first call are the people who do the work.",
+				"Our best projects start with a good conversation. If you have something worth making, we would like to hear about it."
+			],
+			"experience": [
+				{
+					"period": "2016 — Now",
+					"title": "Marlowe Studio",
+					"place": "Bengaluru"
+				},
+				{
+					"period": "2012 — 2016",
+					"title": "Senior designer, Paper Lantern",
+					"place": "Mumbai"
+				}
+			],
+			"tools": [
+				{
+					"name": "Identity",
+					"tools": "Strategy, naming, type",
+					"note": "Workshops and print tests"
+				},
+				{
+					"name": "Editorial",
+					"tools": "Magazines, books, reports",
+					"note": "From grid to press check"
+				}
+			]
+		},
+		"contact": {
+			"heading": "Great work starts here",
+			"cta": "Have a project in mind?",
+			"replyTime": "Within two working days",
+			"services": [
+				"Brand identity",
+				"Visual design",
+				"Brand refresh",
+				"Content and voice"
+			],
+			"budgets": [
+				"Under ₹3 lakh",
+				"₹3–6 lakh",
+				"₹6 lakh and above"
+			],
+			"thanks": "Thank you. Your message is with us, and we will reply within two working days."
+		},
+		"links": [
+			{
+				"label": "Instagram",
+				"href": "https://instagram.com"
+			},
+			{
+				"label": "LinkedIn",
+				"href": "https://linkedin.com"
+			},
+			{
+				"label": "Behance",
+				"href": "https://behance.net"
+			}
+		]
+	},
+	"faqs": [
+		{
+			"q": "What services do you offer?",
+			"a": "Brand identity, visual design, brand refreshes, and content and voice. Whether you need a full rebrand or help with one part of your presence, we shape a scope that fits."
+		},
+		{
+			"q": "How long does a typical project take?",
+			"a": "Most projects run four to eight weeks. After our first call we share a timeline with milestones, so you always know what comes next."
+		},
+		{
+			"q": "What do you need from me to start?",
+			"a": "A short brief and a kickoff call. We handle the heavy lifting and ask for your input at the moments it moves the work forward."
+		},
+		{
+			"q": "Do you offer support after launch?",
+			"a": "Yes. We offer flexible retainers for ongoing design and iteration, so your brand keeps evolving with your business."
+		},
+		{
+			"q": "How does pricing work?",
+			"a": "We quote a fixed price per project based on scope, split into a deposit and milestone payments. No surprises."
+		}
+	],
+	"posts": [
+		{
+			"slug": "the-art-of-white-space",
+			"title": "The art of white space in modern interfaces",
+			"excerpt": "How negative space shapes the way people read, trust and remember.",
+			"date": "2026-11-02",
+			"image": "/images/post-white-space.webp",
+			"tags": [
+				"Design"
+			],
+			"body": [
+				"White space is not empty. It tells the reader where to look, what belongs together and when to rest.",
+				"The best layouts we have made started by deciding what to leave out. Every element that stays has to earn its place.",
+				"Next time a page feels crowded, try removing one thing before adding anything else."
+			]
+		},
+		{
+			"slug": "a-brand-voice-that-lasts",
+			"title": "Building a brand voice that lasts",
+			"excerpt": "How to define a tone of voice that stays consistent as a team grows.",
+			"date": "2026-11-16",
+			"image": "/images/post-voice.webp",
+			"tags": [
+				"Branding"
+			],
+			"body": [
+				"A voice is a set of decisions, not a list of adjectives. Write down what you would never say, and why.",
+				"Give your team examples, not rules: a good email, a good apology, a good product description.",
+				"Revisit the guide every six months. Voices drift; that is fine, as long as it is on purpose."
+			]
+		},
+		{
+			"slug": "designing-for-performance",
+			"title": "Designing for performance from day one",
+			"excerpt": "Why speed is a design decision long before it is an engineering one.",
+			"date": "2026-11-30",
+			"image": "/images/post-speed.webp",
+			"tags": [
+				"Development"
+			],
+			"body": [
+				"A beautiful page that takes six seconds to load is a page most people never see.",
+				"Choose fewer fonts, smaller images and motion that serves the reading, not the other way round.",
+				"Measure on a cheap phone on a slow network. That is where your next customer is."
+			]
+		}
+	],
+	"pages": [
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"We collect only what you send us through the contact form: your name, email and message. We use it to reply to you and for nothing else.",
+				"We do not sell or share your details. Write to us to have them deleted."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms",
+			"body": [
+				"Every project starts with a written proposal that sets out the scope, the price and the timeline.",
+				"Final files and rights pass to you once the last invoice is paid."
+			]
+		}
+	],
+	"contact": {
+		"email": "hello@marlowe.studio",
+		"phone": "+91 80 4567 8910",
+		"address": "Indiranagar, Bengaluru",
+		"instagram": "marlowestudio"
+	}
+}

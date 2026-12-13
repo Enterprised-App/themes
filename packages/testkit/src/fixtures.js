@@ -157,9 +157,14 @@ export const portfolioFull = () => ({
 		about: { lead: "Independent designer.", image: "/images/about.jpg", imageAlt: "A desk", paragraphs: ["I design identities."], experience: [{ period: "2019 — Now", title: "Independent", place: "Lisbon" }], tools: [{ name: "Identity", tools: "Figma", note: "Marks" }], steps: [{ title: "Brief", text: "A call." }] },
 		contact: { heading: "Say hello.", replyTime: "Two days", cta: "Write to me.", thanks: "Thanks.", services: ["Brand identity", "Packaging"], budgets: ["Under €5k", "€5k+"] },
 		links: [{ label: "Instagram", href: "https://instagram.com" }],
+		heroLines: ["Brands and packaging", "2026"],
+		services: [{ title: "Brand identity", text: "Marks and systems.", price: 500000, image: "/images/s.jpg" }, { title: "Packaging", text: "Boxes and labels." }],
+		process: [{ title: "Listen", duration: "Week 1", text: "A long call." }, { title: "Make", text: "The work." }],
+		testimonials: [{ quote: "Clear and calm.", name: "Ana P.", role: "Founder", image: "/images/t.jpg" }, { quote: "Fast.", name: "Rui M." }],
+		stats: [{ value: "12", label: "Years" }, { value: "60+", label: "Brands" }],
 	},
 	pages: [{ slug: "privacy", title: "Privacy", body: ["We keep your details private."] }, { slug: "terms", title: "Terms", body: ["Projects are agreed in writing."] }],
-	posts: [{ slug: "notes", title: "Why I sketch first", excerpt: "Paper is cheap.", date: "2026-11-20", body: ["Sketch on paper."] }],
+	posts: [{ slug: "notes", title: "Why I sketch first", excerpt: "Paper is cheap.", date: "2026-11-20", tags: ["Process"], body: ["Sketch on paper."] }],
 	contact: { email: "hello@example.com", phone: "+351 912 345 678", address: "Lisbon", instagram: "studio" },
 });
 
@@ -167,7 +172,8 @@ export const portfolioFull = () => ({
 export const portfolioEdge = () => ({
 	name: `Edge & "Quotes" ${HOSTILE}`, tagline: `شuد ${HOSTILE}`, currency: "EUR", kind: "portfolio", products: [],
 	portfolio: {
-		label: HOSTILE, facts: [{ label: HOSTILE, value: HOSTILE }], aboutHeading: HOSTILE, contact: { heading: HOSTILE, services: [HOSTILE], thanks: HOSTILE },
+		label: HOSTILE, facts: [{ label: HOSTILE, value: HOSTILE }], aboutHeading: HOSTILE, aboutText: `*${HOSTILE}*`, contact: { heading: HOSTILE, services: [HOSTILE], thanks: HOSTILE },
+		heroLines: [HOSTILE, HOSTILE], services: [{ title: HOSTILE, text: HOSTILE, price: 0 }], process: [{ title: HOSTILE, duration: HOSTILE, text: HOSTILE }], testimonials: [{ quote: HOSTILE, name: HOSTILE, role: HOSTILE }], stats: [{ value: HOSTILE, label: HOSTILE }],
 		projects: [{ slug: "xss", title: `Work ${HOSTILE}`, category: HOSTILE, summary: `<img src=x onerror=alert(1)>`, cover: "/images/c.jpg", challenge: HOSTILE }, project("Supercalifragilisticexpialidocious".repeat(4))],
 	},
 	contact: { email: HOSTILE, phone: HOSTILE },

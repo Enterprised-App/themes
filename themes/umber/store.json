@@ -1,0 +1,140 @@
+{
+	"name": "Ira Sen",
+	"tagline": "Branding Portfolio",
+	"intro": "An independent brand design practice. Working worldwide, remotely and on site.",
+	"currency": "INR",
+	"kind": "portfolio",
+	"products": [],
+	"portfolio": {
+		"role": "Brand Designer",
+		"label": "Identity systems, packaging & art direction",
+		"heroLines": ["Identity systems, packaging & art direction", "2026 Edition"],
+		"workIntro": "Identity systems, packaging and art direction for makers, hospitality and culture.",
+		"aboutText": "I’m Ira, an independent brand designer shaping identity systems, packaging and art direction for makers, hospitality and culture. *Six years, twenty-four brands,* and one conviction: a brand is only finished when it can be held.",
+		"stats": [
+			{ "value": "24", "label": "Brands built" },
+			{ "value": "06", "label": "Years independent" },
+			{ "value": "11", "label": "Countries shipped to" }
+		],
+		"projects": [
+			{
+				"slug": "ironbark-and-co",
+				"title": "Ironbark & Co.",
+				"category": "Identity System",
+				"year": "2026",
+				"client": "Hardware",
+				"role": "Identity, signage, packaging",
+				"summary": "A century-old ironmonger, re-set for its second century: identity, signage and packaging for a family hardware store.",
+				"cover": "/images/ironbark-cover.webp",
+				"challenge": "Three generations of signage, six different logos and an online shop that looked nothing like the store. Regulars knew where to go; nobody else could find it.",
+				"approach": "One serif wordmark redrawn from the original shop sign, a two-colour palette of iron black and kraft, and packaging built from brown paper and a single rubber stamp.",
+				"approachImage": "/images/ironbark-1.webp",
+				"outcome": "The new shopfront opened in March. Online orders tripled in the first quarter, and the stamp now lives on the counter for customers to use.",
+				"outcomeImage": "/images/ironbark-2.webp"
+			},
+			{
+				"slug": "kumo-ceramics",
+				"title": "Kumo Ceramics",
+				"category": "Packaging",
+				"year": "2025",
+				"client": "Stoneware studio",
+				"role": "Packaging, identity",
+				"summary": "Packaging for a stoneware studio, designed so every bowl arrives as carefully as it left the kiln.",
+				"cover": "/images/kumo-cover.webp",
+				"challenge": "Hand-thrown bowls were arriving chipped in plastic bubble wrap, and the unboxing said nothing about the hours behind each piece.",
+				"approach": "A moulded pulp tray that cradles each bowl, closed with a single oxblood band carrying the lowercase wordmark.",
+				"approachImage": "/images/kumo-1.webp",
+				"outcome": "Breakages fell to almost none, and the band became the studio's most shared photo on Instagram.",
+				"outcomeImage": "/images/kumo-2.webp"
+			},
+			{
+				"slug": "rasa-tea",
+				"title": "Rasa Tea",
+				"category": "Packaging & Identity",
+				"year": "2025",
+				"client": "Tea house",
+				"role": "Identity, packaging, art direction",
+				"summary": "A quiet, letter-spaced identity for a Darjeeling tea house that sells by the gram.",
+				"cover": "/images/rasa-cover.webp",
+				"challenge": "Exceptional single-estate tea sold in tins that looked like every airport gift shop.",
+				"approach": "Deep green paper bags, one spaced wordmark and a hand-numbered batch label, so each bag feels like a letter from the estate.",
+				"approachImage": "/images/rasa-1.webp",
+				"outcome": "Rasa now ships to nine countries, and the bag design is stocked by two concept stores in Tokyo.",
+				"outcomeImage": "/images/rasa-2.webp"
+			},
+			{
+				"slug": "paper-mill",
+				"title": "Paper Mill",
+				"category": "Art Direction",
+				"year": "2024",
+				"client": "Handmade paper",
+				"role": "Art direction, photography, catalogue",
+				"summary": "Art direction and a catalogue for a mill that still makes paper by hand from cotton rag.",
+				"cover": "/images/paper-cover.webp",
+				"challenge": "Designers loved the paper in person, but photos online made every sheet look the same flat white.",
+				"approach": "Raking light, deckled edges in every frame and a catalogue printed on the mill's own stock, so the texture does the selling.",
+				"approachImage": "/images/paper-1.webp",
+				"outcome": "Sample requests from studios doubled, and the catalogue itself sold out as an object.",
+				"outcomeImage": "/images/paper-2.webp"
+			}
+		],
+		"process": [
+			{ "title": "Listen", "duration": "Week 1", "text": "A long conversation, a visit if I can, and a short written brief we both sign off." },
+			{ "title": "Sketch", "duration": "Weeks 2–3", "text": "Pencil first, then two or three directions, each shown on real objects, not slides." },
+			{ "title": "Make", "duration": "Weeks 4–6", "text": "One direction, refined to the last detail and tested in print at actual size." },
+			{ "title": "Hand over", "duration": "Week 7", "text": "Files, a simple guide and a call with whoever will use the brand every day." }
+		],
+		"testimonials": [
+			{ "quote": "Ira found the voice of a shop my grandfather opened, and gave it back to us in a way our customers instantly understood.", "name": "Vikram Mehta", "role": "Ironbark & Co." },
+			{ "quote": "Every box we send now feels like a small gift. It changed how people talk about our work.", "name": "Aiko Tan", "role": "Kumo Ceramics" }
+		],
+		"about": {
+			"lead": "Independent brand designer",
+			"image": "/images/portrait.webp",
+			"imageAlt": "A black and white portrait of Ira",
+			"paragraphs": [
+				"I work alone, by choice, with a small circle of printers, photographers and writers I trust.",
+				"Most of my clients make something you can hold: food, ceramics, paper, tools. I like brands that have to survive a shelf, a shop window and a delivery van.",
+				"I take on four or five projects a year, so each one gets my full attention."
+			],
+			"experience": [
+				{ "period": "2020 — Now", "title": "Independent practice", "place": "Kolkata and worldwide" },
+				{ "period": "2016 — 2020", "title": "Senior designer, Fieldwork Studio", "place": "Mumbai" }
+			],
+			"tools": [
+				{ "name": "Identity", "tools": "Wordmarks, systems, guidelines", "note": "Drawn by hand first" },
+				{ "name": "Packaging", "tools": "Structure, print, finishing", "note": "Tested at actual size" },
+				{ "name": "Art direction", "tools": "Photography, catalogues", "note": "On set and on press" }
+			]
+		},
+		"contact": {
+			"heading": "Have a story worth telling?",
+			"cta": "Commissions, collaborations & kind words",
+			"replyTime": "Within three working days",
+			"services": ["Identity system", "Packaging", "Art direction", "Something else"],
+			"budgets": ["Under ₹2 lakh", "₹2–5 lakh", "₹5 lakh and above"],
+			"thanks": "Thank you. Your note is with me, and I will reply within three working days."
+		},
+		"links": [
+			{ "label": "Instagram", "href": "https://instagram.com" },
+			{ "label": "Behance", "href": "https://behance.net" },
+			{ "label": "LinkedIn", "href": "https://linkedin.com" },
+			{ "label": "Are.na", "href": "https://are.na" }
+		]
+	},
+	"posts": [
+		{ "slug": "a-brand-you-can-hold", "title": "A brand you can hold", "excerpt": "Why I test every identity at actual size, on real paper, before anyone sees a screen.", "date": "2026-11-24", "image": "/images/note-1.webp", "tags": ["Process"], "body": ["Screens flatter everything. A logo that sings at 400% on a monitor can disappear on a 6 cm label.", "So every direction I show is printed, cut and stuck onto the real object: a bag, a box, a business card.", "Clients decide faster, and the brand that wins is the one that works in their hands."] },
+		{ "slug": "five-colours-is-too-many", "title": "Five colours is too many", "excerpt": "Small brands need fewer colours than they think. Here is how I choose two.", "date": "2026-10-30", "image": "/images/note-2.webp", "tags": ["Colour"], "body": ["Every extra colour is another plate on press, another decision for your team and another way to look inconsistent.", "Start with the material: kraft, cotton rag, stoneware. Then choose one ink that sits well on it.", "Add a second only when you can say exactly what it is for."] },
+		{ "slug": "packaging-is-a-letter", "title": "Packaging is a letter", "excerpt": "The best boxes read like a note from the maker. Some ideas for writing yours.", "date": "2026-09-18", "image": "/images/note-3.webp", "tags": ["Packaging"], "body": ["Nobody reads a box the way they read a website. They read it slowly, at a table, often twice.", "Use that. A batch number written by hand, a line about the person who made it, a reason to keep the box.", "The cheapest upgrade in packaging is almost always a better sentence."] }
+	],
+	"pages": [
+		{ "slug": "privacy", "title": "Privacy policy", "body": ["I collect only what you send through the contact form: your name, email and message, to reply to you.", "I never sell or share your details. Write to me to have them deleted."] },
+		{ "slug": "terms", "title": "Terms", "body": ["Every project begins with a written proposal setting out scope, fee and timeline.", "Rights to the final work pass to you once the last invoice is paid."] }
+	],
+	"contact": {
+		"email": "hello@irasen.studio",
+		"phone": "+91 98300 12345",
+		"address": "Ballygunge, Kolkata",
+		"instagram": "irasen.studio"
+	}
+}

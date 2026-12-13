@@ -14,7 +14,7 @@ export type Product = {
 };
 /** html: set for pages written in the admin's editor; shown instead of body. */
 export type Page = { slug: string; title: string; body: string[]; html?: string; /** From the admin's editor. The Manual theme uses the first tag as the sidebar group. */ tags?: string[]; description?: string };
-export type Post = { slug: string; title: string; excerpt: string; date: string; image?: string; body: string[]; /** Product ids to link at the end. */ products?: string[] };
+export type Post = { slug: string; title: string; excerpt: string; date: string; image?: string; body: string[]; /** Product ids to link at the end. */ products?: string[]; /** Topic labels; themes may show the first, e.g. "Design". */ tags?: string[] };
 export type CartStyle = "drawer" | "page";
 /** A service a leads website sells, with its own page at /<slug> and one per city at /<slug>/<city>. */
 export type LeadService = { slug: string; name: string; text?: string };
@@ -38,6 +38,11 @@ export type PortfolioConfig = {
 	about?: { lead?: string; image?: string; imageAlt?: string; paragraphs?: string[]; experience?: { period: string; title: string; place?: string }[]; tools?: { name: string; tools: string; note?: string }[]; steps?: { title: string; text: string }[] };
 	contact?: { heading?: string; replyTime?: string; services?: string[]; budgets?: string[]; cta?: string; thanks?: string };
 	/** Social links in the footer. */ links?: { label: string; href: string }[];
+	/** Short lines under the hero, e.g. "Designed to endure.". */ heroLines?: string[];
+	/** What the studio offers. price is a starting price in minor units (paise, cents), shown with money(). */ services?: { title: string; text: string; price?: number; image?: string }[];
+	/** How a project runs, step by step. */ process?: { title: string; duration?: string; text: string }[];
+	/** Kind words from clients. */ testimonials?: { quote: string; name: string; role?: string; image?: string }[];
+	/** Big numbers, e.g. { value: "24", label: "Brands built" }. */ stats?: { value: string; label: string }[];
 };
 
 export type StoreData = {
