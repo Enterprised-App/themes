@@ -189,5 +189,41 @@
 		],
 		"preview": "https://keyforce.enterprised.app",
 		"kind": "leads"
+	},
+	{
+		"id": "wharf",
+		"name": "Wharf",
+		"description": "A wholesale supplier's catalogue on warm paper: products grouped by line with pack sizes, a wholesale page and buyer questions. For spices, grains, coffee or any bulk trade.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://wharf.enterprised.app"
+	},
+	{
+		"id": "cacao",
+		"name": "Cacao",
+		"description": "A bright product-first shop with a notice bar, category tabs and pack sizes picked on the card. For chocolate, coffee, tea and packaged food.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://cacao.enterprised.app"
+	},
+	{
+		"id": "ghani",
+		"name": "Ghani",
+		"description": "A quiet, square-cornered storefront with a split hero, how it works and a wholesale band. For oils, staples and made-to-order goods.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://ghani.enterprised.app"
+	},
+	{
+		"id": "comb",
+		"name": "Comb",
+		"description": "A field-guide shop with a huge headline, bright colour cards by origin and jar sizes. For honey and other single-origin produce.",
+		"files": [
+			"store.json"
+		],
+		"preview": "https://comb.enterprised.app"
 	}
 ]

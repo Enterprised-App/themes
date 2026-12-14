@@ -1,0 +1,171 @@
+{
+	"name": "Comb & Origin",
+	"tagline": "A field guide to India's raw honeys.",
+	"intro": "Every jar is named for where the bees foraged.",
+	"currency": "INR",
+	"contact": {
+		"email": "hello@example.com"
+	},
+	"products": [
+		{
+			"id": "forest",
+			"name": "Mangrove Forest Honey",
+			"price": 42000,
+			"image": "/art/mangrove.svg",
+			"category": "Sundarbans",
+			"badge": "Wild · dark",
+			"option": "250 g",
+			"description": "Deep and a little salty."
+		},
+		{
+			"id": "forest-1kg",
+			"name": "Mangrove Forest Honey",
+			"price": 126000,
+			"image": "/art/mangrove.svg",
+			"variantOf": "forest",
+			"option": "1 kg"
+		},
+		{
+			"id": "jamun",
+			"name": "Jamun Blossom Honey",
+			"price": 34000,
+			"image": "/art/jamun.svg",
+			"category": "Western Ghats",
+			"badge": "Single bloom",
+			"option": "250 g",
+			"description": "Tart, with a mild bitterness."
+		},
+		{
+			"id": "jamun-1kg",
+			"name": "Jamun Blossom Honey",
+			"price": 102000,
+			"image": "/art/jamun.svg",
+			"variantOf": "jamun",
+			"option": "1 kg"
+		},
+		{
+			"id": "eucalyptus",
+			"name": "Eucalyptus Honey",
+			"price": 31000,
+			"image": "/art/eucalyptus.svg",
+			"category": "Nilgiris",
+			"badge": "Single bloom",
+			"option": "250 g",
+			"description": "Cool and herbal."
+		},
+		{
+			"id": "eucalyptus-1kg",
+			"name": "Eucalyptus Honey",
+			"price": 93000,
+			"image": "/art/eucalyptus.svg",
+			"variantOf": "eucalyptus",
+			"option": "1 kg"
+		},
+		{
+			"id": "litchi",
+			"name": "Litchi Blossom Honey",
+			"price": 33000,
+			"image": "/art/litchi.svg",
+			"category": "Muzaffarpur",
+			"badge": "Single bloom",
+			"option": "250 g",
+			"description": "Light and floral."
+		},
+		{
+			"id": "litchi-1kg",
+			"name": "Litchi Blossom Honey",
+			"price": 99000,
+			"image": "/art/litchi.svg",
+			"variantOf": "litchi",
+			"option": "1 kg"
+		},
+		{
+			"id": "multiflora",
+			"name": "Hill Multiflora Honey",
+			"price": 29000,
+			"image": "/art/multiflora.svg",
+			"category": "Nilgiris",
+			"badge": "Multiflora",
+			"option": "250 g",
+			"description": "Rounded and mellow."
+		},
+		{
+			"id": "multiflora-1kg",
+			"name": "Hill Multiflora Honey",
+			"price": 87000,
+			"image": "/art/multiflora.svg",
+			"variantOf": "multiflora",
+			"option": "1 kg"
+		},
+		{
+			"id": "mustard",
+			"name": "Mustard Blossom Honey",
+			"price": 27000,
+			"image": "/art/mustardh.svg",
+			"category": "Muzaffarpur",
+			"badge": "Creams naturally",
+			"option": "250 g",
+			"description": "Sets thick and pale."
+		},
+		{
+			"id": "mustard-1kg",
+			"name": "Mustard Blossom Honey",
+			"price": 81000,
+			"image": "/art/mustardh.svg",
+			"variantOf": "mustard",
+			"option": "1 kg"
+		}
+	],
+	"highlights": [
+		{
+			"title": "Sundarbans",
+			"text": "Mangrove delta in West Bengal. Honey gathered from forest hives."
+		},
+		{
+			"title": "Western Ghats",
+			"text": "Forest and orchard blooms along the southern hills."
+		},
+		{
+			"title": "Nilgiris",
+			"text": "High hills of Tamil Nadu, with eucalyptus and wild flowers."
+		},
+		{
+			"title": "Muzaffarpur",
+			"text": "Orchards and fields of north Bihar."
+		}
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Comb & Origin sells honey by where it was gathered. Replace this with the beekeepers and collectors you buy from."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Refunds and cancellation",
+			"body": [
+				"Cancel any time before your order ships for a full refund.",
+				"If something arrives damaged or wrong, send us a photo within 7 days and we will replace it or refund you.",
+				"Refunds go back to the original payment method, usually in 5 to 7 working days."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Comb & Origin collects only what is needed to deliver your order: name, phone, email and address. We do not sell your details.",
+				"Our payment provider handles payments. We never see or store your card or UPI details."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms and conditions",
+			"body": [
+				"The price you pay is the one shown at checkout.",
+				"Orders are accepted when payment is confirmed. If an item is unavailable, we refund you in full."
+			]
+		}
+	]
+}

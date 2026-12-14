@@ -12,6 +12,10 @@ Storefront themes for [Enterprised](https://enterprised.app). Every theme takes 
 | Halo | https://halo.enterprised.app |
 | Linen | https://linen.enterprised.app |
 | Scoop | https://scoop.enterprised.app |
+| Wharf | https://wharf.enterprised.app |
+| Cacao | https://cacao.enterprised.app |
+| Ghani | https://ghani.enterprised.app |
+| Comb | https://comb.enterprised.app |
 | Orbit | https://orbit.enterprised.app |
 | Tanya (portfolio) | https://tanya.enterprised.app |
 | Shipfolio (portfolio) | https://shipfolio.enterprised.app |
