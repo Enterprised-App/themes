@@ -2,6 +2,7 @@
 import { isRouteErrorResponse, Link, Outlet } from "react-router";
 import { money, productHref, rootLoader, StoreDocument, StoreFooter, useCart, useCartDrawer, type StoreData } from "@enterprised/commerce";
 import type { Route } from "./+types/root";
+import { Search } from "./components/search";
 import css from "./theme.css?url";
 
 export const links: Route.LinksFunction = () => [{ rel: "stylesheet", href: css }];
@@ -25,13 +26,29 @@ function Shell({ store, children }: { store: StoreData; children: React.ReactNod
 }
 
 function Header({ store }: { store: StoreData }) {
+	const page = (slug: string) => store.pages?.find((p) => p.slug === slug);
+	const others: [string, string][] = [
+		...(store.posts?.length ? [["Blog", "/blog"] as [string, string]] : []),
+		...["about", "returns", "contact"].flatMap((slug) => (page(slug) ? [[page(slug)!.title, `/pages/${slug}`] as [string, string]] : [])),
+	];
 	return (
 		<>
 			{store.intro && <p className="notice">{store.intro}</p>}
 			<div className="topbar">
 				<header className="header">
 					<Link className="brand" to="/">{store.name}</Link>
-					<nav className="nav links" aria-label="Store"><Link to="/">Products</Link><Link to="/track">Track</Link>{store.pages?.some((p) => p.slug === "contact") && <Link to="/pages/contact">Contact</Link>}</nav>
+					<nav className="nav links" aria-label="Store">
+						<Link to="/">Products</Link>
+						<Link to="/track">Track</Link>
+						{page("contact") && <Link to="/pages/contact">Contact</Link>}
+						{others.length > 0 && (
+							<div className="menu">
+								<button type="button" aria-haspopup="true">Others</button>
+								<ul>{others.map(([label, to]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul>
+							</div>
+						)}
+					</nav>
+					<Search />
 					<CartButton />
 				</header>
 			</div>

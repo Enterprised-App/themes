@@ -15,7 +15,17 @@
 			"category": "Single origin",
 			"badge": "Single origin",
 			"option": "70g",
-			"description": "Cacao from one district, two ingredients: beans and sugar."
+			"description": "Cacao from one district, two ingredients: beans and sugar.",
+			"details": [
+				{
+					"title": "Tasting notes",
+					"body": "Raisin, Honey, Roasted nuts"
+				},
+				{
+					"title": "Process",
+					"body": "Stone ground, then aged before tempering."
+				}
+			]
 		},
 		{
 			"id": "idukki-72-3 bars",
@@ -33,7 +43,17 @@
 			"category": "Single origin",
 			"badge": "Single origin",
 			"option": "70g",
-			"description": "Fruity and bright."
+			"description": "Fruity and bright.",
+			"details": [
+				{
+					"title": "Tasting notes",
+					"body": "Citrus, Red berry, Caramel"
+				},
+				{
+					"title": "Process",
+					"body": "A lighter roast keeps the fruit."
+				}
+			]
 		},
 		{
 			"id": "godavari-65-3 bars",
@@ -51,7 +71,17 @@
 			"category": "Everyday bars",
 			"badge": "Blend",
 			"option": "70g",
-			"description": "Sweetened with jaggery."
+			"description": "Sweetened with jaggery.",
+			"details": [
+				{
+					"title": "Tasting notes",
+					"body": "Toffee, Jaggery, Spice"
+				},
+				{
+					"title": "Process",
+					"body": "Ground with jaggery instead of refined sugar."
+				}
+			]
 		},
 		{
 			"id": "jaggery-3 bars",
@@ -69,7 +99,17 @@
 			"category": "Everyday bars",
 			"badge": "Blend",
 			"option": "70g",
-			"description": "Creamy, dairy-free."
+			"description": "Creamy, dairy-free.",
+			"details": [
+				{
+					"title": "Tasting notes",
+					"body": "Caramel, Cashew, Cream"
+				},
+				{
+					"title": "Process",
+					"body": "Cashew stands in for dairy."
+				}
+			]
 		},
 		{
 			"id": "coffee",
@@ -79,7 +119,17 @@
 			"category": "Everyday bars",
 			"badge": "Blend",
 			"option": "70g",
-			"description": "Dark chocolate with roasted coffee."
+			"description": "Dark chocolate with roasted coffee.",
+			"details": [
+				{
+					"title": "Tasting notes",
+					"body": "Coffee, Cocoa, Crunch"
+				},
+				{
+					"title": "Process",
+					"body": "Roasted coffee is folded in at tempering."
+				}
+			]
 		},
 		{
 			"id": "drinking",
@@ -88,7 +138,17 @@
 			"image": "/art/drink.svg",
 			"category": "For the cup",
 			"badge": "Single origin",
-			"description": "Grated chocolate for hot milk."
+			"description": "Grated chocolate for hot milk.",
+			"details": [
+				{
+					"title": "Tasting notes",
+					"body": "Cocoa, Malt, Toffee"
+				},
+				{
+					"title": "Process",
+					"body": "Grated from the same chocolate as the bars."
+				}
+			]
 		},
 		{
 			"id": "nibs",
@@ -97,7 +157,17 @@
 			"image": "/art/nibs.svg",
 			"category": "For the cup",
 			"badge": "Single origin",
-			"description": "Crunchy, unsweetened."
+			"description": "Crunchy, unsweetened.",
+			"details": [
+				{
+					"title": "Tasting notes",
+					"body": "Bitter cocoa, Nutty, Crunch"
+				},
+				{
+					"title": "Process",
+					"body": "Roasted, cracked and winnowed."
+				}
+			]
 		}
 	],
 	"highlights": [
@@ -152,6 +222,111 @@
 			"body": [
 				"The price you pay is the one shown at checkout.",
 				"Orders are accepted when payment is confirmed. If an item is unavailable, we refund you in full."
+			]
+		}
+	],
+	"posts": [
+		{
+			"slug": "how-to-taste-dark-chocolate",
+			"title": "How to taste dark chocolate",
+			"excerpt": "Five steps that show you what is in the bar.",
+			"date": "2026-12-10",
+			"image": "/art/idukki.svg",
+			"body": [
+				"Let the square come to room temperature. Cold chocolate hides most of its flavour.",
+				"Look for an even shine and listen for a clean snap. Both point to good tempering.",
+				"Put it on your tongue and wait before chewing. As it melts, flavours arrive in turn: sweetness first, then fruit, nuts or spice.",
+				"Notice what stays after it is gone. A long, pleasant finish is what you are looking for.",
+				"Drink plain water between two bars so the first does not colour the second."
+			],
+			"products": [
+				"idukki-72",
+				"godavari-65"
+			]
+		},
+		{
+			"slug": "what-bean-to-bar-means",
+			"title": "What bean to bar means",
+			"excerpt": "One maker takes the cacao all the way to the wrapped bar.",
+			"date": "2026-12-03",
+			"image": "/art/godavari.svg",
+			"body": [
+				"Bean to bar means the chocolate maker starts with dried cacao beans, not with ready-made chocolate.",
+				"The maker sorts and roasts the beans, cracks them, removes the husk, grinds the nibs with sugar and tempers the result.",
+				"Each step changes the flavour. Roast longer and you lose fruit. Grind less and the texture turns rustic.",
+				"Ask any brand where its beans come from and who roasted them. A bean-to-bar maker can answer both."
+			],
+			"products": [
+				"godavari-65",
+				"nibs"
+			]
+		},
+		{
+			"slug": "why-chocolate-turns-white",
+			"title": "Why chocolate turns white",
+			"excerpt": "The pale film is called bloom. It is safe to eat.",
+			"date": "2026-11-25",
+			"image": "/art/milk.svg",
+			"body": [
+				"A white or grey film on a bar is usually bloom. It is cocoa butter or sugar that has moved to the surface.",
+				"Fat bloom comes from warmth. Sugar bloom comes from moisture, often after a bar has been in the fridge.",
+				"The bar is safe to eat, though the texture may be grainy. It also works well for drinking chocolate or baking.",
+				"Store bars in a cool, dry, dark cupboard, well away from anything with a strong smell."
+			],
+			"products": [
+				"milk",
+				"jaggery"
+			]
+		},
+		{
+			"slug": "drinking-chocolate-at-home",
+			"title": "Drinking chocolate at home",
+			"excerpt": "A thick cup in five minutes.",
+			"date": "2026-11-18",
+			"image": "/art/drink.svg",
+			"body": [
+				"Warm 150 ml of milk until small bubbles form at the edge. Do not let it boil.",
+				"Take it off the heat and add 30 g of grated drinking chocolate.",
+				"Whisk for a full minute until smooth and a little frothy.",
+				"For a thicker cup, return it to a low flame and keep whisking for one more minute. Oat or almond milk works too."
+			],
+			"products": [
+				"drinking"
+			]
+		},
+		{
+			"slug": "five-ways-to-use-cacao-nibs",
+			"title": "Five ways to use cacao nibs",
+			"excerpt": "Crunch and cocoa without the sugar.",
+			"date": "2026-11-11",
+			"image": "/art/nibs.svg",
+			"body": [
+				"Scatter them over curd or porridge in the morning.",
+				"Fold them into cookie dough in place of some of the chocolate chips.",
+				"Press them onto the top of a warm ganache tart.",
+				"Toss a spoonful into a fruit salad with a little honey.",
+				"Grind a few with your coffee beans for a deeper cup."
+			],
+			"products": [
+				"nibs",
+				"coffee"
+			]
+		},
+		{
+			"slug": "chocolate-in-indian-summers",
+			"title": "Sending chocolate in an Indian summer",
+			"excerpt": "How to keep bars whole on the way to you.",
+			"date": "2026-11-04",
+			"image": "/art/coffee.svg",
+			"body": [
+				"Chocolate softens in the low thirties, which much of India passes for months at a time.",
+				"Order early in the week so a parcel does not sit in a warehouse over the weekend.",
+				"Choose an address where someone can take the parcel in straight away.",
+				"If a bar arrives soft, leave it flat in a cool place to set. Do not put it straight in the freezer."
+			],
+			"products": [
+				"coffee",
+				"idukki-72"
 			]
 		}
 	]
