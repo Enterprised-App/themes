@@ -1,0 +1,158 @@
+{
+	"name": "Cacao Ledger",
+	"tagline": "Small-batch chocolate, made from the bean.",
+	"intro": "We temper to order in small batches. Delivery takes a few extra days in summer.",
+	"currency": "INR",
+	"contact": {
+		"email": "hello@example.com"
+	},
+	"products": [
+		{
+			"id": "idukki-72",
+			"name": "Idukki 72% Dark",
+			"price": 32000,
+			"image": "/art/idukki.svg",
+			"category": "Single origin",
+			"badge": "Single origin",
+			"option": "70g",
+			"description": "Cacao from one district, two ingredients: beans and sugar."
+		},
+		{
+			"id": "idukki-72-3 bars",
+			"name": "Idukki 72% Dark",
+			"price": 90000,
+			"image": "/art/idukki.svg",
+			"variantOf": "idukki-72",
+			"option": "3 bars"
+		},
+		{
+			"id": "godavari-65",
+			"name": "Godavari 65% Dark",
+			"price": 30000,
+			"image": "/art/godavari.svg",
+			"category": "Single origin",
+			"badge": "Single origin",
+			"option": "70g",
+			"description": "Fruity and bright."
+		},
+		{
+			"id": "godavari-65-3 bars",
+			"name": "Godavari 65% Dark",
+			"price": 84000,
+			"image": "/art/godavari.svg",
+			"variantOf": "godavari-65",
+			"option": "3 bars"
+		},
+		{
+			"id": "jaggery",
+			"name": "Jaggery 60%",
+			"price": 28000,
+			"image": "/art/jaggery.svg",
+			"category": "Everyday bars",
+			"badge": "Blend",
+			"option": "70g",
+			"description": "Sweetened with jaggery."
+		},
+		{
+			"id": "jaggery-3 bars",
+			"name": "Jaggery 60%",
+			"price": 78000,
+			"image": "/art/jaggery.svg",
+			"variantOf": "jaggery",
+			"option": "3 bars"
+		},
+		{
+			"id": "milk",
+			"name": "Cashew Milk 50%",
+			"price": 29000,
+			"image": "/art/milk.svg",
+			"category": "Everyday bars",
+			"badge": "Blend",
+			"option": "70g",
+			"description": "Creamy, dairy-free."
+		},
+		{
+			"id": "coffee",
+			"name": "Coffee Crunch",
+			"price": 33000,
+			"image": "/art/coffee.svg",
+			"category": "Everyday bars",
+			"badge": "Blend",
+			"option": "70g",
+			"description": "Dark chocolate with roasted coffee."
+		},
+		{
+			"id": "drinking",
+			"name": "Drinking Chocolate",
+			"price": 45000,
+			"image": "/art/drink.svg",
+			"category": "For the cup",
+			"badge": "Single origin",
+			"description": "Grated chocolate for hot milk."
+		},
+		{
+			"id": "nibs",
+			"name": "Roasted Cacao Nibs",
+			"price": 26000,
+			"image": "/art/nibs.svg",
+			"category": "For the cup",
+			"badge": "Single origin",
+			"description": "Crunchy, unsweetened."
+		}
+	],
+	"highlights": [
+		{
+			"title": "Bean to bar",
+			"text": "We roast, grind and temper ourselves."
+		},
+		{
+			"title": "Short ingredient lists",
+			"text": "Read the back of the bar."
+		},
+		{
+			"title": "Heat-safe packing",
+			"text": "Insulated liners in warm months."
+		}
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "Why we make it this way",
+			"body": [
+				"Cacao Ledger makes chocolate in small batches. Replace this with your story: where your beans come from and who makes the bars."
+			]
+		},
+		{
+			"slug": "contact",
+			"title": "Contact",
+			"body": [
+				"Email hello@example.com. We reply on working days."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Refunds and cancellation",
+			"body": [
+				"Cancel any time before your order ships for a full refund.",
+				"If something arrives damaged or wrong, send us a photo within 7 days and we will replace it or refund you.",
+				"Refunds go back to the original payment method, usually in 5 to 7 working days."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Cacao Ledger collects only what is needed to deliver your order: name, phone, email and address. We do not sell your details.",
+				"Our payment provider handles payments. We never see or store your card or UPI details."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms and conditions",
+			"body": [
+				"The price you pay is the one shown at checkout.",
+				"Orders are accepted when payment is confirmed. If an item is unavailable, we refund you in full."
+			]
+		}
+	]
+}

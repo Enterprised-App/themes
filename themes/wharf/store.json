@@ -1,0 +1,159 @@
+{
+	"name": "Spice Wharf",
+	"tagline": "Whole and ground Indian spices, wholesale and export.",
+	"intro": "Sample lots from 1 kg, trade packs up to a sack. For restaurants, blenders, retailers and importers who want to know what they are buying.",
+	"currency": "INR",
+	"contact": {
+		"email": "trade@example.com"
+	},
+	"products": [
+		{
+			"id": "pepper-bold",
+			"name": "Malabar Black Pepper, Bold",
+			"price": 79000,
+			"image": "/art/pepper.svg",
+			"category": "Whole spices",
+			"badge": "Commercial",
+			"option": "1 kg",
+			"description": "Machine-cleaned bold berries for grinding and table use."
+		},
+		{
+			"id": "cardamom-8mm",
+			"name": "Green Cardamom 8 mm",
+			"price": 310000,
+			"image": "/art/cardamom.svg",
+			"category": "Whole spices",
+			"badge": "Premium",
+			"option": "1 kg",
+			"description": "Sorted by size, packed to keep colour and aroma."
+		},
+		{
+			"id": "cumin",
+			"name": "Cumin Seed",
+			"price": 46000,
+			"image": "/art/cumin.svg",
+			"category": "Whole spices",
+			"badge": "Commercial",
+			"option": "1 kg",
+			"description": "Sortex-cleaned whole cumin."
+		},
+		{
+			"id": "clove",
+			"name": "Hand-picked Cloves",
+			"price": 112000,
+			"image": "/art/clove.svg",
+			"category": "Whole spices",
+			"badge": "Premium",
+			"option": "1 kg",
+			"description": "Full heads, low stem content."
+		},
+		{
+			"id": "turmeric",
+			"name": "Turmeric Powder",
+			"price": 24000,
+			"image": "/art/turmeric.svg",
+			"category": "Ground spices",
+			"badge": "Commercial",
+			"option": "1 kg",
+			"description": "Stone-ground from dried fingers."
+		},
+		{
+			"id": "chilli",
+			"name": "Red Chilli Powder",
+			"price": 38000,
+			"image": "/art/chilli.svg",
+			"category": "Ground spices",
+			"badge": "Commercial",
+			"option": "1 kg",
+			"description": "Medium heat, deep colour."
+		},
+		{
+			"id": "coriander",
+			"name": "Coriander Powder",
+			"price": 21000,
+			"image": "/art/coriander.svg",
+			"category": "Ground spices",
+			"badge": "Commercial",
+			"option": "1 kg",
+			"description": "Milled in small lots."
+		},
+		{
+			"id": "garam",
+			"name": "Garam Masala Blend",
+			"price": 64000,
+			"image": "/art/garam.svg",
+			"category": "Ground spices",
+			"badge": "Blend",
+			"option": "1 kg",
+			"description": "A house blend for kitchens that want the same taste every time."
+		}
+	],
+	"highlights": [
+		{
+			"title": "Sample before you commit",
+			"text": "Start with a 1 kg lot and test it in your own kitchen or line."
+		},
+		{
+			"title": "Lot details",
+			"text": "Ask for the crop month, grade and packing date of the lot you are buying."
+		},
+		{
+			"title": "Packed for the trip",
+			"text": "Lined bags and cartons, sized for courier or freight."
+		}
+	],
+	"faqs": [
+		{
+			"q": "What is the smallest order?",
+			"a": "One pack of any product. Trade pricing applies to larger quantities."
+		},
+		{
+			"q": "Do you export?",
+			"a": "Write to us with the product, quantity and destination port."
+		}
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Spice Wharf supplies spices to businesses. Replace this with where you source, who you supply and why buyers stay."
+			]
+		},
+		{
+			"slug": "wholesale",
+			"title": "Wholesale",
+			"body": [
+				"Sample: 1 kg of any product, at the listed price.",
+				"Trade: 25 kg and above per product. Write to us for a quote.",
+				"Sack and container quantities: tell us grade, packing and delivery point.",
+				"Email trade@example.com with your requirement."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Refunds and cancellation",
+			"body": [
+				"Cancel any time before your order ships for a full refund.",
+				"If something arrives damaged or wrong, send us a photo within 7 days and we will replace it or refund you.",
+				"Refunds go back to the original payment method, usually in 5 to 7 working days."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Spice Wharf collects only what is needed to deliver your order: name, phone, email and address. We do not sell your details.",
+				"Our payment provider handles payments. We never see or store your card or UPI details."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms and conditions",
+			"body": [
+				"The price you pay is the one shown at checkout.",
+				"Orders are accepted when payment is confirmed. If an item is unavailable, we refund you in full."
+			]
+		}
+	]
+}

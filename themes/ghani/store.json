@@ -1,0 +1,164 @@
+{
+	"name": "Ghani Press",
+	"tagline": "Indian oils, pressed in small batches",
+	"intro": "Groundnut, mustard, sesame and coconut, pressed slowly from whole seed and sent from our press to your kitchen.",
+	"heroImage": "/art/hero.svg",
+	"currency": "INR",
+	"contact": {
+		"email": "hello@example.com"
+	},
+	"products": [
+		{
+			"id": "groundnut",
+			"name": "Groundnut Oil",
+			"price": 28000,
+			"image": "/art/groundnut.svg",
+			"category": "Cooking oils",
+			"option": "500 ml",
+			"description": "Nutty and full, for everyday frying."
+		},
+		{
+			"id": "groundnut-1l",
+			"name": "Groundnut Oil",
+			"price": 52000,
+			"image": "/art/groundnut.svg",
+			"variantOf": "groundnut",
+			"option": "1 litre"
+		},
+		{
+			"id": "mustard",
+			"name": "Mustard Oil",
+			"price": 26000,
+			"image": "/art/mustard.svg",
+			"category": "Cooking oils",
+			"option": "500 ml",
+			"description": "Sharp and pungent, for pickles and curries."
+		},
+		{
+			"id": "mustard-1l",
+			"name": "Mustard Oil",
+			"price": 48000,
+			"image": "/art/mustard.svg",
+			"variantOf": "mustard",
+			"option": "1 litre"
+		},
+		{
+			"id": "sesame",
+			"name": "Sesame Oil",
+			"price": 36000,
+			"image": "/art/sesame.svg",
+			"category": "Cooking oils",
+			"option": "500 ml",
+			"description": "For tempering and dressing."
+		},
+		{
+			"id": "sesame-1l",
+			"name": "Sesame Oil",
+			"price": 68000,
+			"image": "/art/sesame.svg",
+			"variantOf": "sesame",
+			"option": "1 litre"
+		},
+		{
+			"id": "coconut",
+			"name": "Coconut Oil",
+			"price": 34000,
+			"image": "/art/coconut.svg",
+			"category": "Cooking oils",
+			"option": "500 ml",
+			"description": "Pressed from dried copra."
+		},
+		{
+			"id": "coconut-1l",
+			"name": "Coconut Oil",
+			"price": 64000,
+			"image": "/art/coconut.svg",
+			"variantOf": "coconut",
+			"option": "1 litre"
+		},
+		{
+			"id": "safflower",
+			"name": "Safflower Oil",
+			"price": 32000,
+			"image": "/art/safflower.svg",
+			"category": "Light oils",
+			"option": "500 ml",
+			"description": "A light, neutral oil."
+		},
+		{
+			"id": "safflower-1l",
+			"name": "Safflower Oil",
+			"price": 60000,
+			"image": "/art/safflower.svg",
+			"variantOf": "safflower",
+			"option": "1 litre"
+		},
+		{
+			"id": "almond",
+			"name": "Sweet Almond Oil",
+			"price": 95000,
+			"image": "/art/almond.svg",
+			"category": "Light oils",
+			"option": "500 ml",
+			"description": "For finishing and desserts."
+		},
+		{
+			"id": "almond-1l",
+			"name": "Sweet Almond Oil",
+			"price": 186000,
+			"image": "/art/almond.svg",
+			"variantOf": "almond",
+			"option": "1 litre"
+		}
+	],
+	"pages": [
+		{
+			"slug": "about",
+			"title": "About us",
+			"body": [
+				"Ghani Press makes oil in small batches. Replace this with where your seed comes from and how you press it."
+			]
+		},
+		{
+			"slug": "wholesale",
+			"title": "Wholesale",
+			"body": [
+				"We supply cafes, restaurants, shops and gifting companies.",
+				"Sample: a 500 ml bottle of any oil. Bulk: from 15 litres per oil.",
+				"Write to hello@example.com with the oils, litres and delivery city."
+			]
+		},
+		{
+			"slug": "contact",
+			"title": "Contact",
+			"body": [
+				"Email hello@example.com. We reply on working days."
+			]
+		},
+		{
+			"slug": "returns",
+			"title": "Refunds and cancellation",
+			"body": [
+				"Cancel any time before your order ships for a full refund.",
+				"If something arrives damaged or wrong, send us a photo within 7 days and we will replace it or refund you.",
+				"Refunds go back to the original payment method, usually in 5 to 7 working days."
+			]
+		},
+		{
+			"slug": "privacy",
+			"title": "Privacy policy",
+			"body": [
+				"Ghani Press collects only what is needed to deliver your order: name, phone, email and address. We do not sell your details.",
+				"Our payment provider handles payments. We never see or store your card or UPI details."
+			]
+		},
+		{
+			"slug": "terms",
+			"title": "Terms and conditions",
+			"body": [
+				"The price you pay is the one shown at checkout.",
+				"Orders are accepted when payment is confirmed. If an item is unavailable, we refund you in full."
+			]
+		}
+	]
+}
