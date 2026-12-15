@@ -1,0 +1,41 @@
+{
+	"main": "index.js",
+	"server": [
+		"assets/algolia-DQUGUjM2.js",
+		"assets/mixedbread-Kyk1Cdpa.js",
+		"assets/orama-cloud-gk0oT8iN.js",
+		"assets/orama-cloud-legacy-BFQhffff.js",
+		"assets/orama-static-B2JcwrmY.js",
+		"assets/parse-CsgDThRb-DRIEFDoy.js",
+		"assets/search-default-C7YYUxFT.js",
+		"assets/server-build-CvKhnAnU.js",
+		"assets/worker-entry-DHcSm7yV.js",
+		"index.js"
+	],
+	"client": [
+		"assets/Combination-KBmwSDte.js",
+		"assets/algolia-B2BqNKg5.js",
+		"assets/app-Dg8mv98U.css",
+		"assets/chunk-6KYCQHYJ-DPgHULJ0.js",
+		"assets/doc-BDzct84m.js",
+		"assets/document-C8sZQ_hT.js",
+		"assets/entry.client-CopXSlXw.js",
+		"assets/home-D6iFzhdZ.js",
+		"assets/index-Cw_AABGN.js",
+		"assets/manifest-64b9ceac.js",
+		"assets/mixedbread-mAmHC9TZ.js",
+		"assets/not-found-DtCGBdPS.js",
+		"assets/orama-cloud-legacy-DSaB47dw.js",
+		"assets/orama-cloud-xhC8i9Or.js",
+		"assets/orama-static-C9hri97Q.js",
+		"assets/parse-CsgDThRb-DB6JDBKk.js",
+		"assets/remove-undefined-C_sjLeQT-D-34gD0A.js",
+		"assets/root-ChEbRtON.js",
+		"assets/search-default-DOtV9MRN.js",
+		"assets/search-l0sNRNKZ.js",
+		"assets/site-shell-D4Pz5cKV.js"
+	],
+	"flags": [
+		"nodejs_compat"
+	]
+}
