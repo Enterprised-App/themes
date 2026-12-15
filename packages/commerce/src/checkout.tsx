@@ -1,5 +1,6 @@
 // The /checkout page: contact, delivery address and order notes, an order summary, and payment through the store's
-// Razorpay or Cashfree account (POST /api/checkout, then the provider's own checkout). Themes style the .co-* classes.
+// Razorpay or Cashfree account (POST /api/checkout, then the provider's own checkout) or cash on delivery. The store
+// API prices it (POST /api/cart). Themes style the .co-* classes.
 // ?buy=<id>&qty=<n> checks out one product (Buy now) and leaves the cart alone; otherwise it checks out the cart.
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -26,9 +27,12 @@ export function Checkout({ store }: { store: StoreData }) {
 	const [done, setDone] = useState<number | null>(null);
 	const [pinNote, setPinNote] = useState("");
 	const [referral, setReferral] = useState<string | null>(null);
-	// Coupon or referral code: priced by the store backend, which checks it again at payment.
+	// The store backend prices the order (delivery, cash on delivery, GST, stock) and checks it again at payment.
+	const [quote, setQuote] = useState<Order | null>(null);
+	const [method, setMethod] = useState<"online" | "cod">("online");
+	const [place, setPlace] = useState({ state: "", pincode: "" });
 	const [code, setCode] = useState("");
-	const [applied, setApplied] = useState<{ code: string; label: string; discount: number; total: number } | null>(null);
+	const [applied, setApplied] = useState<{ code: string; label: string } | null>(null);
 	const [codeError, setCodeError] = useState("");
 	const [linkedCode, setLinkedCode] = useState<string | null>(null); // from ?coupon=, applied once the cart is loaded
 
@@ -44,20 +48,33 @@ export function Checkout({ store }: { store: StoreData }) {
 		const v = (name: string) => (form.current?.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() || undefined;
 		return { email: v("email"), state: v("state"), city: v("city"), pincode: v("pincode") };
 	};
+	const cartItems = () => items.map((i) => ({ id: i.product.id, qty: i.qty }));
+	const priceFor = (coupon?: string): Promise<Order> => post("/api/cart", { items: cartItems(), coupon, buyer: buyer(), method: method === "cod" ? "cod" : undefined });
 	async function applyCode(value = code) {
 		setCodeError("");
 		if (!value.trim()) return setApplied(null);
-		const r: Order = await post("/api/cart", { items: items.map((i) => ({ id: i.product.id, qty: i.qty })), coupon: value, buyer: buyer() }).catch((): Order => ({ error: "Couldn't check that code. Try again." }));
+		const r = await priceFor(value).catch((): Order => ({ error: "Couldn't check that code. Try again." }));
 		if (r.error) { setApplied(null); return setCodeError(r.error); }
-		setApplied(r.coupon ? { ...r.coupon, discount: r.discount, total: r.total } : null);
+		setApplied(r.coupon ?? null);
+		setQuote(r);
 	}
-	// The cart changed: the discount may have too.
+	// Price again when anything the total depends on changes.
 	const cartKey = items.map((i) => `${i.product.id}:${i.qty}`).join(",");
 	useEffect(() => {
-		if (linkedCode && items.length) { applyCode(linkedCode); setLinkedCode(null); }
-		else if (applied) applyCode(applied.code);
+		if (!items.length) return;
+		if (linkedCode) { applyCode(linkedCode); setLinkedCode(null); return; }
+		let stale = false;
+		priceFor(applied?.code).then((r) => {
+			if (stale) return;
+			if (r.error && r.field === "coupon") { setApplied(null); return setCodeError(r.error); }
+			setQuote(r.error ? null : r);
+			setError(r.error ? { message: r.error, field: r.field } : (e) => (e?.field ? e : null));
+			if (!r.error && !r.cod?.available) setMethod("online");
+		}, () => { if (!stale) setQuote(null); });
+		return () => { stale = true; };
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [cartKey, linkedCode]);
+	}, [cartKey, linkedCode, applied?.code, method, place.state, place.pincode]);
+	const payable = quote?.total ?? total;
 
 	function finish(paid: boolean, number?: number, referralCode?: string | null) {
 		setBusy(null);
@@ -78,6 +95,7 @@ export function Checkout({ store }: { store: StoreData }) {
 				const el = form.current?.elements.namedItem(k);
 				if (el && "value" in el && !el.value) el.value = String(v);
 			}
+			setPlace({ state: String(saved.state ?? ""), pincode: String(saved.pincode ?? "") });
 		} catch { /* nothing saved */ }
 		const shared = params.get("cart");
 		if (shared) {
@@ -99,6 +117,7 @@ export function Checkout({ store }: { store: StoreData }) {
 	async function checkPincode(pin: string) {
 		setPinNote("");
 		if (!/^[1-9]\d{5}$/.test(pin)) return;
+		setPlace((p) => ({ ...p, pincode: pin }));
 		const r: Order = await fetch(`/api/delivery?pin=${pin}`).then((res) => res.json() as Promise<Order>).catch(() => ({}));
 		if (r.error || r.serviceable === undefined) return; // shipping not set up: say nothing
 		setPinNote(r.serviceable ? `We deliver to ${r.city || "this pincode"}${r.cod ? ". Cash on delivery available." : "."}` : "We may not deliver to this pincode yet.");
@@ -109,13 +128,13 @@ export function Checkout({ store }: { store: StoreData }) {
 	async function submit(e: FormEvent<HTMLFormElement>) {
 		e.preventDefault();
 		setError(null);
-		const customer = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+		const { pay: _pay, ...customer } = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
 		const { notes: _, ...remember } = customer;
 		localStorage.setItem(DETAILS, JSON.stringify(remember));
 		sessionStorage.setItem(PENDING, single ? "buy" : "cart");
 		setBusy("Processing…");
 		try {
-			const body = { items: items.map((i) => ({ id: i.product.id, qty: i.qty })), customer, coupon: applied?.code };
+			const body = { items: cartItems(), customer, coupon: applied?.code, method: method === "cod" ? "cod" : undefined };
 			const order = JSON.stringify(body);
 			const last = JSON.parse(sessionStorage.getItem(ATTEMPT) ?? "null") as { order: string; key: string } | null;
 			const idempotencyKey = last?.order === order ? last.key : crypto.randomUUID();
@@ -130,6 +149,7 @@ export function Checkout({ store }: { store: StoreData }) {
 				if (el instanceof HTMLElement) el.focus();
 				return;
 			}
+			if (o.provider === "cod") return finish(true, o.order.number); // placed: paid on delivery
 			if (o.provider === "stripe") return location.assign(o.url); // Stripe's own page; it comes back with ?order_id=
 			await load(o.sdk);
 			const w = window as any;
@@ -174,6 +194,7 @@ export function Checkout({ store }: { store: StoreData }) {
 								{field("Mobile number", <input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" required pattern="[0-9 ]{6,16}" maxLength={16} aria-invalid={invalid("phone")} onInput={clear("phone")} />)}
 							</div>
 							{field("Email", <input name="email" type="email" autoComplete="email" required maxLength={120} aria-invalid={invalid("email")} onInput={clear("email")} />)}
+							{quote?.tax && field(<>GSTIN <small>(optional, for a business invoice)</small></>, <input name="gstin" maxLength={15} autoCapitalize="characters" aria-invalid={invalid("gstin")} onInput={clear("gstin")} />)}
 						</fieldset>
 						<fieldset><legend>Delivery address</legend>
 							{field("Address", <textarea name="address" rows={3} autoComplete="street-address" required minLength={5} maxLength={300} placeholder="House or flat number, building, street, area" aria-invalid={invalid("address")} onInput={clear("address")} />)}
@@ -181,11 +202,16 @@ export function Checkout({ store }: { store: StoreData }) {
 							<div className="co-row co-row-3">
 								{field("Pincode", <input name="pincode" inputMode="numeric" autoComplete="postal-code" required pattern="[1-9][0-9]{5}" maxLength={6} aria-invalid={invalid("pincode")} onInput={(e) => { clear("pincode")(); checkPincode(e.currentTarget.value.trim()); }} />)}
 								{field("City", <input name="city" autoComplete="address-level2" required minLength={2} maxLength={60} aria-invalid={invalid("city")} onInput={clear("city")} />)}
-								{field("State", <select name="state" autoComplete="address-level1" required defaultValue="" aria-invalid={invalid("state")}><option value="">Select</option>{STATES.map((s) => <option key={s}>{s}</option>)}</select>)}
+								{field("State", <select name="state" autoComplete="address-level1" required defaultValue="" aria-invalid={invalid("state")} onChange={(e) => { const state = e.target.value; setPlace((p) => ({ ...p, state })); }}><option value="">Select</option>{STATES.map((s) => <option key={s}>{s}</option>)}</select>)}
 							</div>
 							<output className="co-hint" aria-live="polite">{pinNote}</output>
 							<p className="co-hint">Country: India. We deliver within India only.</p>
 						</fieldset>
+						{quote?.cod && <fieldset><legend>Payment</legend>
+							<label className="co-field"><input type="radio" name="pay" value="online" checked={method === "online"} onChange={() => setMethod("online")} style={{ width: "auto", marginRight: ".5rem" }} />Pay online now</label>
+							<label className="co-field"><input type="radio" name="pay" value="cod" checked={method === "cod"} disabled={!quote.cod.available} onChange={() => setMethod("cod")} style={{ width: "auto", marginRight: ".5rem" }} />Cash on delivery{quote.cod.fee > 0 && ` (+${fmt(quote.cod.fee)})`}</label>
+							{!quote.cod.available && <p className="co-hint">{quote.cod.reason}</p>}
+						</fieldset>}
 						<fieldset><legend>Order notes <small>(optional)</small></legend>
 							{field(<span className="co-sr">Order notes</span>, <textarea name="notes" rows={3} maxLength={300} placeholder="Delivery instructions, a gift message…" />)}
 						</fieldset>
@@ -210,11 +236,14 @@ export function Checkout({ store }: { store: StoreData }) {
 						</div>
 						<output id="co-code-note" aria-live="polite" className={codeError ? "co-error" : "co-hint"}>{codeError || (applied ? `${applied.code}: ${applied.label}` : "")}</output>
 					</form>
-					{applied && <p className="co-discount"><span>Discount</span><span>−{fmt(applied.discount)}</span></p>}
-					<p className="co-total"><span>Total</span><span>{fmt(applied?.total ?? total)}</span></p>
-					<button className="btn btn-block co-pay" form="co-form" disabled={!!busy || !items.length}>{busy ?? `Pay ${fmt(applied?.total ?? total)}`}</button>
+					{quote?.discount > 0 && <p className="co-discount"><span>Discount</span><span>−{fmt(quote!.discount)}</span></p>}
+					{quote?.shipping > 0 && <p className="co-discount"><span>Delivery</span><span>{fmt(quote!.shipping)}</span></p>}
+					{quote?.codFee > 0 && <p className="co-discount"><span>Cash on delivery fee</span><span>{fmt(quote!.codFee)}</span></p>}
+					<p className="co-total"><span>Total</span><span>{fmt(payable)}</span></p>
+					{quote?.tax && <p className="co-hint">Includes {fmt(quote.tax.included)} GST</p>}
+					<button className="btn btn-block co-pay" form="co-form" disabled={!!busy || !items.length}>{busy ?? (method === "cod" ? `Place order · ${fmt(payable)}` : `Pay ${fmt(payable)}`)}</button>
 					<p className="co-error" role="alert">{error?.message}</p>
-					<p className="co-hint">You'll pay on a secure page from our payment partner.</p>
+					<p className="co-hint">{method === "cod" ? "You'll pay when your order arrives." : "You'll pay on a secure page from our payment partner."}</p>
 				</aside>
 			</div>
 		</div>
