@@ -21,7 +21,10 @@ function price(store, items, coupon) {
 	const subtotal = lines.reduce((s, l) => s + l.total, 0);
 	if (coupon && String(coupon).toUpperCase() !== "TEST10") return { error: "That code isn't valid", field: "coupon" };
 	const discount = coupon ? Math.round(subtotal / 10) : 0;
-	return { lines, subtotal, discount, total: subtotal - discount, currency: store.currency, ...(coupon ? { coupon: { code: "TEST10", label: "10% off" } } : {}) };
+	// A store with delivery, COD and GST set up, so checkout shows all of them.
+	const shipping = 5000, codFee = 4000, total = subtotal - discount + shipping;
+	const extras = { shipping, codFee: 0, cod: { available: true, fee: codFee }, tax: { included: Math.round((total * 18) / 118), lines: [] } };
+	return { lines, subtotal, discount, ...extras, total, currency: store.currency, ...(coupon ? { coupon: { code: "TEST10", label: "10% off" } } : {}) };
 }
 
 let orders = 1000;
@@ -35,6 +38,7 @@ export default {
 
 		if (path === "/cart" && request.method === "POST") {
 			const r = price(store, body.items, body.coupon);
+			if (!r.error && body.method === "cod") { r.codFee = r.cod.fee; r.total += r.codFee; }
 			return json(r, request, r.error ? 400 : 200);
 		}
 		if (path === "/checkout" && request.method === "POST") {
@@ -42,8 +46,10 @@ export default {
 			if (r.error) return json(r, request, 400);
 			if (!body.customer?.email) return json({ error: "Enter your email", field: "email" }, request, 400);
 			const id = crypto.randomUUID();
+			const order = { id, number: ++orders, subtotal: r.subtotal, discount: r.discount, shipping: r.shipping, codFee: 0, total: r.total, currency: r.currency };
+			if (body.method === "cod") return json({ order: { ...order, codFee: r.cod.fee, total: r.total + r.cod.fee }, provider: "cod", sdk: null }, request);
 			return json({
-				order: { id, number: ++orders, subtotal: r.subtotal, discount: r.discount, total: r.total, currency: r.currency },
+				order,
 				provider: "razorpay", sdk: "https://checkout.razorpay.com/v1/checkout.js",
 				keyId: "rzp_test_mock", orderId: `order_mock_${id.slice(0, 8)}`, amount: r.total, currency: r.currency, name: store.name,
 			}, request);
