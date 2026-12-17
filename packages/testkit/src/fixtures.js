@@ -45,7 +45,7 @@ export function edge() {
 	return {
 		name: `Edge & "Quotes" ${HOSTILE}`, tagline: "शुद्ध · نقي · 純粋 · 🌶️", currency: "INR",
 		products: [
-			{ id: "xss", name: `Tee ${HOSTILE}`, price: 1, description: `<img src=x onerror=alert(1)> ${"long ".repeat(400)}` },
+			{ id: "xss", name: `Tee ${HOSTILE}`, price: 1, reviews: [{ name: HOSTILE, rating: 5, text: `<img src=x onerror=alert(1)> ${HOSTILE}` }], description: `<img src=x onerror=alert(1)> ${"long ".repeat(400)}` },
 			{ id: "long-name", name: "Supercalifragilisticexpialidocious".repeat(6), price: 99999999, image: "" },
 			{ id: "orphan-option", name: "Orphan option", price: 1000, variantOf: "does-not-exist", option: "XL" },
 			{ id: "no-reviews", name: "No reviews", price: 250, reviews: [] },

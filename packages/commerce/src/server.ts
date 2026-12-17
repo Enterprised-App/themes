@@ -20,7 +20,7 @@ declare module "react-router" {
 export type StoreEnv = { STORE?: StoreData; CUSTOM_CSS?: string; STORE_SLUG?: string; PLATFORM?: Fetcher } & Record<string, unknown>;
 
 // Store path → store API path.
-const FORWARD: Record<string, string> = { "/api/cart": "/cart", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/api/reviews": "/reviews", "/api/leads": "/leads", "/mcp": "/mcp" };
+const FORWARD: Record<string, string> = { "/api/cart": "/cart", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/api/reviews": "/reviews", "/api/questions": "/questions", "/api/leads": "/leads", "/mcp": "/mcp" };
 
 // Members: the session token lives in an HttpOnly cookie, so the page's scripts never see it.
 const COOKIE = "ent_member";
@@ -54,7 +54,8 @@ async function forward(request: Request, env: StoreEnv, to: string, store: Store
 	// Which currency to price the cart in; the store API only accepts one the store sells in.
 	for (const [k, v] of Object.entries(extra ?? {})) headers.set(k, v);
 	headers.set("x-enterprised-currency", shopperCurrency(store, (request as { cf?: { country?: string } }).cf?.country, pickedCurrency(request)));
-	const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.text();
+	// Bytes, not text: a review form carries photos.
+	const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.arrayBuffer();
 	return env.PLATFORM.fetch(`https://localhost/api/v1/stores/${env.STORE_SLUG}${to}${new URL(request.url).search}`, { method: request.method, headers, body });
 }
 
@@ -66,7 +67,7 @@ export function createStoreWorker(sample: StoreData, build: () => Promise<Server
 			const to = FORWARD[path] ?? (/^\/api\/forms\/[a-z][a-z0-9-]{0,29}$/.test(path) ? path.replace("/api", "") : undefined); // a collection's form
 			const base = env.STORE ?? sample;
 			if (MEMBER_PATHS[path]) return members(request, env, path, MEMBER_PATHS[path], base);
-			if (to && (request.method === "POST" || to === "/mcp" || to === "/reviews")) return forward(request, env, to, base);
+			if (to && (request.method === "POST" || to === "/mcp" || to === "/reviews" || to === "/questions")) return forward(request, env, to, base);
 			// /api/delivery and /api/track (Delhivery); everything else is a page, priced in the shopper's currency.
 			const store = inCurrency(base, shopperCurrency(base, (request as { cf?: { country?: string } }).cf?.country, pickedCurrency(request)));
 			return (await handleShipping(request, env)) ?? render(request, { store, customCss: env.CUSTOM_CSS ?? "", preview: !env.STORE });

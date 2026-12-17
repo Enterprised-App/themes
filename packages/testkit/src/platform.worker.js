@@ -29,11 +29,15 @@ function price(store, items, coupon) {
 
 let orders = 1000;
 
+const HOSTILE_REVIEW = { name: "<img src=x onerror=alert(1)>", rating: 5, text: "</script><script>alert(1)</script>", date: "2026-12-01T00:00:00.000Z", verified: true, photos: [], reply: { text: "<b onmouseover=alert(1)>", date: "2026-12-02T00:00:00.000Z" } };
+
 export default {
 	async fetch(request, env) {
 		const path = new URL(request.url).pathname.replace(/^\/api\/v1\/stores\/[^/]+/, "");
 		const store = env.STORE ?? { name: "Test store", currency: "INR", products: [] };
-		const body = request.method === "POST" ? await request.json().catch(() => null) : null;
+		const multipart = request.headers.get("content-type")?.startsWith("multipart/form-data");
+		const form = multipart ? await request.formData().catch(() => null) : null;
+		const body = request.method !== "POST" ? null : multipart ? form && { ...Object.fromEntries(form), photoBytes: await Promise.all(form.getAll("photos").map(async (f) => [...new Uint8Array(await f.arrayBuffer())])) } : await request.json().catch(() => null);
 		if (request.method === "POST" && !body) return json({ error: "Invalid JSON" }, request, 400);
 
 		if (path === "/cart" && request.method === "POST") {
@@ -55,8 +59,12 @@ export default {
 			}, request);
 		}
 		if (path === "/checkout/verify" && request.method === "POST") return json({ paid: true, number: orders, referralCode: null }, request);
-		if (path === "/reviews" && request.method === "GET") return json({ reviews: [] }, request);
-		if (path === "/reviews") return json({ review: { name: body.name, rating: body.rating, text: body.text, date: new Date().toISOString() } }, request);
+		// Reviews as anyone could write them: themes must show the text as text.
+		if (path === "/reviews" && request.method === "GET") return json({ reviews: [HOSTILE_REVIEW], rating: { count: 1, average: 5 }, next: null }, request);
+		// photoBytes is echoed so a test can see the photo arrived unchanged. Nothing new is public until approved.
+		if (path === "/reviews") return json({ review: { name: body.name, rating: Number(body.rating), text: body.text, date: new Date().toISOString() }, pending: true, ...(body.photoBytes ? { photoBytes: body.photoBytes } : {}) }, request);
+		if (path === "/questions" && request.method === "GET") return json({ questions: [] }, request);
+		if (path === "/questions") return json({ pending: true }, request);
 		if (path === "/leads") return json({ ok: true }, request);
 		if (path === "/mcp") return json({ jsonrpc: "2.0", id: body?.id ?? null, result: { mock: true } }, request);
 		return json({ error: "Not found" }, request, 404);
