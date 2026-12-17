@@ -66,8 +66,8 @@ export const CHECKS = [
 			for (const value of p.choices.values) assert.ok(html.includes(`value="${escapeText(value)}"`), `${p.id}: choice ${value} is not offered`);
 		}
 	} },
-	{ id: "not-found", kind: "both", level: "required", about: "Unknown pages and products answer 404, not 200 or 500", async run(ctx) {
-		for (const path of ["/no-such-page", "/products/no-such-product"]) assert.equal((await ctx.page(path)).status, 404, `GET ${path}`);
+	{ id: "not-found", kind: "both", level: "required", about: "Unknown pages, products and posts answer 404, not 200 or 500: the platform applies the store's redirects to a 404", async run(ctx) {
+		for (const path of ["/no-such-page", "/products/no-such-product", "/pages/no-such-page", "/blog/no-such-post"]) assert.equal((await ctx.page(path)).status, 404, `GET ${path}`);
 	} },
 	{ id: "custom-css", kind: "both", level: "required", about: "The owner's custom.css is on the page", async run(ctx) {
 		assert.ok((await ok(ctx, "/")).includes(CSS_MARK), "CUSTOM_CSS is not in the page");
