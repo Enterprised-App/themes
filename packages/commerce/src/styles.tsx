@@ -20,6 +20,7 @@ export const SHARED_CSS = `
 :where(.page-links){display:flex;flex-wrap:wrap;gap:16px;padding:8px 0}
 :where(.page-links a){color:inherit}
 :where(.page-narrow){max-width:720px;margin:40px auto;padding:0 20px;line-height:1.7}
+:where(.cart-saving){display:flex;justify-content:space-between;gap:16px}
 :where(.cart-total){display:flex;justify-content:space-between;font-size:1.2em;font-weight:600;margin:20px 0}
 :where(.review-box li){padding:14px 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}
 :where(.review-box li p){margin:4px 0}

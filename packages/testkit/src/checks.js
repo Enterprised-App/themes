@@ -88,6 +88,13 @@ export const CHECKS = [
 			assert.equal(r.headers.get("x-mock-received"), `POST /api/v1/stores/test-store${to} source=${SOURCE_HEADER[1]}`, `POST ${from}`);
 		}
 	} },
+	{ id: "discounts", level: "required", about: "An automatic discount comes through /api/cart: buy one get one does nothing for one item", async run(ctx) {
+		const p = ctx.store.products[0];
+		const price = async (qty) => (await ctx.post("/api/cart", { items: [{ id: p.id, qty }] })).json();
+		assert.equal((await price(1)).discount, 0, "one item");
+		const two = await price(2);
+		assert.deepEqual([two.discount, two.discounts?.[0]?.amount], [p.price, p.price], "two items");
+	} },
 	{ id: "assets", kind: "both", level: "required", about: "Every stylesheet and script a page links is served", async run(ctx) {
 		const html = await ok(ctx, "/");
 		const links = [...new Set([...html.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g)].map((m) => m[1]))];
