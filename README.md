@@ -49,7 +49,7 @@ Newer templates, starting with **Tanya** (`kind: "portfolio"`), keep every compo
 
 ## What every theme has
 
-Product pages with a reviews section and form, product choices that don't change the price (`choices: { label, values }`, e.g. grind size), a cart sidebar and a `/cart` page (`cart: "drawer" | "page"` in the store; Kraft and Linen default to the page), `/checkout`, `/track`, `/blog`, `/pages/:slug` with About, Refunds and cancellation, Privacy policy and Terms pages, and a preview bar on the preview site. The app serves each store's `sitemap.xml` and `robots.txt`.
+Product pages with a reviews section and form (photos, verified buyer badge, store replies) and product questions, product choices that don't change the price (`choices: { label, values }`, e.g. grind size), a cart sidebar and a `/cart` page (`cart: "drawer" | "page"` in the store; Kraft and Linen default to the page), `/checkout`, `/track`, `/blog`, `/pages/:slug` with About, Refunds and cancellation, Privacy policy and Terms pages, and a preview bar on the preview site. The app serves each store's `sitemap.xml` and `robots.txt`.
 
 ## Test
 

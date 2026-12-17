@@ -23,6 +23,11 @@ export const SHARED_CSS = `
 :where(.cart-total){display:flex;justify-content:space-between;font-size:1.2em;font-weight:600;margin:20px 0}
 :where(.review-box li){padding:14px 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}
 :where(.review-box li p){margin:4px 0}
+:where(.review-photos){display:flex;flex-wrap:wrap;gap:8px}
+:where(.review-photos img){object-fit:cover;border-radius:6px;display:block}
+:where(.review-verified){white-space:nowrap;font-weight:600}
+:where(.review-reply){padding-left:12px;border-left:2px solid color-mix(in srgb,currentColor 35%,transparent)}
+:where(.review-more){font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:8px 16px;margin-top:12px}
 :where(.review-form){display:grid;gap:10px;margin-top:20px}
 :where(.review-form > label){display:grid;gap:4px}
 :where(.review-form input:not([type=radio]),.review-form textarea){font:inherit;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:6px;padding:10px}
