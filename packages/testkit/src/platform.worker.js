@@ -23,7 +23,7 @@ function price(store, items, coupon) {
 	const discount = coupon ? Math.round(subtotal / 10) : 0;
 	// A store with delivery, COD and GST set up, so checkout shows all of them.
 	const shipping = 5000, codFee = 4000, total = subtotal - discount + shipping;
-	const extras = { shipping, codFee: 0, cod: { available: true, fee: codFee }, tax: { included: Math.round((total * 18) / 118), lines: [] } };
+	const extras = { reminders: true, shipping, codFee: 0, cod: { available: true, fee: codFee }, tax: { included: Math.round((total * 18) / 118), lines: [] } };
 	return { lines, subtotal, discount, ...extras, total, currency: store.currency, ...(coupon ? { coupon: { code: "TEST10", label: "10% off" } } : {}) };
 }
 
@@ -41,6 +41,7 @@ export default {
 			if (!r.error && body.method === "cod") { r.codFee = r.cod.fee; r.total += r.codFee; }
 			return json(r, request, r.error ? 400 : 200);
 		}
+		if (path === "/cart/save" && request.method === "POST") return body.email ? json({ saved: true }, request) : json({ error: "Enter a valid email address" }, request, 400);
 		if (path === "/checkout" && request.method === "POST") {
 			const r = price(store, body.items, body.coupon);
 			if (r.error) return json(r, request, 400);

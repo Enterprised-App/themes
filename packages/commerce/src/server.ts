@@ -20,7 +20,7 @@ declare module "react-router" {
 export type StoreEnv = { STORE?: StoreData; CUSTOM_CSS?: string; STORE_SLUG?: string; PLATFORM?: Fetcher } & Record<string, unknown>;
 
 // Store path → store API path.
-const FORWARD: Record<string, string> = { "/api/cart": "/cart", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/api/reviews": "/reviews", "/api/leads": "/leads", "/mcp": "/mcp" };
+const FORWARD: Record<string, string> = { "/api/cart": "/cart", "/api/cart/save": "/cart/save", "/api/checkout": "/checkout", "/api/verify": "/checkout/verify", "/api/reviews": "/reviews", "/api/leads": "/leads", "/mcp": "/mcp" };
 
 // Members: the session token lives in an HttpOnly cookie, so the page's scripts never see it.
 const COOKIE = "ent_member";
