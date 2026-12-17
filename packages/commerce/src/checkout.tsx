@@ -35,6 +35,7 @@ export function Checkout({ store }: { store: StoreData }) {
 	const [applied, setApplied] = useState<{ code: string; label: string } | null>(null);
 	const [codeError, setCodeError] = useState("");
 	const [linkedCode, setLinkedCode] = useState<string | null>(null); // from ?coupon=, applied once the cart is loaded
+	const [remind, setRemind] = useState(false); // consent to cart reminders, off until ticked
 
 	const buy = params.get("buy");
 	const single = buy ? lineProduct(store.products, lineId(store.products, buy)) : undefined;
@@ -75,6 +76,18 @@ export function Checkout({ store }: { store: StoreData }) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [cartKey, linkedCode, applied?.code, method, place.state, place.pincode]);
 	const payable = quote?.total ?? total;
+
+	// Cart reminders (stores that send them answer /api/cart with reminders: true). Nothing is sent to the store until the
+	// box is ticked; unticking it takes the consent back.
+	function saveCart(consent = remind) {
+		const email = form.current?.elements.namedItem("email") as HTMLInputElement | null;
+		if (!quote?.reminders || single || !items.length || !email?.value || !email.validity.valid) return;
+		post("/api/cart/save", { email: email.value.trim(), items: cartItems(), consent }).catch(() => {});
+	}
+	useEffect(() => {
+		if (remind) saveCart();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [cartKey]);
 
 	function finish(paid: boolean, number?: number, referralCode?: string | null) {
 		setBusy(null);
@@ -193,7 +206,8 @@ export function Checkout({ store }: { store: StoreData }) {
 								{field("Country code", <select name="dial" autoComplete="tel-country-code" required aria-invalid={invalid("dial")}>{DIAL.map(([d, c]) => <option key={d} value={d}>{c} ({d})</option>)}</select>)}
 								{field("Mobile number", <input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" required pattern="[0-9 ]{6,16}" maxLength={16} aria-invalid={invalid("phone")} onInput={clear("phone")} />)}
 							</div>
-							{field("Email", <input name="email" type="email" autoComplete="email" required maxLength={120} aria-invalid={invalid("email")} onInput={clear("email")} />)}
+							{field("Email", <input name="email" type="email" autoComplete="email" required maxLength={120} aria-invalid={invalid("email")} onInput={clear("email")} onBlur={() => remind && saveCart()} />)}
+							{quote?.reminders && !single && <label className="co-field"><span><input type="checkbox" checked={remind} onChange={(e) => { setRemind(e.target.checked); saveCart(e.target.checked); }} style={{ width: "auto", marginRight: ".5rem" }} />Email me a reminder if I don't finish my order</span></label>}
 							{quote?.tax && field(<>GSTIN <small>(optional, for a business invoice)</small></>, <input name="gstin" maxLength={15} autoCapitalize="characters" aria-invalid={invalid("gstin")} onInput={clear("gstin")} />)}
 						</fieldset>
 						<fieldset><legend>Delivery address</legend>
