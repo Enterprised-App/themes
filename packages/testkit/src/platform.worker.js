@@ -2,6 +2,7 @@
 // app running. It prices from the same STORE data the theme gets and answers in the app's shapes, without taking payment.
 // Every reply carries x-mock-received: "<METHOD> <path> source=<x-enterprised-source>" so tests can see what arrived.
 // Coupon TEST10 takes 10% off; any other code is refused the way the app refuses it ({ error, field: "coupon" }).
+// One automatic discount is always on: buy one, get one free of the same product (so one item gets nothing).
 
 const json = (body, request, status = 200) => {
 	const u = new URL(request.url);
@@ -20,11 +21,17 @@ function price(store, items, coupon) {
 	}
 	const subtotal = lines.reduce((s, l) => s + l.total, 0);
 	if (coupon && String(coupon).toUpperCase() !== "TEST10") return { error: "That code isn't valid", field: "coupon" };
-	const discount = coupon ? Math.round(subtotal / 10) : 0;
+	const free = lines.map((l) => ({ id: l.id, amount: Math.floor(l.qty / 2) * l.price })).filter((l) => l.amount);
+	const bogo = free.reduce((s, l) => s + l.amount, 0);
+	const off = coupon ? Math.round(subtotal / 10) : 0;
+	// As in the app: a coupon is used alone, so the better of the two wins.
+	const useCode = off > bogo;
+	const discount = Math.max(off, bogo);
+	const discounts = !discount ? [] : [useCode ? { id: "coupon", name: "10% off", code: "TEST10", amount: off, lines: [], delivery: false } : { id: "bogo", name: "Buy 1 get 1 free", amount: bogo, lines: free, delivery: false }];
 	// A store with delivery, COD and GST set up, so checkout shows all of them.
 	const shipping = 5000, codFee = 4000, total = subtotal - discount + shipping;
 	const extras = { shipping, codFee: 0, cod: { available: true, fee: codFee }, tax: { included: Math.round((total * 18) / 118), lines: [] } };
-	return { lines, subtotal, discount, ...extras, total, currency: store.currency, ...(coupon ? { coupon: { code: "TEST10", label: "10% off" } } : {}) };
+	return { lines, subtotal, discount, discounts, ...extras, total, currency: store.currency, ...(useCode ? { coupon: { code: "TEST10", label: "10% off" } } : coupon ? { couponNote: "A better offer is already applied to your cart." } : {}) };
 }
 
 let orders = 1000;

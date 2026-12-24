@@ -8,6 +8,7 @@ import { useCart } from "./cart";
 import { DIAL, STATES } from "./fields";
 // ?cart=<id>:<qty>,… (links from the store's customer MCP) replaces the cart, then checks out as usual.
 import { lineId, lineProduct, money, type StoreData } from "./types";
+import { Savings } from "./savings";
 
 type Order = Record<string, any>;
 const post = (path: string, body: unknown): Promise<Order> =>
@@ -237,9 +238,9 @@ export function Checkout({ store }: { store: StoreData }) {
 							<input id="co-code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setCodeError(""); }} autoCapitalize="characters" maxLength={30} aria-invalid={codeError ? true : undefined} aria-describedby="co-code-note" />
 							{applied ? <button type="button" className="btn btn-ghost" onClick={() => { setApplied(null); setCode(""); }}>Remove</button> : <button className="btn btn-ghost" disabled={!code.trim()}>Apply</button>}
 						</div>
-						<output id="co-code-note" aria-live="polite" className={codeError ? "co-error" : "co-hint"}>{codeError || (applied ? `${applied.code}: ${applied.label}` : "")}</output>
+						<output id="co-code-note" aria-live="polite" className={codeError ? "co-error" : "co-hint"}>{codeError || (applied ? `${applied.code}: ${applied.label}` : quote?.couponNote ?? "")}</output>
 					</form>
-					{quote?.discount > 0 && <p className="co-discount"><span>Discount</span><span>−{fmt(quote!.discount)}</span></p>}
+					<Savings quote={quote} format={fmt} />
 					{quote?.shipping > 0 && <p className="co-discount"><span>Delivery</span><span>{fmt(quote!.shipping)}</span></p>}
 					{quote?.codFee > 0 && <p className="co-discount"><span>Cash on delivery fee</span><span>{fmt(quote!.codFee)}</span></p>}
 					<p className="co-total"><span>Total</span><span>{fmt(payable)}</span></p>
