@@ -50,6 +50,15 @@ export const CHECKS = [
 	{ id: "reviews", level: "required", about: "Every product page has a reviews section with a form", async run(ctx) {
 		for (const p of some(listed(ctx.store), 3)) assert.ok((await ok(ctx, `/products/${encodeURIComponent(p.id)}`)).includes('class="review-form"'), `no review form on ${p.id}`);
 	} },
+	{ id: "review-uploads", level: "required", about: "A review's photos reach the store API byte for byte, and questions can be read and asked", async run(ctx) {
+		const bytes = [0xff, 0xd8, 0xff, 0x00, 0x80, 0xfe, 0x0a, 0x0d];
+		const form = new FormData();
+		for (const [k, v] of Object.entries({ product: ctx.store.products[0].id, name: "A", rating: "5", text: "Good" })) form.set(k, v);
+		form.append("photos", new Blob([new Uint8Array(bytes)], { type: "image/jpeg" }), "p.jpg");
+		const sent = await ctx.upload("/api/reviews", form);
+		assert.deepEqual((await sent.json()).photoBytes, [bytes], "the photo changed on the way");
+		for (const path of ["/api/reviews?product=x", "/api/questions?product=x"]) assert.equal((await ctx.page(path)).status, 200, `GET ${path}`);
+	} },
 	{ id: "option-prices", level: "required", about: "Options show their price only when the prices differ", async run(ctx) {
 		for (const p of listed(ctx.store).slice(0, 40)) {
 			const options = [p, ...ctx.store.products.filter((x) => x.variantOf === p.id)];
@@ -66,8 +75,8 @@ export const CHECKS = [
 			for (const value of p.choices.values) assert.ok(html.includes(`value="${escapeText(value)}"`), `${p.id}: choice ${value} is not offered`);
 		}
 	} },
-	{ id: "not-found", kind: "both", level: "required", about: "Unknown pages and products answer 404, not 200 or 500", async run(ctx) {
-		for (const path of ["/no-such-page", "/products/no-such-product"]) assert.equal((await ctx.page(path)).status, 404, `GET ${path}`);
+	{ id: "not-found", kind: "both", level: "required", about: "Unknown pages, products and posts answer 404, not 200 or 500: the platform applies the store's redirects to a 404", async run(ctx) {
+		for (const path of ["/no-such-page", "/products/no-such-product", "/pages/no-such-page", "/blog/no-such-post"]) assert.equal((await ctx.page(path)).status, 404, `GET ${path}`);
 	} },
 	{ id: "custom-css", kind: "both", level: "required", about: "The owner's custom.css is on the page", async run(ctx) {
 		assert.ok((await ok(ctx, "/")).includes(CSS_MARK), "CUSTOM_CSS is not in the page");
@@ -87,6 +96,13 @@ export const CHECKS = [
 			const r = await ctx.post(from, { items: [{ id: ctx.store.products[0].id, qty: 1 }], customer: { email: "a@example.com" } });
 			assert.equal(r.headers.get("x-mock-received"), `POST /api/v1/stores/test-store${to} source=${SOURCE_HEADER[1]}`, `POST ${from}`);
 		}
+	} },
+	{ id: "discounts", level: "required", about: "An automatic discount comes through /api/cart: buy one get one does nothing for one item", async run(ctx) {
+		const p = ctx.store.products[0];
+		const price = async (qty) => (await ctx.post("/api/cart", { items: [{ id: p.id, qty }] })).json();
+		assert.equal((await price(1)).discount, 0, "one item");
+		const two = await price(2);
+		assert.deepEqual([two.discount, two.discounts?.[0]?.amount], [p.price, p.price], "two items");
 	} },
 	{ id: "assets", kind: "both", level: "required", about: "Every stylesheet and script a page links is served", async run(ctx) {
 		const html = await ok(ctx, "/");
