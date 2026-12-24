@@ -54,7 +54,8 @@ async function testTheme(theme) {
 				return cache.get(path);
 			};
 			const post = (path, body) => running.fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-			const ctx = { theme, store, fixture, page, post };
+			const upload = (path, form) => running.fetch(path, { method: "POST", body: form });
+			const ctx = { theme, store, fixture, page, post, upload };
 			// Random stores are about rendering: the other fixtures already cover the rest.
 			const rules = fixture.startsWith("random") ? CHECKS.filter((c) => ["home", "product", "checkout-and-track"].includes(c.id)) : CHECKS.filter(applies);
 			for (const rule of rules) await check(rule, fixture, ctx);
