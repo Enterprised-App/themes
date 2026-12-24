@@ -29,6 +29,7 @@ export function Checkout({ store }: { store: StoreData }) {
 	const [referral, setReferral] = useState<string | null>(null);
 	// The store backend prices the order (delivery, cash on delivery, GST, stock) and checks it again at payment.
 	const [quote, setQuote] = useState<Order | null>(null);
+	const [toConfirm, setToConfirm] = useState(false); // a COD order that waits for the buyer to confirm by email
 	const [method, setMethod] = useState<"online" | "cod">("online");
 	const [place, setPlace] = useState({ state: "", pincode: "" });
 	const [code, setCode] = useState("");
@@ -149,7 +150,7 @@ export function Checkout({ store }: { store: StoreData }) {
 				if (el instanceof HTMLElement) el.focus();
 				return;
 			}
-			if (o.provider === "cod") return finish(true, o.order.number); // placed: paid on delivery
+			if (o.provider === "cod") { setToConfirm(!!o.confirm); return finish(true, o.order.number); } // placed: paid on delivery
 			if (o.provider === "stripe") return location.assign(o.url); // Stripe's own page; it comes back with ?order_id=
 			await load(o.sdk);
 			const w = window as any;
@@ -169,8 +170,10 @@ export function Checkout({ store }: { store: StoreData }) {
 		}
 	}
 
+	// Some stores take part of a cash on delivery order online first.
+	const advance: number = method === "cod" ? quote?.cod?.advance ?? 0 : 0;
 	if (done) return (
-		<div className="co"><section className="co-message"><h1>Thank you!</h1><p>Your order is confirmed. Your order number is <strong>#{done}</strong>. Keep it for any questions about your order.</p>
+		<div className="co"><section className="co-message"><h1>Thank you!</h1><p>{toConfirm ? "Check your email and confirm your order, or it will be cancelled." : "Your order is confirmed."} Your order number is <strong>#{done}</strong>. Keep it for any questions about your order.</p>
 			{referral && <p className="co-referral">Share your code <strong>{referral}</strong> with friends: they get a discount on their first order, and you get a reward when they buy.</p>}
 			<Link className="btn" to="/">Continue shopping</Link></section></div>
 	);
@@ -209,7 +212,7 @@ export function Checkout({ store }: { store: StoreData }) {
 						</fieldset>
 						{quote?.cod && <fieldset><legend>Payment</legend>
 							<label className="co-field"><input type="radio" name="pay" value="online" checked={method === "online"} onChange={() => setMethod("online")} style={{ width: "auto", marginRight: ".5rem" }} />Pay online now</label>
-							<label className="co-field"><input type="radio" name="pay" value="cod" checked={method === "cod"} disabled={!quote.cod.available} onChange={() => setMethod("cod")} style={{ width: "auto", marginRight: ".5rem" }} />Cash on delivery{quote.cod.fee > 0 && ` (+${fmt(quote.cod.fee)})`}</label>
+							<label className="co-field"><input type="radio" name="pay" value="cod" checked={method === "cod"} disabled={!quote.cod.available} onChange={() => setMethod("cod")} style={{ width: "auto", marginRight: ".5rem" }} />Cash on delivery{quote.cod.fee > 0 && ` (+${fmt(quote.cod.fee)})`}{quote.cod.advance > 0 && `, ${fmt(quote.cod.advance)} paid online first`}</label>
 							{!quote.cod.available && <p className="co-hint">{quote.cod.reason}</p>}
 						</fieldset>}
 						<fieldset><legend>Order notes <small>(optional)</small></legend>
@@ -241,9 +244,9 @@ export function Checkout({ store }: { store: StoreData }) {
 					{quote?.codFee > 0 && <p className="co-discount"><span>Cash on delivery fee</span><span>{fmt(quote!.codFee)}</span></p>}
 					<p className="co-total"><span>Total</span><span>{fmt(payable)}</span></p>
 					{quote?.tax && <p className="co-hint">Includes {fmt(quote.tax.included)} GST</p>}
-					<button className="btn btn-block co-pay" form="co-form" disabled={!!busy || !items.length}>{busy ?? (method === "cod" ? `Place order · ${fmt(payable)}` : `Pay ${fmt(payable)}`)}</button>
+					<button className="btn btn-block co-pay" form="co-form" disabled={!!busy || !items.length}>{busy ?? (advance ? `Pay ${fmt(advance)} now` : method === "cod" ? `Place order · ${fmt(payable)}` : `Pay ${fmt(payable)}`)}</button>
 					<p className="co-error" role="alert">{error?.message}</p>
-					<p className="co-hint">{method === "cod" ? "You'll pay when your order arrives." : "You'll pay on a secure page from our payment partner."}</p>
+					<p className="co-hint">{advance ? `You'll pay the other ${fmt(payable - advance)} when your order arrives.` : method === "cod" ? "You'll pay when your order arrives." : "You'll pay on a secure page from our payment partner."}</p>
 				</aside>
 			</div>
 		</div>
