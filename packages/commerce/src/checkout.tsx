@@ -7,7 +7,8 @@ import { Link, useSearchParams } from "react-router";
 import { useCart } from "./cart";
 import { DIAL, STATES } from "./fields";
 // ?cart=<id>:<qty>,… (links from the store's customer MCP) replaces the cart, then checks out as usual.
-import { lineId, lineProduct, money, type StoreData } from "./types";
+import { lineId, lineProduct, money, safeHref, type StoreData } from "./types";
+import { PersonalisationBox, personalisation } from "./product-kind";
 import { Savings } from "./savings";
 
 type Order = Record<string, any>;
@@ -18,6 +19,9 @@ const load = (src: string) => (scripts[src] ??= new Promise((ok, fail) => { docu
 const DETAILS = "checkout:details"; // what the buyer typed last time, minus notes
 const PENDING = "checkout:pending"; // "cart" or "buy": whether to empty the cart once paid
 const ATTEMPT = "checkout:attempt"; // { order, key }: pressing pay again for the same order gets the same one back
+const refCookie = () => document.cookie.match(/(?:^|;\s*)ent_ref=([^;]+)/)?.[1]; // set when a visitor came by a referral or affiliate link
+type Offer = { id: string; name: string; productName: string; price: number; offerPrice: number; discountBp: number | null; preTicked?: boolean };
+type Loyalty = { available: number; value: number; tier?: { name: string } | null; ratio: { points: number; minor: number }; minRedeem: number };
 
 export function Checkout({ store }: { store: StoreData }) {
 	const cart = useCart();
@@ -38,6 +42,10 @@ export function Checkout({ store }: { store: StoreData }) {
 	const [codeError, setCodeError] = useState("");
 	const [linkedCode, setLinkedCode] = useState<string | null>(null); // from ?coupon=, applied once the cart is loaded
 	const [remind, setRemind] = useState(false); // consent to cart reminders, off until ticked
+	const [offers, setOffers] = useState<Offer[]>([]); // the owner's checkout offers (a bump: "add this for less")
+	const [taken, setTaken] = useState<string[]>([]);
+	const [loyalty, setLoyalty] = useState<Loyalty | null>(null); // the signed-in member's points, if the store has a loyalty programme
+	const [usePoints, setUsePoints] = useState(false);
 
 	const buy = params.get("buy");
 	const single = buy ? lineProduct(store.products, lineId(store.products, buy)) : undefined;
@@ -51,8 +59,10 @@ export function Checkout({ store }: { store: StoreData }) {
 		const v = (name: string) => (form.current?.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() || undefined;
 		return { email: v("email"), state: v("state"), city: v("city"), pincode: v("pincode") };
 	};
-	const cartItems = () => items.map((i) => ({ id: i.product.id, qty: i.qty }));
-	const priceFor = (coupon?: string): Promise<Order> => post("/api/cart", { items: cartItems(), coupon, buyer: buyer(), method: method === "cod" ? "cod" : undefined });
+	const cartItems = () => items.map((i) => ({ id: i.product.id, qty: i.qty, ...(i.product.type === "personalised" ? { personalisation: personalisation.get(i.product.id) } : {}) }));
+	// What the store's growth tools need with a price or an order: the referral cookie, points to spend and offers taken. The member is the signed-in cookie, never sent from here.
+	const growth = () => ({ ref: refCookie(), points: usePoints && loyalty ? loyalty.available : undefined, offers: taken.length ? taken : undefined });
+	const priceFor = (coupon?: string): Promise<Order> => post("/api/cart", { items: cartItems(), coupon, buyer: buyer(), method: method === "cod" ? "cod" : undefined, ...growth() });
 	async function applyCode(value = code) {
 		setCodeError("");
 		if (!value.trim()) return setApplied(null);
@@ -76,7 +86,21 @@ export function Checkout({ store }: { store: StoreData }) {
 		}, () => { if (!stale) setQuote(null); });
 		return () => { stale = true; };
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [cartKey, linkedCode, applied?.code, method, place.state, place.pincode]);
+	}, [cartKey, linkedCode, applied?.code, method, place.state, place.pincode, taken.join(","), usePoints]);
+
+	// Offers for this cart, and the signed-in member's points. Both are quiet when the store has none (or in a preview).
+	useEffect(() => {
+		if (!items.length || single) return;
+		fetch(`/api/offers?placement=checkout&items=${encodeURIComponent(cartKey)}`).then((r) => (r.ok ? (r.json() as Promise<{ offers?: Offer[] }>) : { offers: [] })).then((r: { offers?: Offer[] }) => {
+			setOffers(r.offers ?? []);
+			setTaken((t) => t.filter((id) => r.offers?.some((o) => o.id === id)).concat((r.offers ?? []).filter((o) => o.preTicked && !t.includes(o.id)).map((o) => o.id)));
+		}).catch(() => setOffers([]));
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [cartKey]);
+	useEffect(() => {
+		if (!store.members?.accounts) return;
+		fetch("/api/growth/me").then((r) => (r.ok ? (r.json() as Promise<{ loyalty?: Loyalty }>) : {})).then((r: { loyalty?: Loyalty }) => setLoyalty(r.loyalty && r.loyalty.available > 0 ? r.loyalty : null)).catch(() => {});
+	}, [store.members?.accounts]);
 	const payable = quote?.total ?? total;
 
 	// Cart reminders (stores that send them answer /api/cart with reminders: true). Nothing is sent to the store until the
@@ -97,6 +121,7 @@ export function Checkout({ store }: { store: StoreData }) {
 		if (sessionStorage.getItem(PENDING) !== "buy") cart.clear();
 		sessionStorage.removeItem(PENDING);
 		sessionStorage.removeItem(ATTEMPT);
+		personalisation.clear();
 		setDone(number ?? 0);
 		setReferral(referralCode ?? null);
 		scrollTo(0, 0);
@@ -149,7 +174,7 @@ export function Checkout({ store }: { store: StoreData }) {
 		sessionStorage.setItem(PENDING, single ? "buy" : "cart");
 		setBusy("Processing…");
 		try {
-			const body = { items: cartItems(), customer, coupon: applied?.code, method: method === "cod" ? "cod" : undefined };
+			const body = { items: cartItems(), customer, coupon: applied?.code, method: method === "cod" ? "cod" : undefined, ...growth() };
 			const order = JSON.stringify(body);
 			const last = JSON.parse(sessionStorage.getItem(ATTEMPT) ?? "null") as { order: string; key: string } | null;
 			const idempotencyKey = last?.order === order ? last.key : crypto.randomUUID();
@@ -195,6 +220,12 @@ export function Checkout({ store }: { store: StoreData }) {
 		<div className="co"><section className="co-message"><h1>Your cart is empty</h1><p>Add something you like, then come back here to check out.</p><Link className="btn" to="/">Continue shopping</Link></section></div>
 	);
 
+	// An external product is sold on its own site and a group is chosen from its page: neither can be paid for here.
+	const stray = items.find((i) => i.product.type === "external" || i.product.type === "grouped")?.product;
+	if (stray) {
+		const href = stray.type === "external" ? safeHref(stray.externalUrl) : undefined;
+		return <div className="co"><section className="co-message"><h1>{stray.name}</h1><p>{stray.type === "external" ? "This product is sold on another website." : "Choose the products you want from this group's page."}</p>{href ? <a className="btn" href={href} target="_blank" rel="noopener sponsored">{stray.buttonText || "Buy now"}</a> : <Link className="btn" to={`/products/${encodeURIComponent(stray.id)}`}>Choose products</Link>}</section></div>;
+	}
 	const invalid = (name: string) => (error?.field === name ? true : undefined);
 	const clear = (name: string) => () => { if (error?.field === name) setError(null); };
 	const field = (label: React.ReactNode, input: React.ReactNode, className = "") => <label className={`co-field ${className}`}><span>{label}</span>{input}</label>;
@@ -241,11 +272,21 @@ export function Checkout({ store }: { store: StoreData }) {
 						{items.map(({ product: p, qty }) => (
 							<li key={p.id}>
 								<img alt="" src={p.image} hidden={!p.image} />
-								<span><b>{p.name}</b><small>Qty {qty}</small></span>
+								<span><b>{p.name}</b><small>Qty {qty}</small>{p.type === "personalised" && <PersonalisationBox product={p} onChange={() => setError(null)} />}</span>
 								<span>{fmt(p.price * qty)}</span>
 							</li>
 						))}
+						{/* An accepted offer's product is added by the store, so it shows in the quote and not in the cart. */}
+						{(quote?.lines ?? []).filter((l: Order) => !items.some((i) => i.product.id === l.id)).map((l: Order) => (
+							<li key={l.id}><span /><span><b>{l.name}</b><small>Qty {l.qty}</small></span><span>{fmt(l.amount)}</span></li>
+						))}
 					</ul>
+					{offers.map((o) => (
+						<label key={o.id} className="co-offer"><input type="checkbox" checked={taken.includes(o.id)} onChange={(e) => setTaken(e.target.checked ? [...taken, o.id] : taken.filter((x) => x !== o.id))} />
+							<span><b>{o.name}</b>{" "}Add {o.productName}{store.baseCurrency ? "" : ` for ${fmt(o.offerPrice)}`}{!store.baseCurrency && o.offerPrice < o.price && <> <s>{fmt(o.price)}</s></>}</span></label>
+					))}
+					{loyalty && <label className="co-points"><input type="checkbox" checked={usePoints} onChange={(e) => setUsePoints(e.target.checked)} />
+						<span>Use my {loyalty.available.toLocaleString("en-IN")} points{loyalty.tier ? ` (${loyalty.tier.name})` : ""}{!store.baseCurrency && <>, worth up to {fmt(loyalty.value)}</>}</span></label>}
 					<form className="co-coupon" onSubmit={(e) => { e.preventDefault(); applyCode(); }}>
 						<label htmlFor="co-code">Coupon or referral code</label>
 						<div>

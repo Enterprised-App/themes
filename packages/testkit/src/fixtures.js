@@ -26,6 +26,11 @@ export function full() {
 			details: [{ title: "Tasting notes", body: "Cocoa, jaggery." }], reviews: [{ name: "Asha", rating: 5, text: "Lovely.", date: "2026-11-02" }, { name: "Ravi", rating: 4, text: "Good." }] },
 		{ id: "beans-500", name: "House Beans", price: 89900, variantOf: "beans-250", option: "500g", image: IMAGE(1) },
 		{ id: "mug", name: "Clay Mug", price: 34950, image: IMAGE(2), category: "Mugs" },
+		// One of each product type the app has: sold elsewhere, a group, made to order, and personalised.
+		{ id: "guide", name: "Brewing Guide", price: 29900, type: "external", externalUrl: "https://books.example.com/brewing", buttonText: "Buy on Books" },
+		{ id: "gift-set", name: "Gift Set", price: 0, type: "grouped", children: ["beans-250", "mug"] },
+		{ id: "table", name: "Oak Table", price: 1200000, type: "madeToOrder", leadDays: 14, depositPct: 30 },
+		{ id: "engraved-mug", name: "Engraved Mug", price: 49900, type: "personalised", promptLabel: "Name to engrave" },
 	];
 	return {
 		name: "Full Store", tagline: "Everything filled in", intro: "A store with every optional field.", currency: "INR", heroImage: IMAGE(3),
@@ -50,6 +55,10 @@ export function edge() {
 			{ id: "orphan-option", name: "Orphan option", price: 1000, variantOf: "does-not-exist", option: "XL" },
 			{ id: "no-reviews", name: "No reviews", price: 250, reviews: [] },
 			{ id: "id with spaces/and slash", name: "Odd id", price: 500 },
+			// Owner text in a product type: shown as text, and a link that is not https is dropped.
+			{ id: "bad-link", name: "Elsewhere", price: 100, type: "external", externalUrl: "javascript:alert(1)", buttonText: HOSTILE },
+			{ id: "bad-prompt", name: "Personal", price: 100, type: "personalised", promptLabel: HOSTILE },
+			{ id: "bad-group", name: "Group", price: 0, type: "grouped", children: ["xss", "does-not-exist"] },
 		],
 		pages: [{ slug: "empty", title: "Empty page", body: [] }],
 		posts: [{ slug: "orphan-links", title: "Links to nothing", excerpt: "", date: "not a date", body: [""], products: ["does-not-exist"] }],

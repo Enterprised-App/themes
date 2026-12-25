@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { collectionLinks } from "./collections";
 import { Link } from "react-router";
+import { ProductKind } from "./product-kind";
 import { averageRating, listed, money, type Product, type Review, type StoreData } from "./types";
 
 const SITE = "https://enterprised.app";
@@ -28,14 +29,18 @@ export function OptionPicker({ options, value, onChange, currency, label = "Size
 
 /** A product's choice that doesn't change the price, e.g. grind size. Renders nothing for products without one. */
 export function ChoicePicker({ product, value, onChange }: { product: Product; value: string; onChange(choice: string): void }) {
-	if (!product.choices?.values.length) return null;
+	// ProductKind: the extras of a product's type (see product-kind.tsx), so every theme shows them.
+	if (!product.choices?.values.length) return <ProductKind product={product} />;
 	return (
+		<>
+		<ProductKind product={product} />
 		<fieldset className="choices">
 			<legend>{product.choices.label}</legend>
 			<div>{product.choices.values.map((v) => (
 				<label key={v}><input type="radio" name={`choice-${product.id}`} value={v} checked={value === v} onChange={() => onChange(v)} /> <span>{v}</span></label>
 			))}</div>
 		</fieldset>
+		</>
 	);
 }
 

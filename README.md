@@ -49,7 +49,7 @@ Newer templates, starting with **Tanya** (`kind: "portfolio"`), keep every compo
 
 ## What every theme has
 
-Product pages with a reviews section and form (photos, verified buyer badge, store replies) and product questions, product choices that don't change the price (`choices: { label, values }`, e.g. grind size), a cart sidebar and a `/cart` page (`cart: "drawer" | "page"` in the store; Kraft and Linen default to the page), `/checkout`, `/track`, `/blog`, `/pages/:slug` with About, Refunds and cancellation, Privacy policy and Terms pages, and a preview bar on the preview site. The app serves each store's `sitemap.xml` and `robots.txt`.
+Product pages with a reviews section and form (photos, verified buyer badge, store replies) and product questions, product choices that don't change the price (`choices: { label, values }`, e.g. grind size), a cart sidebar and a `/cart` page (`cart: "drawer" | "page"` in the store; Kraft and Linen default to the page), `/checkout`, `/track`, `/blog`, `/pages/:slug` with About, Refunds and cancellation, Privacy policy and Terms pages, and a preview bar on the preview site. Shops also get what the owner switches on in the app, from the shared package, so no theme codes it: on-site promotions (bars, banners, countdowns, free-shipping bars, popups that collect an email), checkout offers, loyalty points and referral codes at checkout (for a signed-in member), a referral or affiliate link (`/r/<code>`, `/a/<code>`), the product types (a link to another site, a group, made to order, personalised text) and Google or passkey sign-in on `/account`. A theme's product page gets the product types by rendering `ChoicePicker`, which every theme already does. The app serves each store's `sitemap.xml` and `robots.txt`.
 
 ## Test
 

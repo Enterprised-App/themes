@@ -2,7 +2,7 @@
 // and the server prices the order again at checkout.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { lineId, lineProduct, type CartStyle, type Product } from "./types";
+import { lineId, lineProduct, safeHref, type CartStyle, type Product } from "./types";
 
 const KEY = "cart";
 type Quantities = Record<string, number>;
@@ -47,7 +47,12 @@ export function CartProvider({ products, style = "drawer", children }: { product
 			ready, lines, open, setOpen: show,
 			count: lines.reduce((n, l) => n + l.qty, 0),
 			total: lines.reduce((s, l) => s + l.amount, 0),
-			add(key, n = 1, quiet) { const id = lineId(products, key); const cur = read(); save({ ...cur, [id]: Math.min(99, (cur[id] ?? 0) + clamp(n)) }); if (!quiet) show(true); },
+			add(key, n = 1, quiet) {
+				// An external product never enters a cart (the store API refuses it): go to the other site. A group is chosen from its page.
+				const sold = products.find((p) => p.id === key.split("::")[0]);
+				if (sold?.type === "external") { const to = safeHref(sold.externalUrl); if (to) window.open(to, "_blank", "noopener"); return; }
+				if (sold?.type === "grouped") { document.getElementById("product-group")?.scrollIntoView({ behavior: "smooth" }); return; }
+				const id = lineId(products, key); const cur = read(); save({ ...cur, [id]: Math.min(99, (cur[id] ?? 0) + clamp(n)) }); if (!quiet) show(true); },
 			set(id, n) { const { [id]: _, ...rest } = read(); save(n < 1 ? rest : { ...rest, [id]: Math.min(99, n) }); },
 			clear() { save({}); },
 		};

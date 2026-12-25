@@ -10,6 +10,8 @@ export type Product = {
 	/** The option's label in the picker, e.g. "500g". */ option?: string;
 	/** Accordion sections on the product page, e.g. Tasting notes, Shipping and returns. */ details?: { title: string; body: string }[];
 	reviews?: Review[];
+	/** Product type (the app's product-types-pure.ts); a simple product has none. external: a button to another site, never in a cart. grouped: a page of other products. madeToOrder: ready in leadDays. personalised: the buyer types text (promptLabel) that goes on the order. */
+	type?: "grouped" | "external" | "madeToOrder" | "personalised"; externalUrl?: string; buttonText?: string; leadDays?: number; depositPct?: number; children?: string[]; promptLabel?: string;
 	/** A pick that doesn't change the price, e.g. grind size. The first value is the default. */ choices?: { label: string; values: string[] };
 };
 /** html: set for pages written in the admin's editor; shown instead of body. */
@@ -90,3 +92,6 @@ export const optionsOf = (products: Product[], p: Product) => {
 	return [base, ...products.filter((x) => x.variantOf === base.id)];
 };
 export const averageRating = (reviews: Review[] = []) => reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
+
+/** A link from the owner that is safe to put in an href: a plain https address, or nothing. */
+export const safeHref = (url?: string) => (url && /^https:\/\/[^\s]+$/.test(url) ? url : undefined);

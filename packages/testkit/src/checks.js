@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { FORWARDED, MAX_SERVER_BYTES, SOURCE_HEADER } from "./contract.js";
+import { FORWARDED, MAX_SERVER_BYTES, MEMBER_PATHS, PUBLIC_READS, SOURCE_HEADER } from "./contract.js";
 import { HOSTILE } from "./fixtures.js";
 
 const CSS_MARK = ".testkit-custom-css{color:#123456}";
@@ -138,6 +138,57 @@ export const CHECKS = [
 			assert.ok(home.includes('href="/account"'), "no sign-in link on the page");
 		}
 		assert.equal(home.includes('class="m-news"'), on.newsletter === true, on.newsletter ? "the newsletter box is missing" : "a newsletter box shows although it is off");
+	} },
+	{ id: "growth-forwarding", level: "required", about: "Promotions, offers, sign-in methods, rewards and referral links reach the store API; a member's cookie goes with the cart and checkout, and a referral link keeps its cookie", async run(ctx) {
+		const seen = (r) => r.headers.get("x-mock-received");
+		for (const [from, to] of Object.entries(PUBLIC_READS)) assert.equal(seen(await ctx.get(from)), `GET /api/v1/stores/test-store${to} source=web`, `GET ${from}`);
+		assert.equal(seen(await ctx.post("/api/promos/promo_pop/capture", { email: "a@example.com" })), "POST /api/v1/stores/test-store/promos/promo_pop/capture source=web", "promotion capture");
+		assert.equal(seen(await ctx.post("/api/promos/promo_bar/event", { event: "shown" })), "POST /api/v1/stores/test-store/promos/promo_bar/event source=web", "promotion event");
+		// Nobody is signed in: rewards say so. With the cookie, the token is sent on.
+		assert.equal((await ctx.get("/api/growth/me")).status, 401, "rewards without a member");
+		const member = { cookie: "ent_member=mt_" + "a".repeat(64) };
+		assert.equal((await ctx.get("/api/growth/me", member)).status, 200, "rewards with a member");
+		assert.ok(MEMBER_PATHS["/api/growth/me/referral"], "contract lists the referral path");
+		const p = ctx.store.products[0];
+		const cart = await (await ctx.post("/api/cart", { items: [{ id: p.id, qty: 1 }], points: 100, ref: "FRIEND1" }, member)).json();
+		assert.equal(cart.received.member, true, "the member's token did not reach /api/cart");
+		assert.equal(cart.discounts.find((d) => d.id === "growth:loyalty")?.amount, 1000, "points were not taken off");
+		const anon = await (await ctx.post("/api/cart", { items: [{ id: p.id, qty: 1 }], points: 100 })).json();
+		assert.equal(anon.received.member, false, "a visitor must not be treated as a member");
+		const link = await ctx.get("/r/FRIEND1", {}, "manual");
+		assert.equal(link.status, 302, "a referral link redirects");
+		assert.match(link.headers.get("set-cookie") ?? "", /ent_ref=FRIEND1/, "the referral cookie is kept");
+		assert.equal(new URL(link.headers.get("location"), "http://x").pathname, "/", "a referral link ends at the store");
+	} },
+	{ id: "growth-checkout", level: "required", about: "Checkout shows the owner's offer as text, asks for personalised text, and sends the referral cookie, offers and points", async run(ctx) {
+		const html = await ok(ctx, "/checkout");
+		assert.ok(html.includes("co-form"), "no checkout form");
+		// Offers and points load in the browser; the page must not break while they do, and the markup stays escaped.
+		assert.ok(!html.includes("<img src=x"), "an offer was rendered as markup");
+		const p = ctx.store.products[0];
+		const withOffer = await (await ctx.post("/api/cart", { items: [{ id: p.id, qty: 1 }], offers: ["offer_bump"] })).json();
+		assert.ok(withOffer.discounts.some((d) => d.id === "growth:offer:offer_bump"), "an accepted offer was not priced");
+		assert.equal(withOffer.lines.length, 2, "an accepted offer's product is not in the quote");
+		const mine = ctx.store.products.find((x) => x.type === "personalised");
+		if (!mine) return;
+		const order = (personalisation) => ctx.post("/api/checkout", { items: [{ id: mine.id, qty: 1, personalisation }], customer: { email: "a@example.com" } });
+		assert.equal((await order("")).status, 400, "a personalised product was ordered without its text");
+		assert.equal((await order("Asha")).status, 200, "a personalised product was refused with its text");
+	} },
+	{ id: "product-types", level: "required", about: "Product types show their extras on the product page as plain text: a link out, a group, a lead time, a box for text", async run(ctx) {
+		const page = (id) => ok(ctx, `/products/${encodeURIComponent(id)}`);
+		for (const p of ctx.store.products.filter((x) => x.type)) {
+			const html = await page(p.id);
+			assert.ok(!html.includes("<img src=x") && !html.includes(HOSTILE), `${p.id}: owner text was rendered as markup`);
+			assert.ok(!html.includes('href="javascript:'), `${p.id}: a javascript: link was rendered`);
+			if (p.type === "external") {
+				const safe = /^https:\/\//.test(p.externalUrl);
+				assert.equal(html.includes(`href="${escapeText(p.externalUrl)}"`), safe, safe ? `${p.id}: no link to the other site` : `${p.id}: an unsafe link was kept`);
+			}
+			if (p.type === "madeToOrder") assert.ok(html.includes(`about ${p.leadDays} days`), `${p.id}: no lead time`);
+			if (p.type === "personalised") assert.ok(html.includes("<textarea"), `${p.id}: no box for the buyer's text`);
+			if (p.type === "grouped") for (const id of (p.children ?? []).filter((c) => ctx.store.products.some((x) => x.id === c))) assert.ok(html.includes(`href="/products/${encodeURIComponent(id)}"`), `${p.id}: no link to ${id}`);
+		}
 	} },
 	{ id: "page-links", kind: "both", level: "required", about: "The home page links to the store's pages", async run(ctx) {
 		const html = await ok(ctx, "/");
