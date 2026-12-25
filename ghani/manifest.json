@@ -1,0 +1,40 @@
+{
+	"main": "index.js",
+	"server": [
+		"assets/server-build-KJUTFwow.js",
+		"assets/worker-entry-B5RfehGz.js",
+		"index.js"
+	],
+	"client": [
+		"art/almond.svg",
+		"art/coconut.svg",
+		"art/groundnut.svg",
+		"art/hero.svg",
+		"art/mustard.svg",
+		"art/safflower.svg",
+		"art/sesame.svg",
+		"assets/account-zH86Msa5.js",
+		"assets/blog-B1Zy81Zh.js",
+		"assets/cart-B3y77edR.js",
+		"assets/checkout-DgtV-cL0.js",
+		"assets/chunk-6KYCQHYJ-DtH8CP2g.js",
+		"assets/collection-DwKo2rHt.js",
+		"assets/collections-CNcB5IK1.js",
+		"assets/delivery-D46puguY.js",
+		"assets/document-VgQc6jYk.js",
+		"assets/entry.client-C1xoFCrO.js",
+		"assets/home-C3zLKmt-.js",
+		"assets/jsx-runtime-u17CrQMm.js",
+		"assets/manifest-34aec12a.js",
+		"assets/members-bwsfF58J.js",
+		"assets/not-found-DVfTQCrg.js",
+		"assets/page-Csuh1oLb.js",
+		"assets/post-BJssSGzn.js",
+		"assets/product-KeIpx7PA.js",
+		"assets/root-DZvcQfyY.js",
+		"assets/savings-CsB2F03F.js",
+		"assets/theme-NP1RmiY-.css",
+		"assets/track-DMmiZipz.js",
+		"assets/types-DwzTGPhz.js"
+	]
+}

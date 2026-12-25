@@ -1,0 +1,41 @@
+{
+	"main": "index.js",
+	"server": [
+		"assets/server-build-DzTn8aYu.js",
+		"assets/worker-entry-D8z1XAOz.js",
+		"index.js"
+	],
+	"client": [
+		"art/cardamom.svg",
+		"art/chilli.svg",
+		"art/clove.svg",
+		"art/coriander.svg",
+		"art/cumin.svg",
+		"art/garam.svg",
+		"art/pepper.svg",
+		"art/turmeric.svg",
+		"assets/account-zH86Msa5.js",
+		"assets/blog-B1Zy81Zh.js",
+		"assets/cart-B3y77edR.js",
+		"assets/checkout-DgtV-cL0.js",
+		"assets/chunk-6KYCQHYJ-DtH8CP2g.js",
+		"assets/collection-DwKo2rHt.js",
+		"assets/collections-CNcB5IK1.js",
+		"assets/delivery-D46puguY.js",
+		"assets/document-VgQc6jYk.js",
+		"assets/entry.client-C1xoFCrO.js",
+		"assets/home-CUrubSyG.js",
+		"assets/jsx-runtime-u17CrQMm.js",
+		"assets/manifest-e94c46b9.js",
+		"assets/members-bwsfF58J.js",
+		"assets/not-found-DVfTQCrg.js",
+		"assets/page-Csuh1oLb.js",
+		"assets/post-BJssSGzn.js",
+		"assets/product-KeIpx7PA.js",
+		"assets/root-BUN-eSt4.js",
+		"assets/savings-CsB2F03F.js",
+		"assets/theme-BndHI9Go.css",
+		"assets/track-DMmiZipz.js",
+		"assets/types-DwzTGPhz.js"
+	]
+}

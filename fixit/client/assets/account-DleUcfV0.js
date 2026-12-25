@@ -1,0 +1,1 @@
+import{j as o}from"./jsx-runtime-u17CrQMm.js";import{v as e}from"./chunk-6KYCQHYJ-B42_Tqtq.js";import{A as n}from"./members-3UG_A40u.js";import"./types-C0ar58ZW.js";const i=({data:t})=>t?[{title:`Sign in · ${t.storeName}`},{name:"robots",content:"noindex"}]:[];function c(){const{newsletter:t}=e();return o.jsx(n,{newsletter:t})}export{c as default,i as meta};

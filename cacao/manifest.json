@@ -1,0 +1,40 @@
+{
+	"main": "index.js",
+	"server": [
+		"assets/server-build-DNCATPkP.js",
+		"assets/worker-entry-DCtD61BC.js",
+		"index.js"
+	],
+	"client": [
+		"art/coffee.svg",
+		"art/drink.svg",
+		"art/godavari.svg",
+		"art/idukki.svg",
+		"art/jaggery.svg",
+		"art/milk.svg",
+		"art/nibs.svg",
+		"assets/account-BpD9D8T5.js",
+		"assets/blog-B1Zy81Zh.js",
+		"assets/cart-BAYxRDLU.js",
+		"assets/checkout-BwM7mZMd.js",
+		"assets/chunk-6KYCQHYJ-DtH8CP2g.js",
+		"assets/collection-DwKo2rHt.js",
+		"assets/collections-CNcB5IK1.js",
+		"assets/delivery-D46puguY.js",
+		"assets/document-S-f_tyQo.js",
+		"assets/entry.client-C1xoFCrO.js",
+		"assets/home-qj0hdzlU.js",
+		"assets/jsx-runtime-u17CrQMm.js",
+		"assets/manifest-78ce3c57.js",
+		"assets/members-CibXGn4F.js",
+		"assets/not-found-DVfTQCrg.js",
+		"assets/page-Csuh1oLb.js",
+		"assets/post-BDrRbUqt.js",
+		"assets/product-ch5MHvV1.js",
+		"assets/root-C1ncKdnR.js",
+		"assets/savings-CsB2F03F.js",
+		"assets/theme-CUu6rWxA.css",
+		"assets/track-CBwOCXFs.js",
+		"assets/types-B2xO9QLy.js"
+	]
+}

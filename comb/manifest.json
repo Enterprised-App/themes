@@ -1,0 +1,39 @@
+{
+	"main": "index.js",
+	"server": [
+		"assets/server-build-CjpCK6LG.js",
+		"assets/worker-entry-5ddbmA-T.js",
+		"index.js"
+	],
+	"client": [
+		"art/eucalyptus.svg",
+		"art/jamun.svg",
+		"art/litchi.svg",
+		"art/mangrove.svg",
+		"art/multiflora.svg",
+		"art/mustardh.svg",
+		"assets/account-BVfObGmG.js",
+		"assets/blog-B1Zy81Zh.js",
+		"assets/cart-IWqob_oQ.js",
+		"assets/checkout-2NW-jdAH.js",
+		"assets/chunk-6KYCQHYJ-DtH8CP2g.js",
+		"assets/collection-DwKo2rHt.js",
+		"assets/collections-CNcB5IK1.js",
+		"assets/delivery-D46puguY.js",
+		"assets/document-BtoGjHXJ.js",
+		"assets/entry.client-C1xoFCrO.js",
+		"assets/home-BP7BaC5-.js",
+		"assets/jsx-runtime-u17CrQMm.js",
+		"assets/manifest-c7e38549.js",
+		"assets/members-CaecVcRf.js",
+		"assets/not-found-DVfTQCrg.js",
+		"assets/page-Csuh1oLb.js",
+		"assets/post-yxlf5gN0.js",
+		"assets/product-DfIrk1QC.js",
+		"assets/root-BaFtpvt1.js",
+		"assets/savings-CsB2F03F.js",
+		"assets/theme-CIPeKozp.css",
+		"assets/track-Brp_N6pW.js",
+		"assets/types-DTeQ_rgv.js"
+	]
+}

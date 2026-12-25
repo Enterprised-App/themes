@@ -1,0 +1,1 @@
+import{j as i}from"./jsx-runtime-u17CrQMm.js";function e({quote:s,format:t}){return(s?.discounts??(s?.discount?[{id:"discount",name:"Discount",amount:s.discount}]:[])).map(n=>i.jsxs("p",{className:"co-discount cart-saving",children:[i.jsx("span",{children:n.name}),i.jsx("span",{children:n.delivery?"Free delivery":`−${t(n.amount)}`})]},n.id))}export{e as S};
