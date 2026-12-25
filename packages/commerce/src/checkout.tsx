@@ -189,6 +189,7 @@ export function Checkout({ store }: { store: StoreData }) {
 				if (el instanceof HTMLElement) el.focus();
 				return;
 			}
+			if (o.provider === "test") return finish(true, o.order.number); // test mode: a practice order, nothing to pay
 			if (o.provider === "cod") { setToConfirm(!!o.confirm); return finish(true, o.order.number); } // placed: paid on delivery
 			if (o.provider === "stripe") return location.assign(o.url); // Stripe's own page; it comes back with ?order_id=
 			await load(o.sdk);
